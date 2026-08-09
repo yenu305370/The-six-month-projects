@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 13 - Exercise 5</title>
+  <style>
+    .swatch-container {
+      display: flex;
+      gap: 16px;
+    }
+
+    .swatch {
+      width: 120px;
+      height: 80px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    
+    .green {
+      background-color: hsl(155, 100%, 21%);
+    }
+    .green:hover {
+      background-color: hsl(155, 100%, 36%);
+    }
+    
+    .gold {
+      background-color: hsl(46, 65%, 52%);
+    }
+    .gold:hover {
+      background-color: hsl(46, 65%, 67%); 
+    }
+    
+    .red {
+      background-color: hsl(0, 71%, 50%);
+    }
+    .red:hover {
+      background-color: hsl(0, 71%, 65%); 
+    }
+  </style>
+</head>
+<body>
+  <h3>Hover over the swatches to see the lighter HSL shade:</h3>
+  <div class="swatch-container">
+    <div class="swatch green"></div>
+    <div class="swatch gold"></div>
+    <div class="swatch red"></div>
+  </div>
+</body>
+</html>

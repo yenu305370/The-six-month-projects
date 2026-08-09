@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Requirement 5: Complete and valid head section -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Day 12 HTML structural, accessibility, and form validation assignments featuring Ethiopian services.">
+    <title>Ethio Telecom Registration & Airline Schedules - Day 12</title>
+</head>
+<body>
+
+    <main>
+        <!-- Requirement 1: Ethio Telecom Registration Form -->
+        <section>
+            <h2>Ethio Telecom Service Registration</h2>
+            
+            <form action="/submit-registration" method="POST">
+                <p>
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </p><br>
+                <p>
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </p> <br>
+                <p>
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" 
+                           pattern="^\+251[0-9]{9}$" 
+                           placeholder="+251911234567" 
+                           required>
+                </p><br>
+                <p>
+                    <label for="branch">Preferred Branch:</label>
+                    <select id="branch" name="branch" required>
+                        <option value="">-- Please choose an option --</option>
+                        <option value="bole">Bole</option>
+                        <option value="kazanchis">Kazanchis</option>
+                        <option value="piassa">Piassa</option>
+                    </select>
+                </p>
+                   <br><br>
+                <p>
+                    <button type="submit">Register Service</button>
+                </p>
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Requirement 2: Ethiopian Airlines Flight Table -->
+        <section>
+            <h2>Flight Schedules</h2>
+            <table border="1">
+                <caption>Daily Ethiopian Airlines Regional and Domestic Flights</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Flight</th>
+                        <th scope="col">From</th>
+                        <th scope="col">To</th>
+                        <th scope="col">Departs</th>
+                        <th scope="col">Price ETB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ET 402</td>
+                        <td>Addis Ababa (ADD)</td>
+                        <td>Nairobi (NBO)</td>
+                        <td>08:30 AM</td>
+                        <td>18,500</td>
+                    </tr>
+                    <tr>
+                        <td>ET 104</td>
+                        <td>Addis Ababa (ADD)</td>
+                        <td>Dire Dawa (DIR)</td>
+                        <td>11:15 AM</td>
+                        <td>6,200</td>
+                    </tr>
+                    <tr>
+                        <td>ET 206</td>
+                        <td>Addis Ababa (ADD)</td>
+                        <td>Mekele (MQX)</td>
+                        <td>02:00 PM</td>
+                        <td>7,400</td>
+                    </tr>
+                    <tr>
+                        <td>ET 308</td>
+                        <td>Addis Ababa (ADD)</td>
+                        <td>Bahir Dar (BJR)</td>
+                        <td>04:45 PM</td>
+                        <td>6,800</td>
+                    </tr>
+                    <tr>
+                        <td>ET 501</td>
+                        <td>Addis Ababa (ADD)</td>
+                        <td>Hawassa (AWA)</td>
+                        <td>07:15 PM</td>
+                        <td>5,900</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <!-- Requirement 3: Media Block -->
+        <section>
+            <h2>Explore Ethiopia</h2>
+            <figure>
+                <img src="https://unsplash.com" alt="A freshly baked, spongy round circle of Ethiopian injera bread served on a traditional colorful messob basket." width="400">
+                <figcaption>Traditional Ethiopian Injera presentation inside a handmade Messob.</figcaption>
+            </figure>
+
+            <h3>Our Location</h3>
+            <iframe 
+                src="https://google.com" 
+                width="600" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                title="Google Map showing the vicinity of Bole Medhanealem Church in Addis Ababa, Ethiopia">
+            </iframe>
+        </section>
+
+        <hr>
+
+        <!-- Requirement 4: Accessibility Fixes -->
+        <section>
+            <h2>Accessibility Improvements</h2>
+            
+            <button type="button">Click Me</button>
+            
+            <p>
+                <label for="siteSearch">Search Site:</label>
+                <input type="search" id="siteSearch" name="siteSearch">
+            </p>
+            <p>
+                <img src="https://unsplash.com" alt="A wild African elephant walking through tall golden grass in the savanna." width="300">
+            </p>
+        </section>
+    </main>
+
+</body>
+</html>

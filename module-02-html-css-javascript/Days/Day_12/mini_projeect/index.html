@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations — Habesha Eatery, Bole</title>
+  <meta name="description" content="Book a table at Habesha Eatery in Bole, Addis Ababa, browse the menu, and find us on the map."> 
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Habesha Eatery</h1>
+    <nav aria-label="Primary">
+      <a href="index.html" aria-current="page">Reservations</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Reservation form-->
+    <section aria-labelledby="reservation-heading">
+      <h2 id="reservation-heading">Book a Table</h2>
+      
+      <form action="/reservations" method="post" novalidate>
+
+        <label for="res-name">Full name</label>
+        <input type="text" id="res-name" name="fullName" autocomplete="name" required>
+
+        <label for="res-email">Email address</label>
+        <input type="email" id="res-email" name="email" autocomplete="email" required>
+
+        <label for="res-phone">Phone number</label>
+        <input
+          type="tel"
+          id="res-phone"
+          name="phone"
+          inputmode="numeric"
+          placeholder="+251912345678"
+          pattern="^\+251[0-9]{9}$"
+          aria-describedby="res-phone-hint"
+          required>
+        <p id="res-phone-hint" class="hint">Format: +251 followed by 9 digits, e.g. +251912345678.</p>
+
+        <label for="res-date">Reservation date</label>
+        <input type="date" id="res-date" name="date" required>
+
+        <label for="res-time">Reservation time</label>
+        <input type="time" id="res-time" name="time" required>
+
+        <label for="res-party">Party size</label>
+        <input type="number" id="res-party" name="partySize" min="1" max="20" value="2" required>
+
+        <label for="res-table">Table preference</label>
+        <select id="res-table" name="tablePreference" required>
+          <option value="">Select a preference</option>
+          <option value="window">Window</option>
+          <option value="garden">Garden</option>
+          <option value="private">Private Room</option>
+        </select>
+
+        <button type="submit">Reserve</button>
+      </form>
+    </section>
+
+    <!--  Menu table-->
+    <section aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Menu</h2>
+
+      <table>
+        <caption>A selection of dishes served at Habesha Eatery, priced in Ethiopian Birr (ETB)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dish</th>
+            <th scope="col">Description</th>
+            <th scope="col">Price (ETB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Doro Wat</th>
+            <td>Spiced chicken stew with berbere sauce, served with a boiled egg</td>
+            <td>420</td>
+          </tr>
+          <tr>
+            <th scope="row">Tibs</th>
+            <td>Pan-fried beef cubes with onion, garlic, and rosemary</td>
+            <td>380</td>
+          </tr>
+          <tr>
+            <th scope="row">Shiro</th>
+            <td>Ground chickpea stew simmered with onion and spices</td>
+            <td>260</td>
+          </tr>
+          <tr>
+            <th scope="row">Kitfo</th>
+            <td>Minced beef seasoned with mitmita and niter kibbeh</td>
+            <td>450</td>
+          </tr>
+          <tr>
+            <th scope="row">Beyaynetu</th>
+            <td>Vegetarian sampler plate with lentils, greens, and salad on injera</td>
+            <td>300</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Media block -->
+    <section aria-labelledby="find-us-heading">
+      <h2 id="find-us-heading">Find Us</h2>
+
+      <figure>
+        <img
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Beyaynetu.JPG?width=800"
+          alt="A large round platter of injera topped with an assortment of lentil, vegetable, and meat stews, arranged in separate portions around the plate.">
+        <figcaption>Our beyaynetu sampler plate, one of the most popular dishes on the Habesha Eatery menu.</figcaption>
+      </figure>
+
+      <iframe
+        src="https://maps.google.com/maps?q=Bole%2C%20Addis%20Ababa%2C%20Ethiopia&output=embed"
+        title="Map showing the location of Habesha Eatery in Bole, Addis Ababa">
+      </iframe>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Habesha Eatery — Bole, Addis Ababa</p>
+    <p><a href="contact.html">your chooise is excellent</a></p>
+  </footer>
+
+</body>
+</html>

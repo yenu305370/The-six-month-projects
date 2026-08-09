@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habesha Eatery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="wrap header-content">
+      <div class="brand">Habesha Eatery</div>
+      <nav class="main-nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#location" class="nav-link">Location</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="hero-section" id="home">
+    <div class="wrap">
+      <div class="hero-card">
+        <h1>Welcome to Habesha Eatery</h1>
+        <p>Experience the rich flavors of Ethiopian cuisine in a warm, welcoming atmosphere. Our dishes are prepared with authentic spices and traditional recipes passed down through generations.</p>
+      </div>
+    </div>
+  </section>
+  <section class="menu-section" id="menu">
+    <div class="wrap">
+      <h2 class="section-title">Our Menu</h2>
+      
+      <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="mains">Mains</button>
+        <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+      </div>
+      
+      <div class="menu-side-by-side">
+        <div class="menu-column" data-column="vegetarian">
+          <h3 class="column-title">Vegetarian Dishes</h3>
+          <div class="column-list">
+
+            <article class="dish-card-horizontal" data-category="vegetarian">
+              <div class="dish-info">
+                <div class="dish-header">
+                  <h3>Vegetarian Platter</h3>
+                  <span class="dish-price">300 ETB</span>
+                </div>
+                <p>A colorful sampler platter of seasoned lentil stews, cabbage, greens, and beet salad on injera.</p>
+              </div>
+              <div class="dish-photo">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beyaynetu.JPG?width=600" alt="Vegetarian Platter" class="zoomable-img">
+              </div>
+            </article>
+            
+            <article class="dish-card-horizontal dish-card-vertical-large" data-category="vegetarian">
+              <div class="dish-info">
+                <div class="dish-header">
+                  <h3>Mesob</h3>
+                  <span class="dish-price">1500 ETB</span>
+                </div>
+                <p>A generous family-style feast offering an assortment of traditional delicacies served in an authentic woven mesob basket for group sharing.</p>
+              </div>
+              <div class="dish-photo dish-photo-large">
+                <img src="Mesob_injera.jpg" alt="Mesob" class="zoomable-img">
+                <span class="badge">FAMILY SIZE</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+        
+        <div class="menu-column" data-column="mains">
+          <h3 class="column-title">Main Dishes</h3>
+          <div class="column-list">
+            
+            <article class="dish-card-horizontal" data-category="mains">
+              <div class="dish-info">
+                <div class="dish-header">
+                  <h3>Doro Wat</h3>
+                  <span class="dish-price">350 ETB</span>
+                </div>
+                <p>Spicy chicken stew simmered with berbere sauce, caramelized onions, and tender hard-boiled eggs.</p>
+              </div>
+              <div class="dish-photo">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Injera%20and%20doro%20wat.jpg?width=600" alt="Doro Wat" class="zoomable-img">
+                <span class="badge">POPULAR</span>
+              </div>
+            </article>
+
+            <article class="dish-card-horizontal" data-category="mains">
+              <div class="dish-info">
+                <div class="dish-header">
+                  <h3>Kitfo</h3>
+                  <span class="dish-price">400 ETB</span>
+                </div>
+                <p>Finely minced prime beef warmed with mitmita spice and spiced clarified butter (niter kibbeh).</p>
+              </div>
+              <div class="dish-photo">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kitfo%20Ethiopian%20Food.JPG?width=600" alt="Kitfo" class="zoomable-img">
+                <span class="badge">CHEF'S SPECIAL</span>
+              </div>
+            </article>
+            
+            <div class="dishes-sub-grid">
+              <article class="dish-card-horizontal" data-category="mains">
+                <div class="dish-info">
+                  <div class="dish-header">
+                    <h3>Beef Tibs</h3>
+                    <span class="dish-price">380 ETB</span>
+                  </div>
+                  <p>Pan-seared beef cubes sautéed with fresh onions, ripe tomatoes, garlic, and rosemary.</p>
+                </div>
+                <div class="dish-photo">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shekla%20Tibs.jpg?width=600" alt="Beef Tibs" class="zoomable-img">
+                </div>
+              </article>
+
+              <article class="dish-card-horizontal" data-category="mains">
+                <div class="dish-info">
+                  <div class="dish-header">
+                    <h3>Firfir</h3>
+                    <span class="dish-price">280 ETB</span>
+                  </div>
+                  <p>Shredded teff injera tossed through a rich berbere sauce and infused with spiced ghee.</p>
+                </div>
+                <div class="dish-photo">
+                  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Firfir.JPG?width=600" alt="Firfir" class="zoomable-img">
+                </div>
+              </article>
+            </div>
+
+            
+            <article class="injera-side-card" data-category="mains">
+              <div class="injera-content">
+                <h3>Traditional Teff Injera</h3>
+                <p>
+                  <strong>Fresh sourdough teff flatbread</strong> baked daily on a traditional clay mitad and 
+                  <strong>served complimentary</strong> with all entrees and platters.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <section class="about-section" id="about">
+    <div class="wrap">
+      <div class="about-card">
+        <h2>About Habesha Eatery</h2>
+        <p>Founded with a passion for authentic culinary heritage, Habesha Eatery brings traditional Ethiopian hospitality to life. Every stew is simmered to perfection, and every platter is built for sharing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="location-section" id="location">
+    <div class="wrap">
+      <h2 class="section-title">Find Us</h2>
+      <div class="location-grid">
+        <div class="location-info">
+          <h3>Location &amp; Hours</h3>
+          <p class="address"><strong>Address:</strong> Bole Sub-City, Addis Ababa, Ethiopia</p>
+          <p class="phone"><strong>Phone:</strong> +251 00 00 00 00</p>
+          
+          <div class="hours-block">
+            <h4>Opening Hours</h4>
+            <ul>
+              <li><span>Mon - Thu:</span> 11:00 AM_10:00 PM</li>
+              <li><span>Fri - Sat:</span> 11:00 AM _ 11:00 PM</li>
+              <li><span>Sun:</span> 10:00 AM_9:00 PM</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe 
+            src="https://maps.google.com/maps?q=Bole%2C%20Addis%20Ababa%2C%20Ethiopia&output=embed" 
+            title="Habesha Eatery Location Map"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-content">
+      <p class="copyright"> &copy; 2026 Habesha Eatery. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#home">Back to Top</a>
+        <a href="#location">Directions</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="reserveModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeReserveModal"> &times;</button>
+      <h2>Book a Table</h2>
+      
+      <div class="modal-hours-banner">
+        <strong>Kitchen Opening Hours:</strong>
+        <p>Mon_Thu: 11:00 AM_10:00 PM | Fri_Sat: 11:00 AM_11:00 PM | Sun: 10:00 AM_9:00 PM</p>
+      </div>
+
+      <form id="reservationForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Full Name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <select id="guests">
+              <option value="1">1 Person</option>
+              <option value="2" selected>2 People</option>
+              <option value="4">4 People</option>
+              <option value="6">6+ People</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <input type="time" id="time" min="11:00" max="22:30" required>
+          </div>
+
+          <div class="form-group">
+            <label for="slot">Dining Slot</label>
+            <select id="slot" required>
+              <option value="lunch">Lunch (11:00 AM _ 3:00 PM)</option>
+              <option value="afternoon">Afternoon (3:00 PM _ 6:00 PM)</option>
+              <option value="dinner" selected>Dinner (6:00 PM _10:00 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+  
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" alt="Enlarged dish view">
+  </div>
+</body>
+</html>
