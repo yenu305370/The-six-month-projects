@@ -1,131 +1,744 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ethio Telecom — Connecting Every Corner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Telecom | Portal</title>
+    <style>
+        /* CSS Variables for Ethio Telecom Brand Identity */
+        :root {
+            --primary: #8CC63F;      /* Ethio Telecom Green */
+            --primary-dark: #6C9D2F;
+            --secondary: #67f669;    /* Telecom Blue */
+            --dark: #1E293B;
+            --light: #F8FAFC;
+            --border: #E2E8F0;
+            --white: #FFFFFF;
+            --success: #10B981;
+            --shadow: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+            --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F1F5F9;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes progressFill {
+            from { width: 0%; }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active,
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:active {
+            transform: scale(0.97) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(140, 198, 63, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(140, 198, 63, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #628159;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section with Background Image & Gradient Overlay */
+        .hero {
+            background: linear-gradient(120deg, rgba(167, 236, 203, 0.85), rgba(4, 81, 53, 0.9)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 5rem 1.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            color: #CBD5E1;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .esim-card {
+            background: var(--white);
+            color: var(--dark);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both, float 6s ease-in-out infinite 1s;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .esim-card:hover {
+            box-shadow: 0 25px 30px -5px rgba(0,0,0,0.4);
+        }
+
+        .esim-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* Page Headers with Background Images */
+        .page-header {
+            background: linear-gradient(135deg, rgba(87, 121, 87, 0.85) 0%, rgba(127, 223, 155, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #CBD5E1;
+        }
+
+        .page-header-telebirr {
+            background: linear-gradient(135deg, rgba(108, 157, 47, 0.9) 0%, rgba(171, 240, 179, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        }
+
+        /* Layout Containers */
+        .main-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            animation: fadeInUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .single-col-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            animation: fadeInUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Dashboard Cards & Widgets */
+        .dashboard-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .usage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .usage-box {
+            background: var(--light);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .usage-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .usage-box h4 {
+            font-size: 0.85rem;
+            color: #b3eea9;
+            margin-bottom: 0.5rem;
+        }
+
+        .usage-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            margin-top: 0.75rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            animation: progressFill 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .network-badge {
+            display: inline-block;
+            background: #DEF7EC;
+            color: #03543F;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .action-tile {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .action-tile:hover {
+            border-color: var(--primary);
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #9bdd9c;
+            padding: 3rem 1.5rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            color: #9adeb0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #99eda0;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-container, .main-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="page-home">
+<body>
 
-<div class="page">
-  <header class="site-header">
-    <nav class="navbar" aria-label="Primary">
-      <a class="brand" href="index.html">
-        <div class="logo"><img src="../../asset/logo.png" alt="Ethio Telecom logo"></div>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" id="navToggle">
-        <span class="sr-only">Menu</span>
-      </button>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html" class="is-active">Home</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="packages.html">Packages</a></li>
-        <li><a href="support.html">Support</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-
-      <div class="nav-toolbar">
-        <a class="btn btn-secondary" href="#login">Log in</a>
-        <a class="btn btn-primary" href="#telebirr">Open telebirr</a>
-      </div>
-    </nav>
-  </header>
-  
-  <aside class="sidebar" aria-label="Quick links">
-    <h2 class="sidebar-title">Quick Links</h2>
-    <ul class="quick-links">
-      <li><a href="#"><span class="qi">📶</span>Check Network Coverage</a></li>
-      <li><a href="#"><span class="qi">💳</span>Pay a Bill</a></li>
-      <li><a href="#"><span class="qi">📱</span>Buy a SIM Card</a></li>
-      <li><a href="packages.html"><span class="qi">🌐</span>Internet Packages</a></li>
-      <li><a href="#"><span class="qi">🏪</span>Find a Shop</a></li>
-      <li><a href="support.html"><span class="qi">☎️</span>Contact Support</a></li>
-    </ul>
-
-      </aside>
-  
-  <main class="main-content" id="top">
-
-    <section class="hero" id="hero">
-
-      <div class="hero-copy">
-        <p class="hero-eyebrow"></p>
-        <h1 class="hero-title">One network,<br>every corner of Ethiopia.</h1>
-        <p class="hero-lead">
-          Mobile, home internet, and digital payments built for a country of
-          eighty million conversations. Placeholder copy for layout purposes.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="packages.html">Explore Packages</a>
-          <a class="btn btn-outline" href="services.html">Our Services</a>
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                Ethio <span>telecom</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#esim">eSIM Direct</a></li>
+                <li><a href="#selfcare">Self-Care Portal</a></li>
+                <li><a href="#telebirr">telebirr Hub</a></li>
+                <li><a href="#coverage">Network Map</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-outline">Amharic</a>
+                <a href="#selfcare" class="btn btn-primary">My Ethio Account</a>
+            </div>
         </div>
-      </div>
+    </header>
 
-      <div class="hero-stats">
-        <div class="stat-card">
-          <span class="stat-value">96%</span>
-          <span class="stat-label">Population Coverage</span>
+    <!-- HERO SECTION & HOME CONTENT -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Instant Digital Connectivity Across Ethiopia</h1>
+                <p>Activate an eSIM instantly online without visiting a shop, or manage your voice, data, and telebirr services directly from your web portal.</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#coverage" class="btn btn-primary">Check 5G Coverage</a>
+                    <a href="#selfcare" class="btn btn-outline" style="background:transparent; color:white; border-color:white;">Explore Self-Care</a>
+                </div>
+            </div>
+            
+            <div class="esim-card">
+                <h3>Buy Instant eSIM</h3>
+                <p style="font-size:0.85rem; color:#64748B; margin-bottom:1rem;">Scan QR code and connect in under 5 minutes.</p>
+                <form>
+                    <div class="form-group">
+                        <label>Select Plan Type</label>
+                        <select class="form-control">
+                            <option>Unlimited Data + 500 Min Voice (30 Days)</option>
+                            <option>15 GB High Speed + telebirr Cash-Back</option>
+                            <option>Tourist Unlimited Pass (14 Days)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone / Email for Activation QR</label>
+                        <input type="text" class="form-control" placeholder="+251 9... or name@example.com">
+                    </div>
+                    <a href="#esim" class="btn btn-secondary" style="width:100%; justify-content:center;">
+                        Pay with telebirr & Activate
+                    </a>
+                </form>
+            </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-value">60M+</span>
-          <span class="stat-label">Active Subscribers</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">12K+</span>
-          <span class="stat-label">Network Sites</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">4G/5G</span>
-          <span class="stat-label">In Major Cities</span>
-        </div>
-      </div>
     </section>
 
-  </main>
-  
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-              <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Newsroom</a></li>
-          <li><a href="#">Investor Relations</a></li>
-        </ul>
-      </div>
+    <!-- MAIN HOME CONTAINER -->
+    <main class="main-container">
+        <section>
+            <div class="dashboard-card">
+                <h2>Welcome to Next-Gen Ethio Telecom</h2>
+                <p style="margin-top:0.5rem; color:#64748B;">
+                    We are bridging the gap to international telecom standards by introducing seamless 100% web-based self-care, instant eSIM provisioning, and live coverage tracking.
+                </p>
+                <div class="quick-actions" style="margin-top:1.5rem;">
+                    <a href="#esim" class="action-tile">Instant eSIM Purchase</a>
+                    <a href="#selfcare" class="action-tile">Web Account Dashboard</a>
+                    <a href="#coverage" class="action-tile">Interactive 5G Map</a>
+                    <a href="#telebirr" class="action-tile">telebirr Web Services</a>
+                </div>
+            </div>
+        </section>
 
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="support.html">Help Center</a></li>
-          <li><a href="support.html">Network Status</a></li>
-          <li><a href="#">Store Locator</a></li>
-          <li><a href="support.html">Report a Fault</a></li>
-        </ul>
-      </div>
+        <aside>
+            <div class="dashboard-card">
+                <h3>Live Network Status</h3>
+                <p style="font-size:0.85rem; color:#64748B; margin-top:0.5rem;">Network Availability: <strong style="color:var(--success);">99.8%</strong></p>
+                <p style="font-size:0.8rem; color:var(--success); margin-top:0.5rem;">● All core systems operating normally</p>
+                <a href="#coverage" class="btn btn-outline" style="width:100%; margin-top:1rem; justify-content:center;">View Coverage Details</a>
+            </div>
+        </aside>
+    </main>
 
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Consumer Rights</a></li>
-        </ul>
-      </div>
+    <!-- eSIM DIRECT SECTION -->
+    <section class="page-header" id="esim">
+        <h1>Instant Digital eSIM Activation</h1>
+        <p>No physical SIM needed. Get online in Ethiopia within 5 minutes.</p>
+    </section>
+
+    <div class="single-col-container">
+        <div class="dashboard-card" style="max-width: 600px; margin: 0 auto;">
+            <h3>Select Your eSIM Package</h3>
+            <p style="font-size:0.85rem; color:#64748B; margin-bottom:1.5rem;">Instant QR code delivery directly to your email or telebirr app.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label>Package Tier</label>
+                    <select class="form-control">
+                        <option>30-Day Unlimited Ultra (5G Enabled)</option>
+                        <option>15-Day Tourist Data Pass (20 GB)</option>
+                        <option>7-Day Flex Data & Voice Combo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="Abebe Bikila">
+                </div>
+                <div class="form-group">
+                    <label>Email Address (For QR Code Receipt)</label>
+                    <input type="email" class="form-control" placeholder="abebe@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select class="form-control">
+                        <option>telebirr Direct Pay</option>
+                        <option>International Credit / Debit Card (Visa, MasterCard)</option>
+                    </select>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1rem;">
+                    Complete Purchase & Get QR
+                </button>
+            </form>
+        </div>
     </div>
 
-    <div class="footer-bottom">
-      <p>© 2026 Ethio_Telecom (placeholder). Layout exercise — not affiliated with Ethio Telecom.</p>
-    </div>
-  </footer>
+    <!-- SELF-CARE SECTION -->
+    <section class="page-header" id="selfcare">
+        <h1>Web Self-Care Dashboard</h1>
+        <p>Manage your lines, active bundles, and billing history online.</p>
+    </section>
 
-</div>
+    <div class="single-col-container">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <div>
+                    <h2>Account Overview</h2>
+                    <p style="font-size:0.85rem; color:#64748B;">Subscriber: Yenenesh Shaka | Line: +251 91 123 4567[cite: 3]</p>
+                </div>
+                <span class="network-badge">Status: Active</span>
+            </div>
+
+            <div class="usage-grid">
+                <div class="usage-box">
+                    <h4>Remaining Data</h4>
+                    <div class="usage-value">18.4 GB</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%;"></div>
+                    </div>
+                </div>
+                <div class="usage-box">
+                    <h4>Voice Minutes</h4>
+                    <div class="usage-value">240 Min</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                <div class="usage-box">
+                    <h4>telebirr Wallet</h4>
+                    <div class="usage-value">1,250 ETB</div>
+                    <a href="#telebirr" style="font-size:0.75rem; color:var(--secondary); font-weight:600;">+ Add Funds</a>
+                </div>
+            </div>
+
+            <h3 style="margin-top:2rem; font-size:1.1rem;">Self-Care Actions</h3>
+            <div class="quick-actions">
+                <a href="#" class="action-tile">Subscribe to New Package</a>
+                <a href="#" class="action-tile">Transfer Airtime / Credit</a>
+                <a href="#" class="action-tile">Detailed Call & SMS Logs</a>
+                <a href="#" class="action-tile">Pay Fiber Internet Bill</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NETWORK MAP SECTION -->
+    <section class="page-header" id="coverage">
+        <h1>Network Coverage & Live Status Map</h1>
+        <p>Real-time street-level 5G, 4G, and fiber connectivity lookup.</p>
+    </section>
+
+    <div class="single-col-container">
+        <div class="dashboard-card">
+            <h3>Street-Level Network Search</h3>
+            <p style="font-size:0.85rem; color:#c5e6ad; margin-bottom:1rem;">Enter your location in Ethiopia to verify 5G / 4G LTE signal strength.</p>
+            
+            <div style="display:flex; gap:1rem; margin-bottom:2rem;">
+                <input type="text" class="form-control" placeholder="Enter Sub-City, City or Landmark (e.g. Bole Atlas, Addis Ababa)">
+                <button class="btn btn-primary">Check Coverage</button>
+            </div>
+
+            <div style="background:#E2E8F0; height:300px; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#64748B;">
+                [ Interactive Geospatial 5G / 4G Coverage Map View ]
+            </div>
+        </div>
+    </div>
+
+    <!-- TELEBIRR SECTION -->
+    <section class="page-header page-header-telebirr" id="telebirr">
+        <h1>telebirr Digital Ecosystem</h1>
+        <p>Integrated Web Micro-Finance, International Remittance & Merchant Pay.</p>
+    </section>
+
+    <div class="single-col-container">
+        <div class="dashboard-card">
+            <h2>telebirr Web Dashboard</h2>
+            <p style="margin-top:0.5rem; color:#33984e;">
+                Manage micro-loans, international remittances, and utility payments straight from the web browser.
+            </p>
+
+            <div class="quick-actions" style="margin-top:1.5rem;">
+                <a href="#" class="action-tile">Send Money & Remittance</a>
+                <a href="#" class="action-tile">Sanduq / Micro-Savings</a>
+                <a href="#" class="action-tile">Endase / Micro-Credit</a>
+                <a href="#" class="action-tile">Merchant Payment APIs</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Ethio Telecom</h4>
+                <ul>
+                    <li><a href="#home">About Us</a></li>
+                    <li><a href="#home">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="#esim">eSIM Direct</a></li>
+                    <li><a href="#selfcare">Self-Care Portal</a></li>
+                    <li><a href="#telebirr">telebirr Web</a></li>
+                    <li><a href="#coverage">Network Map</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 Ethio telecom. All Rights Reserved.</div>
+    </footer>
 
 </body>
 </html>
