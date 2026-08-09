@@ -3,13 +3,8 @@ import time
 from collections import deque
 
 
-<<<<<<< HEAD
-# 1. Name the Big-O
-=======
-
 # 1. Name the Big-O
 
->>>>>>> e9093b194b61ba8005af6de3d7ba8804e6ffbc9f
 # Five short snippets, each with its Big-O as a comment and a one-line
 # explanation of why. No timing needed here — this is about reading
 # the shape of the code.
@@ -73,10 +68,6 @@ def demo_big_o():
     print(f"binary search index: {snippet_binary_search(sorted(nums), 8)}")
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> e9093b194b61ba8005af6de3d7ba8804e6ffbc9f
 # 2. List vs. dict lookup
 
 # Build a list and a dict of 100,000 fake account numbers, then time
@@ -154,10 +145,6 @@ def demo_stack():
     print(f"reversed: {reverse_with_stack(names)}")
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> e9093b194b61ba8005af6de3d7ba8804e6ffbc9f
 # 4. Build a queue
 
 # collections.deque gives O(1) appends/pops from both ends, which is
