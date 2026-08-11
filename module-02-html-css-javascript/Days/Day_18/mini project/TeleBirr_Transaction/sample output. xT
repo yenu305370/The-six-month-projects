@@ -1,0 +1,21 @@
+=== TeleBirr Transaction Report ===
+
+Credit transactions: 4
+Debit transactions:  3
+
+Total credit amount: ETB 2730
+Total debit amount:  ETB 505
+
+Receipts:
+Receipt: Almaz — ETB 250
+Receipt: Dawit — ETB 600
+Receipt: Tigist — ETB 180
+Receipt: Bereket — ETB 1200
+Receipt: Selam — ETB 75
+Receipt: Yonas — ETB 430
+Receipt: Abebe — ETB 500
+
+=== Correction demo (spread, no mutation) ===
+Original:  { id: 1, customer: 'Almaz', amount: 250, type: 'debit' }
+Corrected: { id: 1, customer: 'Almaz', amount: 300, type: 'debit' }
+Original unchanged? yes
