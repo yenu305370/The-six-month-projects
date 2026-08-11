@@ -222,4 +222,8 @@ footer { background: var(--primary); color: #CBD5E1; margin-top: 3rem; }
 
 @media (max-width: 900px) {
     .hero-container, .main-container { grid-template-columns: 1fr; }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 0d50c07b35fabcb4e90c61fde4c391424203553b
