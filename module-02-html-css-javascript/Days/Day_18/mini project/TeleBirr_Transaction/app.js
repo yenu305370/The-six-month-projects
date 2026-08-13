@@ -1,6 +1,6 @@
 // app.js
 
-import { transactions } from "./transactions.js";
+import { transactions } from "./transaction.js";
 import {
   getCredits,
   getDebits,

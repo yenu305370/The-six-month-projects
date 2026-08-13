@@ -98,7 +98,7 @@
         let totalPrice = 0;
         menuItems.forEach((item) => {
             const priceText = item.querySelector(".price").textContent;
-            const priceNumber = parseFloat(priceText.replace("$", ""));
+            const priceNumber =Number.parseFloat(priceText.replace("$", ""));
             totalPrice += priceNumber;
         });
         console.log(`Total Price of All Items: $${totalPrice.toFixed(2)}`);

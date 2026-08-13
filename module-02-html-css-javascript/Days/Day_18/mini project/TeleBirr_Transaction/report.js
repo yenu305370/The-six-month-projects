@@ -1,19 +1,21 @@
 
 // report.js
 
-export const getCredits = (txns) => txns.filter((t) => t.type === "credit");
+import { transactions } from "../Transactions.js";
 
-export const getDebits = (txns) => txns.filter((t) => t.type === "debit");
+export const getCredits = (transactions) => transactions.filter((transaction) => transactions.type === "credit");
 
-export const totalAmount = (txns) =>
-  txns.reduce((sum, { amount }) => sum + amount, 0);
+export const getDebits = (transactions) => transactions.filter((transaction) => transactions.type === "debit");
+
+export const totalAmount = (transaction) =>
+  transactions.reduce((sum, { amount }) => sum + amount, 0);
 
 
-export const formatReceipts = (txns) =>
-  txns.map(({ customer, amount }) => `Receipt: ${customer} — ETB ${amount}`);
+export const formatReceipts = (transaction) =>
+  transactions.map(({ customer, amount }) => `Receipt: ${customer} — ETB ${amount}`);
 
-export const correctAmount = (txn, newAmount) => ({
-  ...txn,
+export const correctAmount = (transaction, newAmount) => ({
+  ...transactions,
   amount: newAmount,
 });
 

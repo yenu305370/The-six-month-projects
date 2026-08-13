@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addis Market — Shopping List & Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Addis Market</h1>
+
+    <!-- Menu: switches between the two panels below -->
+    <nav class="menu" id="menu">
+      <button class="menu-btn active" data-target="shopping-panel" type="button">
+        🛒 Shopping List
+      </button>
+      <button class="menu-btn" data-target="tasks-panel" type="button">
+        ✅ Task Manager
+      </button>
+    </nav>
+
+    <!-- Shopping List panel -->
+    <section class="panel" id="shopping-panel">
+      <form id="shopping-form">
+        <label for="shopping-input" class="visually-hidden">New shopping item</label>
+        <input
+          type="text"
+          id="shopping-input"
+          placeholder="Add an item (e.g. Berbere spice)"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <p id="shopping-count">0 items remaining</p>
+      <ul id="shopping-list"></ul>
+    </section>
+
+    <!-- Task Manager panel (hidden until selected) -->
+    <section class="panel hidden" id="tasks-panel">
+      <h2>Task Manager</h2>
+
+      <div class="quick-actions">
+        <button type="button" id="qa-add" class="qa-btn qa-green">Add Task</button>
+        <button type="button" id="qa-toggle-first" class="qa-btn qa-yellow">Toggle First</button>
+        <button type="button" id="qa-remove-last" class="qa-btn qa-red">Remove Last</button>
+        <button type="button" id="qa-clear-all" class="qa-btn qa-gray">Clear All</button>
+      </div>
+
+      <form id="tasks-form">
+        <label for="tasks-input" class="visually-hidden">New task</label>
+        <input
+          type="text"
+          id="tasks-input"
+          placeholder="Add a task (e.g. Call supplier)"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+      </form>
+      <p id="tasks-count">0 tasks remaining</p>
+      <ul id="tasks-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
