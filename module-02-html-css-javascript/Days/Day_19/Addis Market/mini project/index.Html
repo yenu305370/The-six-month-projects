@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addis Market & Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Addis Shoping list & Task Manager</h1>
+    
+    <div class="mode-toggle">
+      <button type="button" id="mode-market" class="mode-btn active">🛒 Market List</button>
+      <button type="button" id="mode-task" class="mode-btn">📋 Tasks</button>
+    </div>
+
+    <form id="add-form">
+      <div class="input-row">
+  <label for="name">Item Name</label>
+  <input id="name" type="text" placeholder="Item name (e.g., Teff)" required />
+
+  <label for="price">Price (ETB)</label>
+  <input id="price" type="number" step="0.01" min="0" placeholder="Price (ETB)" required />
+</div>
+
+     <div id="category-group" class="input-row">
+  <label for="image-select">Category</label>
+  <select id="image-select" name="category">
+    <option value="🌾">Grains / Teff</option>
+    <option value="☕">Coffee / Buna</option>
+    <option value="🌶️">Spices / Berbere</option>
+    <option value="🥦">Fruits &amp; Veggies</option>
+    <option value="🥩">Meat &amp; Dairy</option>
+    <option value="🛍️">General Grocery</option>
+  </select>
+</div>
+
+      <button type="submit" id="submit-btn">Add Market Item</button>
+    </form>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="market">Market Items</button>
+      <button class="filter-btn" data-filter="task">Tasks</button>
+    </div>
+    
+    <div class="summary">
+      <span id="count">0 items remaining</span>
+      <span id="total-price">Total: 0.00 ETB</span>
+    </div>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
