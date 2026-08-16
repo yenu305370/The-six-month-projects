@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethiopian Phone & Email Validator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Registration Form</h2>
+
+    <form id="signup-form" novalidate>
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g., Abebe Kebede" autocomplete="name" />
+        <small id="name-error" class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Ethiopian Phone Number</label>
+        <input type="tel" id="phone" placeholder="e.g., 0912345678 or +251912345678" autocomplete="tel" />
+        <small id="phone-error" class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g., abebe@example.com" autocomplete="email" />
+        <small id="email-error" class="error"></small>
+      </div>
+
+      <div id="general-success" class="success" aria-live="polite"></div>
+
+      <button type="submit" id="submit-btn">Submit</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

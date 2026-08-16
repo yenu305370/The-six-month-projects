@@ -1,0 +1,108 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 16px;
+  line-height: 1.5;
+}
+
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="text"],
+input[type="tel"] {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+#submit-btn {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+#submit-btn:hover {
+  background-color: #0052a3;
+}
+
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background-color: #d0d0d0;
+}
+
+.btn-edit {
+  background-color: #fbbc04;
+  color: #202124;
+}
+
+.btn-delete {
+  background-color: #d93025;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  color: #d93025;
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.success {
+  color: #1e8e3e;
+  font-size: 0.9rem;
+  min-height: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.divider {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #f8f9fa;
+  margin-bottom: 8px;
+  border: 1px solid #e8eaed;
+  border-radius: 4px;
+}
+
+.user-actions {
+  display: flex;
+  gap: 6px;
+}

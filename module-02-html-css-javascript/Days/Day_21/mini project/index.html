@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Signup Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>User Management</h2>
+
+  <form id="signup-form" novalidate>
+    <input type="hidden" id="user-id" />
+
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required />
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number (+2519... or 09...)</label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+    </div>
+
+    <p id="error-message" class="error" aria-live="polite"></p>
+    <p id="success-message" class="success" aria-live="polite"></p>
+
+    <div class="btn-group">
+      <button type="submit" id="submit-btn">Sign Up</button>
+      <button type="button" id="cancel-btn" class="btn-secondary hidden">Cancel Edit</button>
+    </div>
+  </form>
+
+  <hr class="divider" />
+
+  <h3>Registered Users (<span id="user-count">0</span>)</h3>
+  <ul id="users-list"></ul>
+
+  <script src="app.js"></script>
+</body>
+</html>
