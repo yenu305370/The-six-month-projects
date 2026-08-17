@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birr Watch · Currency Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="card">
+      <h1>🇪🇹 Birr Watch</h1>
+      <p class="subtitle">Real-time ETB Converter & Watchlist</p>
+    </header>
+
+    <!-- Notification Area -->
+    <div id="status-container"></div>
+
+    <!-- Converter Card -->
+    <section class="card">
+      <h2>Convert ETB</h2>
+      <form id="convert-form">
+        <div class="row">
+          <div class="form-group">
+            <label for="amount">Amount (ETB)</label>
+            <input type="number" id="amount" step="any" placeholder="100.00" />
+            <span id="amount-error" class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="currency">Target Currency</label>
+            <select id="currency"></select>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit" class="btn-primary">Convert</button>
+          <button type="button" id="btn-add-watchlist" class="btn-secondary">+ Watch</button>
+        </div>
+      </form>
+
+      <div id="conversion-result"></div>
+    </section>
+
+    <!-- Watchlist Card -->
+    <section class="card">
+      <h2>Watched Currencies</h2>
+      <div id="watchlist-container"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
