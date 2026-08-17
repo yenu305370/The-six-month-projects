@@ -3,71 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Habesha Eatery • Traditional Gourmet Kitchen</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Country Facts Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ambient-glow glow-1"></div>
-  <div class="ambient-glow glow-2"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
 
-  <div class="container">
-    <header class="hero">
-      <div class="badge-pill"></div>
-      <h1>Habesha Eatery Kitchen Suite</h1>
-    
+  <main class="app-card">
+    <header class="app-header">
+      <span class="badge">Geography Hub</span>
+      <h1>Country Explorer</h1>
+      <p class="subtitle">Search real-time metrics, regions, and currencies.</p>
     </header>
-
-    <!-- Metrics Ribbon -->
-    <div class="metrics-ribbon">
-      <div class="metric-card">
-        <div class="metric-label">Total Tickets</div>
-        <div class="metric-val" id="metric-total">13</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">In Clay Pot / Sauté</div>
-        <div class="metric-val text-amber" id="metric-active">0</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Plated on Injera</div>
-        <div class="metric-val text-emerald" id="metric-completed">0</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Kitchen Status</div>
-        <div class="metric-val text-cyan" id="metric-status">Ready</div>
-      </div>
-    </div>
-
-    <div class="command-bar">
-      <button id="start-btn" class="btn-premium" onclick="runRestaurantService()">
-        <span class="btn-icon">🥘</span> Fire Full Habesha Feast
-      </button>
-      <button id="reset-btn" class="btn-glass" onclick="resetBoard()">
-        <span class="btn-icon">↺</span> Reset Kitchen
-      </button>
-    </div>
     
-    <main class="grid-container" id="menu-grid">
-      <!-- Injected via app.js -->
-    </main>
-    
-    <section class="console-wrapper">
-      <div class="console-topbar">
-        <div class="console-dots">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-        </div>
-        <div class="console-title">Habesha KDS • Telemetry Log Feed @2026</div>
-        <button class="clear-btn" onclick="clearLogs()">Clear</button>
+    <form id="search-form" class="search-form">
+      <div class="input-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input 
+          type="text" 
+          id="country-input" 
+          aria-label="Enter country name" 
+          placeholder="Search country (e.g., Ethiopia, Japan)..." 
+          autocomplete="off"
+          required 
+        />
       </div>
-      <div class="console-body" id="log-feed">
-        <div class="log-entry system">[SYSTEM] Habesha Kitchen online. Berbere & Niter Kibbeh ready.</div>
-      </div>
-    </section>
-  </div>
+      <button type="submit" class="submit-btn">
+        <span>Explore</span>
+      </button>
+    </form>
+
+    <section id="facts" class="facts-wrapper" aria-live="polite"></section>
+  </main>
 
   <script src="app.js"></script>
 </body>

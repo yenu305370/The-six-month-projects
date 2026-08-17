@@ -1,197 +1,152 @@
-// 1. Habesha Eatery Menu & Station Setup 
-const menu = [
-  {
-    course: "Stage I: Traditional Drinks",
-    badge: "Bar Station",
-    items: [
-      { id: "drk1", name: "Pure Honey Tej Wine", time: 600 },
-      { id: "drk2", name: "Spiced Flaxseed Telba", time: 500 },
-      { id: "drk3", name: "House Crafted Tella Beer", time: 800 }
-    ]
-  },
-  {
-    course: "Stage II: Starters & Rolls",
-    badge: "Appetizer Station",
-    items: [
-      { id: "app1", name: "Crispy Sambusa Trio", time: 1000 },
-      { id: "app2", name: "Timatim Fitfit Salad", time: 800 },
-      { id: "app3", name: "Spiced Kategna with Kibbeh", time: 900 }
-    ]
-  },
-  {
-    course: "Stage III: Main Feast Platters",
-    badge: "Clay Pot & Grill Station",
-    items: [
-      { id: "main1", name: "Doro Wat with Boiled Egg", time: 2500 },
-      { id: "main2", name: "Special Sautéed Beef Tibs", time: 1800 },
-      { id: "main3", name: "Kitfo Tartare with Ayib & Gomen", time: 1600 },
-      { id: "main4", name: "Shiro Tegabino in Sizzling Pot", time: 1400 }
-    ]
-  },
-  {
-    course: "Stage IV: Traditional Coffee Ceremony",
-    badge: "Jebena Coffee Station",
-    items: [
-      { id: "des1", name: "Roasting Green Coffee Beans", time: 1200 },
-      { id: "des2", name: "Jebena Clay Pot Brew", time: 1500 },
-      { id: "des3", name: "Roasted Popcorn & Frankincense", time: 600 }
-    ]
+const API_KEY = "rc_live_4400a8d23a4040cf85ca681c344cd768";
+
+class CountryFacts {
+  constructor() {
+    this.out = document.querySelector("#facts");
+    this.form = document.querySelector("#search-form");
+    this.input = document.querySelector("#country-input");
+
+    this.init();
   }
-];
 
-let activeCount = 0;
-let completedCount = 0;
-const totalCount = menu.reduce((acc, c) => acc + c.items.length, 0);
-
-
-function updateMetrics(statusText = null) {
-  document.getElementById("metric-total").textContent = totalCount;
-  document.getElementById("metric-active").textContent = activeCount;
-  document.getElementById("metric-completed").textContent = completedCount;
-  if (statusText) {
-    document.getElementById("metric-status").textContent = statusText;
+  init() {
+    this.form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = this.input.value.trim();
+      if (query) this.fetchCountry(query);
+    });
+    
+    this.fetchCountry("Ethiopia");
   }
-}
 
-function addLog(text, type = "system") {
-  const feed = document.getElementById("log-feed");
-  const entry = document.createElement("div");
-  entry.className = `log-entry ${type}`;
-  
-  const timeStr = new Date().toLocaleTimeString('en-US', { 
-    hour12: false, 
-    hour: "2-digit", 
-    minute: "2-digit", 
-    second: "2-digit" 
-  });
+  showLoading() {
+    this.out.innerHTML = `<div class="loading">Loading...</div>`;
+  }
 
-  entry.textContent = `[${timeStr}] ${text}`;
-  feed.appendChild(entry);
-  feed.scrollTop = feed.scrollHeight;
-}
+  showError(message) {
+    this.out.innerHTML = `<p class="error">${message}</p>`;
+  }
 
-function clearLogs() {
-  document.getElementById("log-feed").innerHTML = "";
-  addLog("Habesha telemetry buffer cleared.");
-}
-
-function renderMenu() {
-  const grid = document.getElementById("menu-grid");
-  grid.innerHTML = "";
-
-  menu.forEach((station) => {
-    const col = document.createElement("div");
-    col.className = "station-column";
-    col.innerHTML = `
-      <div class="station-header">
-        <h2>${station.course}</h2>
-        <span class="station-badge">${station.badge}</span>
-      </div>
-      ${station.items.map(item => `
-        <div class="item-card" id="card-${item.id}">
-          <div class="item-top">
-            <span class="item-title">${item.name}</span>
-            <span class="item-time-pill">${item.time}ms</span>
-          </div>
-          <div class="item-middle">
-            <span class="item-status idle" id="status-${item.id}"> Queued</span>
-            <button class="btn-cook-single" id="btn-${item.id}" onclick="cookSingle('${item.id}')">Cook</button>
-          </div>
-          <div class="progress-rail">
-            <div class="progress-thumb" id="prog-${item.id}"></div>
-          </div>
-        </div>
-      `).join("")}
+  renderFact(container, labelText, valueText) {
+    const row = document.createElement("div");
+    row.className = "fact-row";
+    row.innerHTML = `
+      <span class="fact-label">${labelText}</span>
+      <span class="fact-value">${valueText || "N/A"}</span>
     `;
-    grid.appendChild(col);
-  });
-
-  updateMetrics("Ready");
-}
-
-
-function prepareItem(item) {
-  return new Promise((resolve) => {
-    const card = document.getElementById(`card-${item.id}`);
-    const status = document.getElementById(`status-${item.id}`);
-    const progress = document.getElementById(`prog-${item.id}`);
-    const singleBtn = document.getElementById(`btn-${item.id}`);
-
-    if (singleBtn) singleBtn.disabled = true
-
-    card.className = "item-card cooking";
-    status.className = "item-status cooking";
-    status.textContent = " Cooking...";
-
-    activeCount++;
-    updateMetrics("Cooking");
-    addLog(`Station fired: ${item.name}`, "cooking");
-    
-    progress.style.transitionDuration = `${item.time}ms`;
-    progress.style.width = "100%";
-
-    setTimeout(() => {
-      card.className = "item-card ready";
-      status.className = "item-status ready";
-      status.textContent = "✓ Plated on Injera";
-      progress.classList.add("done");
-
-      activeCount--;
-      completedCount++;
-      updateMetrics(completedCount === totalCount ? "Feast Served" : "In Service");
-
-      addLog(`✓ Plated: ${item.name} (${item.time}ms)`, "ready");
-      resolve(item.name);
-    }, item.time);
-  });
-}
-
-async function cookSingle(id) {
-  let target = null;
-  for (const c of menu) {
-    target = c.items.find(it => it.id === id);
-    if (target) break;
+    container.appendChild(row);
   }
-  if (target) {
-    await prepareItem(target);
-  }
-}
 
-async function runRestaurantService() {
-  const startBtn = document.getElementById("start-btn");
-  const resetBtn = document.getElementById("reset-btn");
+  async fetchCountry(name) {
+    this.showLoading();
 
-  startBtn.disabled = true;
-  resetBtn.disabled = true;
+    try {
+      const response = await fetch(
+        `https://api.restcountries.com/countries/v5?q=${encodeURIComponent(name)}&pretty=1`,
+        {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type": "application/json"
+          }
+        }
+      );
 
-  addLog(" Habesha Feast Initiated: Serving Drinks & Appetizers...", "course");
+      if (!response.ok) {
+        throw new Error(
+          response.status === 404 ? "Country not found." : `Error: ${response.status} ${response.statusText}`
+        );
+      }
 
-  for (let i = 0; i < menu.length; i++) {
-    const course = menu[i];
-    if (i > 0) {
-      addLog(` Advancing Service: Preparing ${course.course}...`, "course");
+      const payload = await response.json();
+      
+      console.log("REST Countries v5 Response:", payload);
+      
+      let country = payload;
+      if (payload.data && Array.isArray(payload.data)) country = payload.data[0];
+      else if (payload.data?.objects && Array.isArray(payload.data.objects)) country = payload.data.objects[0];
+      else if (payload.data && typeof payload.data === "object") country = payload.data;
+      else if (Array.isArray(payload)) country = payload[0];
+
+      if (!country) {
+        throw new Error("No country details found.");
+      }
+      
+      const commonName =
+        country.names?.common ||
+        country.name?.common ||
+        country.country_name ||
+        country.common_name ||
+        (typeof country.name === "string" ? country.name : null) ||
+        name;
+      
+      let capital = "N/A";
+      const capData = country.capitals || country.capital;
+      if (Array.isArray(capData) && capData.length > 0) {
+        capital = typeof capData[0] === "object" ? capData[0].name || capData[0].capital : capData[0];
+      } else if (typeof capData === "string") {
+        capital = capData;
+      }
+      
+      const popRaw =
+        country.population ??
+        country.demographics?.population ??
+        country.demography?.population;
+      const population = popRaw !== undefined && popRaw !== null ? Number(popRaw).toLocaleString() : "N/A";
+
+      
+      const region =
+        country.geography?.region ||
+        country.region ||
+        country.continent ||
+        "N/A";
+      
+      let currencies = "N/A";
+      const currData = country.currencies || country.currency;
+      if (Array.isArray(currData)) {
+        currencies = currData
+          .map((c) => (typeof c === "object" ? `${c.name || c.code} (${c.symbol || c.code || ""})` : c))
+          .join(", ");
+      } else if (currData && typeof currData === "object") {
+        currencies = Object.values(currData)
+          .map((c) => (typeof c === "object" ? (c.symbol ? `${c.name} (${c.symbol})` : c.name || c.code) : c))
+          .join(", ");
+      } else if (typeof currData === "string") {
+        currencies = currData;
+      }
+
+      
+      const flagSrc =
+        country.flag?.url_svg ||
+        country.flag?.url_png ||
+        country.flags?.svg ||
+        country.flags?.png ||
+        (typeof country.flag === "string" && country.flag.startsWith("http") ? country.flag : null);
+
+      
+      this.out.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "card";
+
+      if (flagSrc) {
+        const flag = document.createElement("img");
+        flag.src = flagSrc;
+        flag.alt = `Flag of ${commonName}`;
+        flag.className = "flag-img";
+        card.appendChild(flag);
+      }
+
+      this.renderFact(card, "Common Name", commonName);
+      this.renderFact(card, "Capital", capital);
+      this.renderFact(card, "Population", population);
+      this.renderFact(card, "Region", region);
+      this.renderFact(card, "Currencies", currencies);
+
+      this.out.appendChild(card);
+    } catch (err) {
+      this.showError(err.message);
     }
-    
-    const coursePromises = course.items.map(item => prepareItem(item));
-    const results = await Promise.all(coursePromises);
-
-    addLog(` Course Plated & Served: ${results.join(", ")}`, "course");
   }
-
-  addLog(" Full Habesha Feast & Coffee Ceremony Complete! Enjoy your meal!", "finish");
-  startBtn.disabled = false;
-  resetBtn.disabled = false;
 }
 
-function resetBoard() {
-  activeCount = 0;
-  completedCount = 0;
-  document.getElementById("log-feed").innerHTML = "";
-  renderMenu();
-  addLog("Kitchen reset. Ready for the next Habesha Feast order.", "system");
-  document.getElementById("start-btn").disabled = false;
-  document.getElementById("reset-btn").disabled = false;
-}
-
-
-renderMenu();
+new CountryFacts();
