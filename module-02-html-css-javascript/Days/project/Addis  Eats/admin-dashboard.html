@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Addis Eats</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <h2 style="font-size: 1.3rem; color: var(--primary); margin-bottom: 1rem;">🍲 Addis Admin</h2>
+      <a href="#analytics" class="active" data-view="analytics">📊 Analytics</a>
+      <a href="#orders" data-view="orders">📦 Orders Management</a>
+      <a href="#dishes" data-view="dishes">🍔 Menu Dishes (CRUD)</a>
+      <div style="margin-top: auto;">
+        <button id="adminLogoutBtn" style="color: #ef4444;">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-content">
+      <!-- Top Bar -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 id="viewTitle" style="font-size: 1.75rem;">Dashboard & Analytics</h1>
+        <a href="index.html" class="btn btn-secondary" target="_blank">View Customer Site ↗</a>
+      </div>
+
+      <!-- SECTION 1: Analytics View -->
+      <section id="sectionAnalytics">
+        <div class="admin-stats-grid">
+          <div class="stat-box">
+            <h4>Total Revenue</h4>
+            <p id="statRevenue">ETB 0.00</p>
+          </div>
+          <div class="stat-box">
+            <h4>Total Orders</h4>
+            <p id="statOrdersCount">0</p>
+          </div>
+          <div class="stat-box">
+            <h4>Average Order Value</h4>
+            <p id="statAOV">ETB 0.00</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+          <!-- Top Selling Dishes -->
+          <div class="stat-box">
+            <h3 style="margin-bottom: 1rem;">🔥 Top Selling Dishes</h3>
+            <div id="topDishesList" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;"></div>
+          </div>
+
+          <!-- Order Status Breakdown -->
+          <div class="stat-box">
+            <h3 style="margin-bottom: 1rem;">📈 Order Status Distribution</h3>
+            <div id="statusDistribution" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Orders View -->
+      <section id="sectionOrders" style="display: none;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+          <input type="search" id="orderSearchInput" class="search-input" style="max-width: 320px;" placeholder="Search by ID, customer name, phone...">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Area</th>
+                <th>Total (ETB)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Dishes CRUD View -->
+      <section id="sectionDishes" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;">
+          <input type="search" id="dishSearchInput" class="search-input" style="max-width: 320px;" placeholder="Search dishes...">
+          <button class="btn btn-primary" id="openAddDishModalBtn">+ Add New Dish</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Dish</th>
+                <th>Category</th>
+                <th>Price (ETB)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dishesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div id="adminOrderDetailModal" class="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAdminModal('adminOrderDetailModal')">&times;</button>
+      <h2 style="margin-bottom: 1rem;">Order Details</h2>
+      <div id="adminOrderDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Dish Form Modal (Add / Edit) -->
+  <div id="dishFormModal" class="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAdminModal('dishFormModal')">&times;</button>
+      <h2 id="dishFormTitle" style="margin-bottom: 1rem;">Add New Dish</h2>
+      
+      <form id="dishCrudForm">
+        <input type="hidden" id="dishFormId">
+
+        <div class="form-group">
+          <label for="formDishName">Dish Name *</label>
+          <input type="text" id="formDishName" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="formDishCategory">Category *</label>
+          <select id="formDishCategory" class="form-input" required>
+            <option value="ethiopian">Ethiopian</option>
+            <option value="pizza">Pizza</option>
+            <option value="burgers">Burgers</option>
+            <option value="drinks">Drinks</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="formDishPrice">Price (ETB) *</label>
+          <input type="number" id="formDishPrice" class="form-input" min="1" step="0.5" required>
+        </div>
+
+        <div class="form-group">
+          <label for="formDishImage">Image URL *</label>
+          <input type="url" id="formDishImage" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="formDishIngredients">Ingredients (comma separated)</label>
+          <input type="text" id="formDishIngredients" class="form-input" placeholder="e.g. Beef, Rosemary, Garlic">
+        </div>
+
+        <div class="form-group">
+          <label for="formDishDesc">Description</label>
+          <textarea id="formDishDesc" class="form-input" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Save Dish</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

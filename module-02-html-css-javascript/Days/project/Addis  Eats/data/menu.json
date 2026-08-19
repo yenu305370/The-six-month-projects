@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "name": "Special Doro Wat",
+    "description": "Traditional slow-simmered spicy chicken drumstick and boiled egg in authentic rich berbere stew, served with fresh teff injera.",
+    "price": 480,
+    "category": "ethiopian",
+    "image": "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Chicken Drumstick", "Berbere", "Niter Kibbeh", "Boiled Egg", "Red Onions", "Teff Injera"]
+  },
+  {
+    "id": 2,
+    "name": "Shekla Tibs",
+    "description": "Sizzling prime beef cubes pan-seared with rosemary, garlic, sliced red onions, and green chilies, served on a burning clay burner.",
+    "price": 420,
+    "category": "ethiopian",
+    "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Prime Beef Tenderloin", "Rosemary", "Garlic", "Green Chilies", "Red Onions", "Awaze Dip"]
+  },
+  {
+    "id": 3,
+    "name": "Special Beyaynetu",
+    "description": "Colorful feast of traditional fasting wat combinations including Shiro, Misir, Kik Alicha, Gomen, and Fosolia over soft injera.",
+    "price": 290,
+    "category": "ethiopian",
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Shiro", "Misir Wat", "Kik Alicha", "Gomen", "Fosolia", "Atkilt", "Injera"]
+  },
+  {
+    "id": 4,
+    "name": "Tegabino Shiro",
+    "description": "Creamy, slow-simmered spiced chickpea flour stew served bubbling hot in an earthen pot with fresh kibe or olive oil.",
+    "price": 250,
+    "category": "ethiopian",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Spiced Chickpea Flour", "Garlic", "Tomato Purée", "Green Chili", "Niter Kibbeh", "Injera"]
+  },
+  {
+    "id": 5,
+    "name": "Bole BBQ Beef Burger",
+    "description": "Flame-grilled 200g double beef patty topped with aged cheddar, caramelized red onions, crisp lettuce, and smoky house sauce on brioche.",
+    "price": 350,
+    "category": "burgers",
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Prime Beef Patty", "Brioche Bun", "Cheddar Cheese", "Caramelized Onions", "Pickles", "House BBQ Sauce"]
+  },
+  {
+    "id": 6,
+    "name": "Zesty Crispy Chicken Burger",
+    "description": "Buttermilk-brined fried chicken breast layered with sweet-tangy slaw, pickled jalapeños, and honey mustard glaze.",
+    "price": 320,
+    "category": "burgers",
+    "image": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Crispy Chicken Breast", "Brioche Bun", "Coleslaw", "Pickled Jalapeños", "Honey Mustard Sauce"]
+  },
+  {
+    "id": 7,
+    "name": "Smoky Mushroom Swiss Burger",
+    "description": "Handmade beef patty smothered in sautéed butter mushrooms, melted Swiss cheese, and truffle herb aioli.",
+    "price": 360,
+    "category": "burgers",
+    "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Beef Patty", "Swiss Cheese", "Sautéed Mushrooms", "Truffle Aioli", "Arugula", "Artisan Bun"]
+  },
+  {
+    "id": 8,
+    "name": "Addis Meat Deluxe Pizza",
+    "description": "Hand-stretched sourdough crust layered with spiced tomato sauce, mozzarella, seasoned minced beef, pepperoni, and bell peppers.",
+    "price": 490,
+    "category": "pizza",
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Sourdough Crust", "Spiced Tomato Sauce", "Mozzarella", "Minced Beef", "Pepperoni", "Bell Peppers", "Black Olives"]
+  },
+  {
+    "id": 9,
+    "name": "Margherita Classica",
+    "description": "Simple Italian style pizza with San Marzano crushed tomatoes, creamy fresh buffalo mozzarella, fragrant basil, and virgin olive oil.",
+    "price": 390,
+    "category": "pizza",
+    "image": "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["San Marzano Tomato", "Buffalo Mozzarella", "Fresh Basil", "Extra Virgin Olive Oil", "Sea Salt"]
+  },
+  {
+    "id": 10,
+    "name": "Chicken BBQ Supreme Pizza",
+    "description": "Woodfired crust topped with sweet & smoky barbecue reduction, grilled chicken strips, red onion rings, sweetcorn, and cilantro.",
+    "price": 460,
+    "category": "pizza",
+    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Grilled Chicken", "Mozzarella", "BBQ Sauce Base", "Red Onions", "Sweetcorn", "Cilantro"]
+  },
+  {
+    "id": 11,
+    "name": "Triple Layered Spris Juice",
+    "description": "Freshly pureed layered avocado, sweet mango, and papaya fruit juice served with fresh lime wedge and Vimto drizzle.",
+    "price": 160,
+    "category": "drinks",
+    "image": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Hass Avocado", "Fresh Mango", "Papaya", "Lime Wedge", "Vimto Fruit Drizzle"]
+  },
+  {
+    "id": 12,
+    "name": "Traditional Jebena Buna Ceremony",
+    "description": "Single-origin Yirgacheffe coffee brewed in a traditional black clay pot, served with Tena'adam rue leaves and popcorn.",
+    "price": 90,
+    "category": "drinks",
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=60",
+    "ingredients": ["Roasted Yirgacheffe Coffee Beans", "Tena'adam (Rue)", "Spring Water", "Complimentary Popcorn"]
+  }
+]
