@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addis Eats | Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-login.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <h2>Addis Eats 🍽️</h2>
+      <nav>
+        <button id="nav-orders" class="active" onclick="switchSection('orders')">Live Orders</button>
+        <button id="nav-menu" onclick="switchSection('menu')">Menu Management</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+      <!-- Section 1: Order Management -->
+      <section id="orders-section">
+        <div class="section-header">
+          <h2>Live Orders</h2>
+          <button class="btn-secondary" onclick="clearDeliveredOrders()">Clear Completed</button>
+        </div>
+
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Time</th>
+                <th>Customer Details</th>
+                <th>Items Ordered</th>
+                <th>Total (ETB)</th>
+                <th>Status</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Dish CRUD Management -->
+      <section id="menu-section" class="hidden">
+        <h2>Menu Management</h2>
+
+       <!-- Create Dish Form -->
+<form id="add-dish-form" class="admin-form" onsubmit="handleCreateDish(event)">
+  <div class="form-group">
+    <label for="dish-name">Dish Name</label>
+    <input 
+      type="text" 
+      id="dish-name" 
+      placeholder="e.g. Special Kitfo" 
+      required 
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="dish-cat">Category</label>
+    <input 
+      type="text" 
+      id="dish-cat" 
+      placeholder="e.g. Traditional, Grill" 
+      required 
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="dish-price">Price (ETB)</label>
+    <input 
+      type="number" 
+      id="dish-price" 
+      placeholder="e.g. 450" 
+      min="1" 
+      step="0.01" 
+      required 
+    />
+  </div>
+
+  <div class="form-group full-width">
+    <label for="dish-desc">Description</label>
+    <textarea 
+      id="dish-desc" 
+      placeholder="Dish ingredients and preparation details..." 
+      required
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary">Add Dish to Menu</button>
+</form>
+
+        <!-- Read / Update / Delete Dish Grid -->
+        <div id="admin-menu-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Dish Modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Edit Dish</h3>
+      <form id="edit-dish-form" onsubmit="handleSaveEdit(event)">
+  <!-- Hidden ID for state tracking -->
+  <input type="hidden" id="edit-dish-id" />
+
+  <div class="form-group">
+    <label for="edit-dish-name">Dish Name</label>
+    <input 
+      type="text" 
+      id="edit-dish-name" 
+      name="dishName"
+      placeholder="e.g. Special Kitfo" 
+      autocomplete="off"
+      required 
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="edit-dish-cat">Category</label>
+    <input 
+      type="text" 
+      id="edit-dish-cat" 
+      name="dishCategory"
+      placeholder="e.g. Traditional, Grill" 
+      autocomplete="off"
+      required 
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="edit-dish-price">Price (ETB)</label>
+    <input 
+      type="number" 
+      id="edit-dish-price" 
+      name="dishPrice"
+      placeholder="e.g. 450" 
+      min="1" 
+      step="0.01" 
+      required 
+    />
+  </div>
+
+  <div class="form-group full-width">
+    <label for="edit-dish-desc">Description</label>
+    <textarea 
+      id="edit-dish-desc" 
+      name="dishDescription"
+      placeholder="Update ingredients, spice levels, or serving notes..." 
+      rows="3"
+      required
+    ></textarea>
+  </div>
+
+  <div class="modal-actions">
+    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+    <button type="submit" class="btn-primary">Save Changes</button>
+  </div>
+</form>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
