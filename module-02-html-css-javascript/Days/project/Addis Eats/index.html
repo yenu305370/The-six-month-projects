@@ -5,22 +5,165 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Addis Eats | Premium Addis Ababa Delivery</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- Leaflet map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 </head>
 <body>
-  <!-- Clean Navigation Header -->
-  <header class="nav-header">
+  <!-- Navigation Header -->
+  <header class="nav-header" id="navHeader">
     <div class="nav-container">
+
+      <!-- Brand -->
       <a href="index.html" class="brand">
         <span class="brand-dot"></span>
         <span>Addis Eats</span>
       </a>
+
+      <!-- Centre nav links -->
+      <nav class="nav-links" id="navLinks" role="navigation" aria-label="Main navigation">
+        <a href="#menu-anchor" class="nav-link active">Menu</a>
+        <a href="#menu-anchor" class="nav-link" data-cat="ethiopian">Ethiopian</a>
+        <a href="#menu-anchor" class="nav-link" data-cat="burgers">Burgers</a>
+        <a href="#menu-anchor" class="nav-link" data-cat="pizza">Pizza</a>
+        <a href="#menu-anchor" class="nav-link" data-cat="drinks">Drinks</a>
+      </nav>
+
+      <!-- Right tools -->
       <div class="header-tools">
         <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode">🌙</button>
-        <button id="orderHistoryBtn" class="icon-btn" title="Past Orders">📋</button>
-        <a href="admin-login.html" class="icon-btn" title="Admin Portal">⚙️</a>
+        <button id="orderHistoryBtn" class="icon-btn nav-history-btn" title="Past Orders">
+          <!-- Receipt icon -->
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </button>
+        <a href="#menu-anchor" class="nav-cta-btn">
+          <!-- Cart icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          Order Now
+        </a>
+        <a href="admin-login.html" class="icon-btn" title="Admin Portal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M20 21a8 8 0 1 0-16 0"/>
+          </svg>
+        </a>
+
+        <!-- Hamburger (mobile) -->
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+
     </div>
   </header>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION — Minimalist
+       ═══════════════════════════════════════════════ -->
+  <section class="hero">
+
+    <!-- Background -->
+    <div class="hero-bg">
+      <div class="hero-bg-img"></div>
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <!-- Centre content -->
+    <div class="hero-body">
+
+      <!-- Badge -->
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        Now delivering across Addis Ababa
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-heading">
+        Real Addis flavours,<br>
+        <em class="hero-heading-em">at your door.</em>
+      </h1>
+
+      <!-- Sub -->
+      <p class="hero-sub">
+        Ethiopian classics and international favourites — hot, fresh, in under 45 min.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-cta">
+        <a href="#menu-anchor" class="hero-btn-primary">
+          Order Now
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#menu-anchor" class="hero-btn-ghost">View Menu</a>
+      </div>
+
+      <!-- Rotating dish strip -->
+      <div class="hero-dishes">
+        <div class="hero-dish-track" id="heroDishTrack">
+          <div class="hero-dish-item">
+            <img src="image/SpecialDoroWat.jpg"        alt="Doro Wat" />
+            <span>Doro Wat</span>
+          </div>
+          <div class="hero-dish-item">
+            <img src="image/sheklaTibs.avif"           alt="Shekla Tibs" />
+            <span>Shekla Tibs</span>
+          </div>
+          <div class="hero-dish-item">
+            <img src="image/DeluxePizzza.avif"         alt="Deluxe Pizza" />
+            <span>Deluxe Pizza</span>
+          </div>
+          <div class="hero-dish-item">
+            <img src="image/SprisJuice.avif"           alt="Spris Juice" />
+            <span>Spris Juice</span>
+          </div>
+          <div class="hero-dish-item">
+            <img src="image/BeefBurger.avif"           alt="BBQ Burger" />
+            <span>BBQ Burger</span>
+          </div>
+          <div class="hero-dish-item">
+            <img src="image/SpecialBeyaynetu.jpg"      alt="Beyaynetu" />
+            <span>Beyaynetu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat pills -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>&lt; 45 min delivery</span>
+        </div>
+        <span class="hero-stat-sep"></span>
+        <div class="hero-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>11 areas</span>
+        </div>
+        <span class="hero-stat-sep"></span>
+        <div class="hero-stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>12+ dishes</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll cue -->
+    <a href="#menu-anchor" class="hero-scroll-cue" aria-label="Scroll to menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+
+  </section>
+
+  <!-- Anchor target -->
+  <div id="menu-anchor"></div>
 
   <!-- Main Portal Layout -->
   <main class="layout">
@@ -91,56 +234,129 @@
 
   <!-- Checkout & Location Modal -->
   <div id="checkoutModal" class="modal-overlay">
-    <div class="modal-sheet">
+    <div class="modal-sheet modal-sheet--wide">
       <button class="modal-close" id="closeCheckout">&times;</button>
-      <h2 style="font-size: 1.25rem; margin-bottom: 1.25rem;">Delivery & Location</h2>
-      
-      <form id="orderForm">
-        <div class="form-field">
-          <label for="orderName">Customer Name</label>
-          <input type="text" id="orderName" placeholder="Abebe Kebede" required>
-        </div>
+      <h2 class="modal-title">Delivery &amp; Location</h2>
 
-        <div class="form-field">
-          <label for="orderPhone">Phone Number (Ethiopian)</label>
-          <input type="tel" id="orderPhone" placeholder="0911234567" required>
-        </div>
+      <div class="checkout-grid">
 
-        <div class="form-field">
-          <label for="orderSubcity">Delivery Subcity / Neighborhood</label>
-          <select id="orderSubcity">
-            <option value="Bole" data-fee="50" data-eta="25-35 min">Bole (ETB 50 • ~30 min)</option>
-            <option value="Kazanchis" data-fee="55" data-eta="25-35 min">Kazanchis (ETB 55 • ~30 min)</option>
-            <option value="Old Airport" data-fee="65" data-eta="35-45 min">Old Airport (ETB 65 • ~40 min)</option>
-            <option value="Sarbet" data-fee="60" data-eta="30-40 min">Sarbet (ETB 60 • ~35 min)</option>
-            <option value="Mexico / Lideta" data-fee="65" data-eta="35-45 min">Mexico / Lideta (ETB 65 • ~40 min)</option>
-            <option value="Piassa / Arat Kilo" data-fee="75" data-eta="40-50 min">Piassa / Arat Kilo (ETB 75 • ~45 min)</option>
-            <option value="Megenagna" data-fee="60" data-eta="30-40 min">Megenagna (ETB 60 • ~35 min)</option>
-            <option value="Gerji" data-fee="65" data-eta="35-45 min">Gerji (ETB 65 • ~40 min)</option>
-            <option value="CMC / Ayat" data-fee="90" data-eta="45-60 min">CMC / Ayat (ETB 90 • ~50 min)</option>
-            <option value="Lebu / Jomo" data-fee="85" data-eta="45-55 min">Lebu / Jomo (ETB 85 • ~50 min)</option>
-            <option value="Summit" data-fee="95" data-eta="50-65 min">Summit (ETB 95 • ~55 min)</option>
-          </select>
-        </div>
+        <!-- Left: form -->
+        <form id="orderForm" class="checkout-form">
 
-        <div class="form-field">
-          <label for="orderLandmark">Specific Landmark / House No. (Optional)</label>
-          <input type="text" id="orderLandmark" placeholder="Near Edna Mall, behind the bank...">
-        </div>
-
-        <div style="background: var(--bg); padding: 0.9rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-            <span>Estimated Arrival:</span>
-            <strong id="modalEta">25-35 min</strong>
+          <div class="form-field">
+            <label for="orderName">Customer Name</label>
+            <input type="text" id="orderName" placeholder="Abebe Kebede" required>
           </div>
-          <div style="display: flex; justify-content: space-between;">
-            <span>Grand Total:</span>
-            <strong id="modalTotal" style="color: var(--primary);">ETB 0.00</strong>
+
+          <div class="form-field">
+            <label for="orderPhone">Phone Number (Ethiopian)</label>
+            <input type="tel" id="orderPhone" placeholder="0911234567" required>
           </div>
+
+          <div class="form-field">
+            <label for="orderSubcity">Delivery Area</label>
+            <select id="orderSubcity">
+              <option value="Bole">Bole (ETB 50 • ~30 min)</option>
+              <option value="Kazanchis">Kazanchis (ETB 55 • ~30 min)</option>
+              <option value="Old Airport">Old Airport (ETB 65 • ~40 min)</option>
+              <option value="Sarbet">Sarbet (ETB 60 • ~35 min)</option>
+              <option value="Mexico / Lideta">Mexico / Lideta (ETB 65 • ~40 min)</option>
+              <option value="Piassa / Arat Kilo">Piassa / Arat Kilo (ETB 75 • ~45 min)</option>
+              <option value="Megenagna">Megenagna (ETB 60 • ~35 min)</option>
+              <option value="Gerji">Gerji (ETB 65 • ~40 min)</option>
+              <option value="CMC / Ayat">CMC / Ayat (ETB 90 • ~50 min)</option>
+              <option value="Lebu / Jomo">Lebu / Jomo (ETB 85 • ~50 min)</option>
+              <option value="Summit">Summit (ETB 95 • ~55 min)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="orderLandmark">Landmark / House No.</label>
+            <input type="text" id="orderLandmark" placeholder="Near Edna Mall, behind the bank...">
+          </div>
+
+          <!-- hidden coords filled by map -->
+          <input type="hidden" id="orderLat">
+          <input type="hidden" id="orderLng">
+
+          <div class="order-summary-box">
+            <div class="order-summary-row">
+              <span>Estimated Arrival</span>
+              <strong id="modalEta">25-35 min</strong>
+            </div>
+            <div class="order-summary-row">
+              <span>Grand Total</span>
+              <strong id="modalTotal" class="order-total-value">ETB 0.00</strong>
+            </div>
+          </div>
+
+          <!-- Payment method -->
+          <div class="form-field">
+            <span class="form-field-group-label">Payment Method</span>
+            <div class="payment-options" id="paymentOptions">
+
+              <label class="payment-option" id="payOptTelebirr">
+                <input type="radio" name="paymentMethod" value="telebirr" checked />
+                <div class="payment-option-body">
+                  <div class="payment-option-icon payment-option-icon--telebirr">
+                    <!-- Telebirr "T" wordmark -->
+                    <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+                      <rect width="40" height="40" rx="8" fill="#00A651"/>
+                      <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle"
+                            font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">t</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Telebirr</strong>
+                    <span>Pay via Ethio Telecom mobile wallet</span>
+                  </div>
+                </div>
+                <span class="payment-option-check">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </label>
+
+              <label class="payment-option" id="payOptCash">
+                <input type="radio" name="paymentMethod" value="cash" />
+                <div class="payment-option-body">
+                  <div class="payment-option-icon payment-option-icon--cash">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="6" width="20" height="12" rx="2"/>
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M6 12h.01M18 12h.01"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Cash on Delivery</strong>
+                    <span>Pay when your order arrives</span>
+                  </div>
+                </div>
+                <span class="payment-option-check">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </label>
+
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Place Order</button>
+        </form>
+
+        <!-- Right: map -->
+        <div class="checkout-map-col">
+          <div class="map-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Pin your delivery location
+          </div>
+          <div id="deliveryMap" class="delivery-map"></div>
+          <button type="button" class="map-gps-btn" id="mapGpsBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M16.95 7.05l2.12-2.12M4.93 19.07l2.12-2.12"/></svg>
+            Use My GPS Location
+          </button>
+          <p class="map-hint">Tap the map to drop a pin, or use GPS to auto-detect.</p>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Confirm & Place Order</button>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -158,6 +374,90 @@
       <button class="modal-close" id="closeHistory">&times;</button>
       <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Order History</h2>
       <div id="historyContent" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 400px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Telebirr Payment Modal -->
+  <div id="telebirrModal" class="modal-overlay">
+    <div class="modal-sheet telebirr-sheet">
+
+      <!-- Header -->
+      <div class="telebirr-header">
+        <div class="telebirr-logo">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="10" fill="#00A651"/>
+            <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle"
+                  font-size="22" font-weight="800" fill="#fff" font-family="sans-serif">t</text>
+          </svg>
+          <span>telebirr</span>
+        </div>
+        <button class="modal-close" id="closeTelebirr">&times;</button>
+      </div>
+
+      <!-- Merchant info -->
+      <div class="telebirr-merchant">
+        <div class="telebirr-merchant-icon">🍽️</div>
+        <div>
+          <strong>Addis Eats</strong>
+          <span>Food Delivery</span>
+        </div>
+      </div>
+
+      <!-- Amount display -->
+      <div class="telebirr-amount">
+        <span class="telebirr-amount-label">Amount to Pay</span>
+        <span class="telebirr-amount-value" id="telebirrAmount">ETB 0.00</span>
+      </div>
+
+      <!-- Steps -->
+      <div class="telebirr-steps">
+        <div class="telebirr-step" id="tbStep1">
+          <div class="telebirr-step-num">1</div>
+          <div class="telebirr-step-text">
+            <strong>Open Telebirr app</strong>
+            <span>on your phone</span>
+          </div>
+        </div>
+        <div class="telebirr-step-divider"></div>
+        <div class="telebirr-step" id="tbStep2">
+          <div class="telebirr-step-num">2</div>
+          <div class="telebirr-step-text">
+            <strong>Pay to merchant</strong>
+            <span>Addis Eats — <strong id="telebirrMerchantCode">3456</strong></span>
+          </div>
+        </div>
+        <div class="telebirr-step-divider"></div>
+        <div class="telebirr-step" id="tbStep3">
+          <div class="telebirr-step-num">3</div>
+          <div class="telebirr-step-text">
+            <strong>Enter reference</strong>
+            <span>Copy the code below</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference number -->
+      <div class="telebirr-ref-box">
+        <span class="telebirr-ref-label">Payment Reference</span>
+        <div class="telebirr-ref-value-row">
+          <code id="telebirrRef" class="telebirr-ref-code">AE-000000</code>
+          <button type="button" class="telebirr-copy-btn" id="telebirrCopyBtn" title="Copy">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirm button -->
+      <button type="button" class="btn btn-primary btn-full" id="telebirrConfirmBtn">
+        I've Paid — Confirm Order
+      </button>
+
+      <p class="telebirr-note">
+        Your order will be confirmed once payment is verified by our team.
+      </p>
+
     </div>
   </div>
 

@@ -3,8 +3,9 @@
  * Addis Eats - Customer Application Logic
  */
 
+const CACHE_VERSION = 'v3';
 const STORAGE = {
-  MENU: 'addiseats_menu',
+  MENU: `addiseats_menu_${CACHE_VERSION}`,
   ORDERS: 'addiseats_orders',
   CART: 'addiseats_cart',
   FAVORITES: 'addiseats_favorites',
@@ -71,12 +72,24 @@ const el = {
   historyContent: document.getElementById('historyContent')
 };
 
+// ─── Hero dish track: duplicate items for seamless loop ──────────────────────
+function initHeroDishTrack() {
+  const track = document.getElementById('heroDishTrack');
+  if (!track) return;
+  // Clone all items and append for infinite scroll illusion
+  track.innerHTML += track.innerHTML;
+}
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   loadStoredData();
   fetchMenu();
   attachEvents();
+  initNav();
+  initHeroDishTrack();
+  initGpsButton();
+  initTelebirrModal();
 });
 
 function initTheme() {
@@ -140,7 +153,7 @@ function renderCatalog() {
 
   el.foodGrid.innerHTML = filtered.map(dish => {
     const isFav = favorites.includes(dish.id);
-    const fallbackUrl = `https://placehold.co/400x250?text=${encodeURIComponent(dish.name)}`;
+    const fallbackUrl = `https://placehold.com/400x250?text=${encodeURIComponent(dish.name)}`;
     return `
       <article class="food-card">
         <div class="food-image-wrap">
@@ -288,6 +301,8 @@ function attachEvents() {
   el.openCheckoutModal.addEventListener('click', () => {
     updateModalPricing();
     el.checkoutModal.classList.add('active');
+    // Initialise map the first time the modal opens
+    initDeliveryMap();
   });
 
   el.orderSubcity.addEventListener('change', () => {
@@ -308,38 +323,141 @@ function attachEvents() {
       return;
     }
 
-    const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
-    const loc = el.orderSubcity.value;
-    const fee = LOCATION_DATA[loc]?.fee || 50;
+    const subtotal     = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    const loc          = el.orderSubcity.value;
+    const fee          = LOCATION_DATA[loc]?.fee || 50;
+    const total        = subtotal + fee;
+    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cash';
 
+    // Build the order record (shared by both payment paths)
+    const orderId = 'ADD-' + Date.now().toString().slice(-5);
     const orderRecord = {
-      orderId: 'ADD-' + Date.now().toString().slice(-5),
+      orderId,
       createdAt: new Date().toISOString(),
       customer: {
         name: el.orderName.value.trim(),
-        phone: phone,
+        phone,
         area: loc,
-        landmark: el.orderLandmark.value.trim()
+        landmark: el.orderLandmark.value.trim(),
+        lat: document.getElementById('orderLat').value || null,
+        lng: document.getElementById('orderLng').value || null,
       },
       items: [...cart],
       deliveryFee: fee,
-      total: subtotal + fee,
-      status: 'pending'
+      total,
+      paymentMethod,
+      paymentStatus: paymentMethod === 'cash' ? 'pay_on_delivery' : 'pending',
+      status: 'pending',
     };
 
-    const pastOrders = JSON.parse(localStorage.getItem(STORAGE.ORDERS)) || [];
-    pastOrders.unshift(orderRecord);
-    localStorage.setItem(STORAGE.ORDERS, JSON.stringify(pastOrders));
-
-    cart = [];
-    saveTray();
-    el.checkoutModal.classList.remove('active');
-    el.orderForm.reset();
-    alert(`Thank you! Order #${orderRecord.orderId} placed for delivery in ${loc}.`);
+    if (paymentMethod === 'telebirr') {
+      // Show Telebirr modal instead of finalising right away
+      openTelebirrModal(orderRecord);
+    } else {
+      // Cash on delivery — finalise immediately
+      finaliseOrder(orderRecord);
+    }
   });
 
   // History Button
   el.orderHistoryBtn.addEventListener('click', openHistoryModal);
+}
+
+// ─── Order finalisation ───────────────────────────────────────────────────────
+function finaliseOrder(orderRecord) {
+  const pastOrders = JSON.parse(localStorage.getItem(STORAGE.ORDERS)) || [];
+  pastOrders.unshift(orderRecord);
+  localStorage.setItem(STORAGE.ORDERS, JSON.stringify(pastOrders));
+
+  cart = [];
+  saveTray();
+  el.checkoutModal.classList.remove('active');
+  el.orderForm.reset();
+  document.getElementById('orderLat').value = '';
+  document.getElementById('orderLng').value = '';
+
+  const method = orderRecord.paymentMethod === 'telebirr' ? 'via Telebirr' : '(Cash on Delivery)';
+  alert(`✅ Order #${orderRecord.orderId} placed ${method}!\nDelivering to ${orderRecord.customer.area}.`);
+}
+
+// ─── Telebirr payment flow ────────────────────────────────────────────────────
+let _pendingTelebirrOrder = null;
+
+function openTelebirrModal(orderRecord) {
+  _pendingTelebirrOrder = orderRecord;
+
+  // Generate a readable reference code
+  const ref = 'AE-' + orderRecord.orderId.replace('ADD-', '') +
+              Math.floor(10 + Math.random() * 90);
+
+  document.getElementById('telebirrAmount').textContent = formatBirr(orderRecord.total);
+  document.getElementById('telebirrRef').textContent    = ref;
+
+  // Store ref on the order
+  _pendingTelebirrOrder.telebirrRef = ref;
+
+  // Close checkout, open Telebirr
+  el.checkoutModal.classList.remove('active');
+  document.getElementById('telebirrModal').classList.add('active');
+}
+
+function initTelebirrModal() {
+  const modal       = document.getElementById('telebirrModal');
+  const closeBtn    = document.getElementById('closeTelebirr');
+  const confirmBtn  = document.getElementById('telebirrConfirmBtn');
+  const copyBtn     = document.getElementById('telebirrCopyBtn');
+
+  // ── Payment option selected state (JS-driven, no :has() needed) ──
+  const paymentOptions = document.querySelectorAll('.payment-option');
+  function syncPaymentSelected() {
+    paymentOptions.forEach(opt => {
+      const radio = opt.querySelector('input[type="radio"]');
+      opt.classList.toggle('selected', radio?.checked ?? false);
+    });
+  }
+  // Set initial state (Telebirr is checked by default)
+  syncPaymentSelected();
+  paymentOptions.forEach(opt => {
+    opt.addEventListener('click', syncPaymentSelected);
+    opt.querySelector('input[type="radio"]')?.addEventListener('change', syncPaymentSelected);
+  });
+
+  // Close / cancel
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+    _pendingTelebirrOrder = null;
+  });
+
+  // Copy reference to clipboard
+  copyBtn.addEventListener('click', () => {
+    const ref = document.getElementById('telebirrRef').textContent;
+    navigator.clipboard?.writeText(ref).then(() => {
+      copyBtn.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      copyBtn.style.color = '#16a34a';
+      setTimeout(() => {
+        copyBtn.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+        copyBtn.style.color = '';
+      }, 2000);
+    });
+  });
+
+  // Confirm payment
+  confirmBtn.addEventListener('click', () => {
+    if (!_pendingTelebirrOrder) return;
+
+    confirmBtn.textContent = 'Confirming…';
+    confirmBtn.disabled    = true;
+
+    // Simulate a brief "verification" delay
+    setTimeout(() => {
+      _pendingTelebirrOrder.paymentStatus = 'paid';
+      finaliseOrder(_pendingTelebirrOrder);
+      modal.classList.remove('active');
+      confirmBtn.textContent = 'I\'ve Paid — Confirm Order';
+      confirmBtn.disabled    = false;
+      _pendingTelebirrOrder  = null;
+    }, 1500);
+  });
 }
 
 function updateModalPricing() {
@@ -392,4 +510,274 @@ function openHistoryModal() {
     `).join('');
   }
   el.historyModal.classList.add('active');
+}
+
+// ─── Delivery Map (Leaflet + OpenStreetMap) ───────────────────────────────────
+
+// Restaurant location — Bole, Addis Ababa
+const RESTAURANT = { lat: 8.9806, lng: 38.7578 };
+
+// Rough bounding boxes for each delivery zone (used to auto-select the dropdown)
+const ZONE_BOUNDS = [
+  { name: 'Bole',            lat: 8.9943, lng: 38.7893, r: 0.030 },
+  { name: 'Kazanchis',       lat: 9.0100, lng: 38.7600, r: 0.025 },
+  { name: 'Old Airport',     lat: 8.9750, lng: 38.7980, r: 0.025 },
+  { name: 'Sarbet',          lat: 8.9959, lng: 38.7400, r: 0.025 },
+  { name: 'Mexico / Lideta', lat: 9.0200, lng: 38.7450, r: 0.030 },
+  { name: 'Piassa / Arat Kilo', lat: 9.0350, lng: 38.7500, r: 0.030 },
+  { name: 'Megenagna',       lat: 9.0230, lng: 38.8050, r: 0.028 },
+  { name: 'Gerji',           lat: 9.0050, lng: 38.8200, r: 0.025 },
+  { name: 'CMC / Ayat',      lat: 9.0450, lng: 38.8350, r: 0.035 },
+  { name: 'Lebu / Jomo',     lat: 8.9500, lng: 38.7200, r: 0.030 },
+  { name: 'Summit',          lat: 8.9300, lng: 38.8100, r: 0.035 },
+];
+
+let deliveryMap = null;
+let deliveryMarker = null;
+let restaurantMarker = null;
+function initDeliveryMap(){
+  if (deliveryMap) return; // already initialised
+
+  // Wait until Leaflet has loaded
+  if (typeof L === 'undefined') {
+    setTimeout(initDeliveryMap, 200);
+    return;
+  }
+
+  deliveryMap = L.map('deliveryMap', { zoomControl: true }).setView(
+    [RESTAURANT.lat, RESTAURANT.lng], 13
+  );
+
+  // OpenStreetMap tiles — free, no key needed
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    maxZoom: 19,
+  }).addTo(deliveryMap);
+
+  // Restaurant pin
+  const restIcon = L.divIcon({
+    className: '',
+    html: `<div style="
+      background:var(--primary,#ea580c);
+      color:#fff;font-size:18px;
+      width:36px;height:36px;border-radius:50% 50% 50% 0;
+      transform:rotate(-45deg);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 2px 8px rgba(0,0,0,0.3);
+      border:2px solid #fff;
+    ">
+      <span style="transform:rotate(45deg)">🍽️</span>
+    </div>`,
+    iconSize: [36, 36],
+    iconAnchor: [18, 36],
+  });
+
+  restaurantMarker = L.marker([RESTAURANT.lat, RESTAURANT.lng], { icon: restIcon })
+    .addTo(deliveryMap)
+    .bindPopup('<strong>Addis Eats</strong><br>Your order starts here');
+
+  // Click-to-pin
+  deliveryMap.on('click', (e) => {
+    placeDeliveryPin(e.latlng.lat, e.latlng.lng);
+  });
+
+  // Force map to recalculate size after the modal animation finishes
+  setTimeout(() => deliveryMap.invalidateSize(), 350);
+}
+
+function placeDeliveryPin(lat, lng) {
+  const deliveryIcon = L.divIcon({
+    className: '',
+    html: `<div style="
+      background:#ffffff;
+      border:3px solid var(--primary,#ea580c);
+      width:22px;height:22px;border-radius:50%;
+      box-shadow:0 2px 8px rgba(0,0,0,0.25);
+    "></div>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+  });
+
+  if (deliveryMarker) {
+    deliveryMarker.setLatLng([lat, lng]);
+  } else {
+    deliveryMarker = L.marker([lat, lng], { icon: deliveryIcon, draggable: true })
+      .addTo(deliveryMap);
+
+    // Allow dragging the pin
+    deliveryMarker.on('dragend', (e) => {
+      const pos = e.target.getLatLng();
+      placeDeliveryPin(pos.lat, pos.lng);
+    });
+  }
+
+  // Store coords in hidden fields
+  document.getElementById('orderLat').value = lat.toFixed(6);
+  document.getElementById('orderLng').value = lng.toFixed(6);
+
+  // Auto-match nearest delivery zone
+  autoSelectZone(lat, lng);
+
+  // Reverse geocode with Nominatim to fill the landmark field
+  reverseGeocode(lat, lng);
+
+  deliveryMap.panTo([lat, lng]);
+}
+
+function autoSelectZone(lat, lng) {
+  let closest = null;
+  let minDist = Infinity;
+
+  ZONE_BOUNDS.forEach(zone => {
+    const d = Math.sqrt((lat - zone.lat) ** 2 + (lng - zone.lng) ** 2);
+    if (d < minDist) { minDist = d; closest = zone.name; }
+  });
+
+  if (closest) {
+    const select = document.getElementById('orderSubcity');
+    select.value = closest;
+    updateModalPricing();
+    renderTray();
+  }
+}
+
+async function reverseGeocode(lat, lng) {
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`;
+    const res = await fetch(url, {
+      headers: { 'Accept-Language': 'en' }
+    });
+    const data = await res.json();
+
+    const parts = [
+      data.address?.road,
+      data.address?.suburb,
+      data.address?.neighbourhood,
+    ].filter(Boolean);
+
+    if (parts.length) {
+      const landmarkEl = document.getElementById('orderLandmark');
+      if (!landmarkEl.value) {
+        landmarkEl.value = parts.join(', ');
+      }
+    }
+
+    // Show popup on pin
+    if (deliveryMarker) {
+      deliveryMarker
+        .bindPopup(`<strong>Delivery here</strong><br>${data.display_name?.split(',').slice(0,3).join(', ')}`)
+        .openPopup();
+    }
+  } catch {
+    // Geocoding failed silently — map pin still works
+  }
+}
+
+function initGpsButton() {
+  const btn = document.getElementById('mapGpsBtn');
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      alert('GPS is not supported by your browser.');
+      return;
+    }
+
+    btn.textContent = 'Locating…';
+    btn.classList.add('locating');
+    btn.disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        placeDeliveryPin(latitude, longitude);
+        deliveryMap.setView([latitude, longitude], 16);
+
+        btn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Location found!`;
+        btn.classList.remove('locating');
+        btn.style.background = '#16a34a';
+
+        setTimeout(() => {
+          btn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            Use My GPS Location`;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3000);
+      },
+      (err) => {
+        alert('Could not get your location. Please pin it on the map manually.');
+        btn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          Use My GPS Location`;
+        btn.classList.remove('locating');
+        btn.disabled = false;
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  });
+}
+function initNav() {
+  const navHeader   = document.getElementById('navHeader');
+  const hamburger   = document.getElementById('navHamburger');
+  const navLinks    = document.getElementById('navLinks');
+  const navLinkEls  = navLinks ? navLinks.querySelectorAll('.nav-link') : [];
+
+  // 1. Transparent → solid on scroll
+  function handleScroll() {
+    const scrolled = window.scrollY > 40;
+    navHeader.classList.toggle('scrolled', scrolled);
+  }
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // run once on load
+
+  // 2. Hamburger toggle
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close drawer when a link is tapped on mobile
+    navLinks.addEventListener('click', (e) => {
+      if (e.target.classList.contains('nav-link')) {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // 3. Active nav link — highlight based on data-cat, sync with category chips
+  navLinkEls.forEach(link => {
+    link.addEventListener('click', (e) => {
+      const cat = link.dataset.cat;
+      if (!cat) return; // "Menu" link with no data-cat just scrolls
+
+      // Mirror the chip selection
+      el.chips.forEach(c => c.classList.remove('active'));
+      const matchingChip = [...el.chips].find(c => c.dataset.cat === cat);
+      if (matchingChip) matchingChip.classList.add('active');
+
+      activeCat = cat;
+      renderCatalog();
+
+      // Update active state on nav links
+      navLinkEls.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // 4. Sync nav active link when chips are clicked
+  el.chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat;
+      navLinkEls.forEach(l => {
+        l.classList.toggle('active', l.dataset.cat === cat || (!l.dataset.cat && cat === 'all'));
+      });
+    });
+  });
 }

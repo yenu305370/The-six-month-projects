@@ -1,95 +1,482 @@
-/* --- Header & Utility Buttons --- */
+/* ==========================================================================
+   Admin — Design Tokens
+   ========================================================================== */
+
+:root {
+  --bg:           #f1f5f9;
+  --bg-card:      #ffffff;
+  --bg-sidebar:   #0f172a;
+  --text:         #0f172a;
+  --text-muted:   #64748b;
+  --text-inverse: #f8fafc;
+  --border:       #e2e8f0;
+  --border-dark:  #cbd5e1;
+
+  --primary:       #ea580c;
+  --primary-hover: #c2410c;
+  --primary-light: #ffedd5;
+
+  --success:    #16a34a;  --success-bg: #dcfce7;
+  --warning:    #d97706;  --warning-bg: #fef3c7;
+  --danger:     #dc2626;  --danger-bg:  #fee2e2;
+  --info:       #0369a1;  --info-bg:    #e0f2fe;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.09);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.13);
+
+  --sidebar-w:  240px;
+  --topbar-h:   56px;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================================================
+   Utility
+   ========================================================================== */
+
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   DESKTOP-FIRST LAYOUT
+   Base = wide screen (sidebar + main side-by-side).
+   Narrow screens override via max-width queries below.
+   ========================================================================== */
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: 1fr;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Sidebar  (desktop: always visible, sticky)
+   ========================================================================== */
+
+.admin-sidebar {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--bg-sidebar);
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 200;
+  transition: transform 0.3s ease;
+}
+
+/* Brand row */
+.admin-sidebar h2 {
+  padding: 1.3rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Nav items */
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 0.75rem;
+  flex: 1;
+}
+
+.admin-sidebar nav button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+}
+
+.admin-sidebar nav button:hover {
+  background: rgba(255,255,255,0.07);
+  color: #f8fafc;
+}
+
+.admin-sidebar nav button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Sidebar footer / logout */
+.sidebar-footer {
+  padding: 1rem 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.btn-logout {
+  width: 100%;
+  background: rgba(220,38,38,0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(220,38,38,0.3);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-logout:hover { background: rgba(220,38,38,0.3); color: #fff; }
+
+/* Overlay (mobile only — invisible on desktop) */
+.sidebar-overlay {
+  display: none;
+}
+
+/* ==========================================================================
+   Mobile topbar  (hidden on desktop, shown on mobile)
+   ========================================================================== */
+
+.admin-topbar {
+  display: none; /* hidden on desktop */
+}
+
+/* ==========================================================================
+   Main Content  (desktop: scrollable, padded)
+   ========================================================================== */
+
+.admin-content {
+  grid-column: 2;
+  padding: 2rem 2.5rem;
+  overflow-x: hidden;
+  min-width: 0; /* prevent grid blowout */
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
+
+.section-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Orders Table
+   ========================================================================== */
+
+.orders-table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  min-width: 700px; /* prevents squish; wrapper scrolls on small screens */
+}
+
+.orders-table thead {
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+}
+
+.orders-table th {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.orders-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.orders-table tbody tr:last-child td { border-bottom: none; }
+.orders-table tbody tr:hover { background: #f8fafc; }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.badge-pending   { background: var(--warning-bg); color: var(--warning); }
+.badge-preparing { background: var(--info-bg);    color: var(--info);    }
+.badge-delivered { background: var(--success-bg); color: var(--success); }
+.badge-cancelled { background: var(--danger-bg);  color: var(--danger);  }
+
+/* Status select */
+.status-select {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.status-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* ==========================================================================
+   Admin Form  (Add Dish)
+   ========================================================================== */
+
+.admin-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+  background: #fff;
+}
+
+.form-group textarea { min-height: 80px; resize: vertical; }
+
+.form-submit-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Menu Dish Cards
+   ========================================================================== */
+
+.admin-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+
+.admin-dish-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.admin-dish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.admin-dish-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.admin-dish-body {
+  padding: 0.9rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.admin-dish-name  { font-weight: 700; font-size: 0.95rem; }
+.admin-dish-meta  { font-size: 0.78rem; color: var(--text-muted); text-transform: capitalize; }
+.admin-dish-price { font-weight: 700; color: var(--primary); font-size: 0.9rem; margin-top: 0.1rem; }
+
+.admin-dish-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--primary-hover); }
 
 .btn-secondary {
-  background-color: #e2e8f0;
-  color: #334155;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border-dark);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
   font-weight: 500;
-  cursor: pointer;
   font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
 }
-
-.btn-secondary:hover {
-  background-color: #cbd5e1;
-}
+.btn-secondary:hover { background: var(--bg); }
 
 .btn-sm-action {
-  background-color: #f1f5f9;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-  padding: 0.35rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
+  flex: 1;
+  padding: 0.38rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
   cursor: pointer;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-card);
+  transition: background 0.15s;
 }
 
-.btn-sm-action.edit {
-  background-color: #e0f2fe;
-  color: #0369a1;
-  border-color: #bae6fd;
-}
+.btn-sm-action.edit   { background: var(--info-bg);   color: var(--info);   border-color: #bae6fd; }
+.btn-sm-action.edit:hover { background: #bae6fd; }
+.btn-sm-action.delete { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+.btn-sm-action.delete:hover { background: #fca5a5; }
 
-.btn-sm-action:hover {
-  background-color: #e2e8f0;
-}
+/* ==========================================================================
+   Edit Modal
+   ========================================================================== */
 
-/* --- Edit Modal --- */
 .modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  padding: 1rem;
 }
 
 .modal-card {
   background: var(--bg-card);
   padding: 2rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   width: 100%;
-  max-width: 480px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .modal-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
   margin-bottom: 1.25rem;
-}
-
-.modal-card label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-top: 0.75rem;
-  margin-bottom: 0.25rem;
-}
-
-.modal-card input,
-.modal-card textarea {
-  width: 100%;
-  padding: 0.65rem;
-  border-radius: 6px;
-  border: 1px solid var(--border-color);
-  font-size: 0.9rem;
-  outline: none;
-}
-
-.modal-card textarea {
-  min-height: 80px;
-  resize: vertical;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .modal-actions {
@@ -97,4 +484,274 @@
   justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Login Page
+   ========================================================================== */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  padding: 1.5rem;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-brand { text-align: center; margin-bottom: 1.75rem; }
+.auth-brand h1 { font-size: 1.6rem; color: var(--primary); margin-bottom: 0.3rem; }
+.auth-brand p  { color: var(--text-muted); font-size: 0.875rem; }
+
+.form-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  outline: none;
+  background: var(--bg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+  background: #fff;
+}
+
+.btn-block { width: 100%; padding: 0.75rem; font-size: 0.95rem; margin-top: 1rem; }
+
+.login-footer {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.login-footer a:hover { color: var(--primary); }
+
+/* ==========================================================================
+   Empty States
+   ========================================================================== */
+
+td.empty-state {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--text-muted);
+}
+td.empty-state span { display: block; font-size: 2.5rem; margin-bottom: 0.75rem; }
+td.empty-state p    { font-size: 0.9rem; max-width: 340px; margin: 0 auto; }
+
+div.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px dashed var(--border-dark);
+  border-radius: var(--radius-md);
+  text-align: center;
+  gap: 0.75rem;
+}
+div.empty-state span { font-size: 2.5rem; }
+div.empty-state p    { font-size: 0.9rem; max-width: 320px; }
+
+/* ==========================================================================
+   Toast
+   ========================================================================== */
+
+.admin-toast {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  background: #1e293b;
+  box-shadow: var(--shadow-lg);
+  max-width: 320px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.admin-toast.show    { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.admin-toast.success { background: var(--success); }
+.admin-toast.warning { background: var(--warning); }
+.admin-toast.info    { background: var(--info);    }
+.admin-toast.error   { background: var(--danger);  }
+
+/* ==========================================================================
+   RESPONSIVE — DESKTOP-FIRST  (max-width overrides)
+   ========================================================================== */
+
+/* ── Medium: 1024px — tighten sidebar and padding ── */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 200px; }
+
+  .admin-content { padding: 1.5rem 1.75rem; }
+
+  .admin-form { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Tablet: 768px — collapse sidebar into drawer ── */
+@media (max-width: 768px) {
+
+  /* Layout becomes single column; topbar sits above content */
+  .admin-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: var(--topbar-h) 1fr;
+  }
+
+  /* ── Topbar (mobile header) ── */
+  .admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    height: var(--topbar-h);
+    background: var(--bg-sidebar);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .admin-topbar-brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .admin-hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    padding: 8px;
+    transition: background 0.2s;
+  }
+
+  .admin-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .admin-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .admin-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .admin-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── Sidebar becomes a slide-in drawer ── */
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 400;
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .admin-sidebar.open { transform: translateX(0); }
+
+  /* Dark overlay behind drawer */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 350;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .sidebar-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Main content fills full width below topbar */
+  .admin-content {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1.25rem;
+  }
+
+  /* Form goes single column */
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dish cards: 2 per row on tablet */
+  .admin-menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Section header stacks on narrow */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Toast at bottom-center on mobile */
+  .admin-toast {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: none;
+    text-align: center;
+  }
+}
+
+/* ── Mobile: 480px — single column cards, tighter padding ── */
+@media (max-width: 480px) {
+  .admin-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content { padding: 1rem; }
+
+  .modal-card { padding: 1.25rem; }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .modal-actions button { width: 100%; justify-content: center; }
+
+  .auth-card { padding: 1.75rem 1.25rem; }
 }

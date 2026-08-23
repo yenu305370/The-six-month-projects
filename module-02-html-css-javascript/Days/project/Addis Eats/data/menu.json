@@ -5,7 +5,7 @@
     "description": "The ultimate Habesha holiday comfort food. Free-range chicken slowly simmered in a fiery, rich berbere and homemade niter kibbeh sauce, crowned with a hard-boiled egg.",
     "price": 480,
     "category": "ethiopian",
-    "image": "Special Doro Wat.jpg",
+    "image": "image/SpecialDoroWat.jpg",
     "ingredients": ["Chicken Drumstick", "Berbere", "Niter Kibbeh", "Boiled Egg", "Red Onions", "Teff Injera"]
   },
   {
@@ -14,7 +14,7 @@
     "description": "Premium local beef cuts marinated in traditional spices, served sizzling hot on a traditional clay 'shekla' burner with a side of spicy awaze dip.",
     "price": 420,
     "category": "ethiopian",
-    "image": "shekla Tibs.avif",
+    "image": "image/sheklaTibs.avif",
     "ingredients": ["Prime Beef Tenderloin", "Rosemary", "Garlic", "Green Chilies", "Red Onions", "Awaze Dip"]
   },
   {
@@ -23,7 +23,7 @@
     "description": "The classic Orthodox fasting platter. A vibrant, colorful array of misir, gomen, kik alicha, and fosolia resting on fresh, sour teff injera.",
     "price": 290,
     "category": "ethiopian",
-    "image": "./Special Beyaynetu.jpg",
+    "image": "image/SpecialBeyaynetu.jpg",
     "ingredients": ["Shiro", "Misir Wat", "Kik Alicha", "Gomen", "Fosolia", "Atkilt", "Injera"]
   },
   {
@@ -32,7 +32,7 @@
     "description": "Deeply flavored, bubbling hot shiro made from highly spiced roasted chickpea flour and niter kibbeh, served perfectly thick in a traditional earthen pot.",
     "price": 250,
     "category": "ethiopian",
-    "image": "Tegabino Shiro.jpg",
+    "image": "image/TegabinoShiro.jpg",
     "ingredients": ["Spiced Chickpea Flour", "Garlic", "Tomato Purée", "Green Chili", "Niter Kibbeh", "Injera"]
   },
   {
@@ -41,7 +41,7 @@
     "description": "A Bole-style beef patty infused with subtle Habesha spices, topped with caramelized onions, cheddar, and our signature smoky sauce on a fresh bakery brioche.",
     "price": 350,
     "category": "burgers",
-    "image": "B0le BBQ Beef Burger.avif",
+    "image": "image/BeefBurger.avif",
     "ingredients": ["Spiced Beef Patty", "Brioche Bun", "Cheddar Cheese", "Caramelized Onions", "Pickles", "House BBQ Sauce"]
   },
   {
@@ -50,7 +50,7 @@
     "description": "Crispy fried chicken breast generously glazed in a sweet and spicy awaze-honey sauce, layered with fresh slaw and pickled jalapeños.",
     "price": 320,
     "category": "burgers",
-    "image": "Zesty Crispy Chicken Burger.avif",
+    "image": "image/ChickenBurger.avif",
     "ingredients": ["Crispy Chicken Breast", "Brioche Bun", "Coleslaw", "Pickled Jalapeños", "Awaze Honey Glaze"]
   },
   {
@@ -59,7 +59,7 @@
     "description": "Handmade beef patty smothered in locally sourced highland mushrooms sautéed in butter and a hint of korarima, topped with melted cheese.",
     "price": 360,
     "category": "burgers",
-    "image": "Smoky Mushroom Swiss Burger.avif",
+    "image": "image/SwissBurger.avif",
     "ingredients": ["Beef Patty", "Swiss Cheese", "Highland Mushrooms", "Korarima Spiced Aioli", "Arugula", "Artisan Bun"]
   },
   {
@@ -68,7 +68,7 @@
     "description": "The ultimate Addis fusion: a hand-stretched sourdough crust generously topped with spicy minced beef (minchet abish style), mozzarella, and fresh green chilies.",
     "price": 490,
     "category": "pizza",
-    "image": "Addis Meat Deluxe Pizza.avif",
+    "image": "image/DeluxePizzza.avif",
     "ingredients": ["Sourdough Crust", "Spiced Tomato Sauce", "Mozzarella", "Minced Beef", "Green Chilies", "Bell Peppers"]
   },
   {
@@ -77,7 +77,7 @@
     "description": "Freshly baked pizza topped with rich sauce made from Rift Valley tomatoes, local mozzarella, and a hint of Ethiopian besobila (traditional basil).",
     "price": 390,
     "category": "pizza",
-    "image": "Margherita Classica.avif",
+    "image": "image/MargheritaClassica.avif",
     "ingredients": ["Rift Valley Tomatoes", "Local Mozzarella", "Besobila (Ethiopian Basil)", "Extra Virgin Olive Oil", "Sea Salt"]
   },
   {
@@ -86,7 +86,7 @@
     "description": "Woodfired crust topped with juicy chicken tibs, red onions, sweetcorn, and a smoky BBQ reduction for a perfect sweet and savory bite.",
     "price": 460,
     "category": "pizza",
-    "image": "Chicken BBQ Supreme Pizza.avif",
+    "image": "image/CheickenPizza.avif",
     "ingredients": ["Chicken Tibs", "Mozzarella", "BBQ Sauce Base", "Red Onions", "Sweetcorn", "Cilantro"]
   },
   {
@@ -95,7 +95,7 @@
     "description": "The beloved Addis street-side juice. Thick, unmixed layers of fresh-blended avocado, sweet mango, and papaya, topped with a squeeze of lime and Vimto.",
     "price": 160,
     "category": "drinks",
-    "image": "Triple Layered Spris Juice.avif",
+    "image": "image/SprisJuice.avif",
     "ingredients": ["Hass Avocado", "Fresh Mango", "Papaya", "Lime Wedge", "Vimto Syrup"]
   },
   {
@@ -104,7 +104,7 @@
     "description": "A true Habesha coffee ceremony experience. Freshly roasted premium Yirgacheffe beans brewed in a traditional black clay jebena, served with tena'adam and popcorn.",
     "price": 90,
     "category": "drinks",
-    "image": "Traditional Jebena Buna Ceremony.jpg",
+    "image": "image/TraditionalJebenaBunaCeremony.jpg",
     "ingredients": ["Roasted Yirgacheffe Beans", "Tena'adam (Rue)", "Spring Water", "Complimentary Popcorn"]
   }
 ]
