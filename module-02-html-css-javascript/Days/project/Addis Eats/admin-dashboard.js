@@ -248,7 +248,7 @@ window.handleCreateDish = function (e) {
     id:          nextId(menu),
     name:        dom.dishName.value.trim(),
     category:    dom.dishCat.value,
-    price:       parseFloat(dom.dishPrice.value),
+    price:       NumberparseFloat(dom.dishPrice.value),
     description: dom.dishDesc.value.trim(),
     image:       '',
     ingredients: [],

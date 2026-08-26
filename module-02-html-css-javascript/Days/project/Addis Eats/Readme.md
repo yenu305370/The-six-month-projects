@@ -60,8 +60,8 @@ A responsive, client-side web application and management system tailored for foo
 ## Getting Started
 
 1. Place all files in a folder named `addis-eats/`.
-2. Start any standard local static server (e.g. `python -m http.server 8000` or VS Code _Live Server_).
-3. Open `http://localhost:8000/index.html` in your browser.
+2. Start any standard local static server ( VS Code _Live Server_).
+3. Open `http://localhost:8000/index.html` in my browser.
 4. Access the admin dashboard at `http://localhost:8000/admin-login.html` with:
    - **Username:** `admin`
    - **Password:** `admin123`
