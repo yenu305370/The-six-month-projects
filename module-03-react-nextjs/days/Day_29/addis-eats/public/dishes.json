@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Shiro Tegabino",
+    "category": "mains",
+    "price": 180,
+    "description": "Slow-simmered chickpea flour stew cooked in a clay pot, served bubbling hot with fresh injera.",
+    "spicy": false
+  },
+  {
+    "id": 2,
+    "name": "Doro Wat",
+    "category": "mains",
+    "price": 350,
+    "description": "Rich chicken stew simmered in clarified spiced butter, berbere, and served with hard-boiled egg.",
+    "spicy": true
+  },
+  {
+    "id": 3,
+    "name": "Sambusa Duo",
+    "category": "starters",
+    "price": 90,
+    "description": "Crispy fried pastry shells stuffed with seasoned lentils, green chili, and herbs.",
+    "spicy": false
+  },
+  {
+    "id": 4,
+    "name": "Kitfo Special",
+    "category": "mains",
+    "price": 400,
+    "description": "Minced lean beef seasoned with niter kibbeh and mitmita, served with ayib and gomen.",
+    "spicy": true
+  },
+  {
+    "id": 5,
+    "name": "Tomato Salad (Timatim Fitfit)",
+    "category": "starters",
+    "price": 120,
+    "description": "Diced tomatoes, red onions, and jalapeños tossed with torn injera in a lemon vinaigrette.",
+    "spicy": false
+  },
+  {
+    "id": 6,
+    "name": "Baklava",
+    "category": "desserts",
+    "price": 140,
+    "description": "Flaky phyllo pastry layered with chopped walnuts and sweetened with spiced honey syrup.",
+    "spicy": false
+  },
+  {
+    "id": 7,
+    "name": "Spiced Tea & Coffee",
+    "category": "drinks",
+    "price": 60,
+    "description": "Freshly roasted single-origin Ethiopian coffee brewed traditionally with fresh rue herbs.",
+    "spicy": false
+  }
+]

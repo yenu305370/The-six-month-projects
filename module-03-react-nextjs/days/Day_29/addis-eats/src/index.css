@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Surfaces - Pure White & Subtle Off-Whites */
+  --bg-primary: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-surface-elevated: #ffffff;
+  
+  /* Typography */
+  --text-pure: #0f172a;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+
+  /* Single Bold Brand Color: Dark Crimson Red */
+  --brand: #991B1B;
+  --brand-glow: rgba(153, 27, 27, 0.15);
+  --brand-subtle: rgba(153, 27, 27, 0.06);
+
+  /* Structure */
+  --border: #e2e8f0;
+  --border-focus: var(--brand);
+  
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-pure);
+  background-color: var(--bg-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1.5rem;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at top center, rgba(153, 27, 27, 0.04) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+#root {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+button, input {
+  font-family: inherit;
+}

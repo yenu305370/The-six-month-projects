@@ -10,10 +10,10 @@
   --brand-accent-light: #fffbeb;     /* Warm Champagne Gold */
 
   /* TeleBirr Integration */
-  --telebirr-blue: #0071bc;          /* TeleBirr Corporate Blue */
-  --telebirr-blue-hover: #005a96;    /* Dark Cyan/Blue */
+  --telebirr-blue: #c76625;          /* TeleBirr Corporate Blue */
+  --telebirr-blue-hover: #a75e1b;    /* Dark Cyan/Blue */
   --telebirr-blue-light: #eff6ff;    /* Soft Azure Tint */
-  --telebirr-status: #10b981;        /* Active / Verified Green */
+  --telebirr-status: #6d0e0e;        /* Active / Verified Green */
 
   /* Surface & Base Neutrals */
   --surface-bg: #f8fafc;
@@ -24,7 +24,7 @@
 
   /* Typography */
   --text-main: #0f172a;
-  --text-muted: #64748b;
+  --text-muted: #a4a7ac;
   --text-subtle: #94a3b8;
 
   /* Elevations */

@@ -397,7 +397,6 @@ export default function App() {
       return { ...prev, [id]: { ...current, quantity: nextQty } };
     });
   };
-
   const handleClearCart = () => setCart({});
 
   const total = Object.values(cart).reduce(
@@ -405,17 +404,17 @@ export default function App() {
     0
   );
 
-  const handleCheckout = (customerData) => {
-    const orderData = {
-      orderId: `ET-${Math.floor(100000 + Math.random() * 900000)}`,
-      customer: customerData,
-      items: Object.values(cart),
-      total,
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-    };
-    setConfirmedOrder(orderData);
-    setCart({});
+ const handleCheckout = (customerData) => {
+  const orderData = {
+    orderId: `ET-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`,
+    customer: customerData,
+    items: Object.values(cart),
+    total,
+    timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
   };
+  setConfirmedOrder(orderData);
+  setCart({});
+};
 
   return (
     <div className="landscape-workspace">
