@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dish-1",
+    "name": "Doro Wat",
+    "description": "Slow-cooked spicy chicken stew simmered in rich berbere, served with hard-boiled eggs.",
+    "price": 450,
+    "category": "Meat"
+  },
+  {
+    "id": "dish-2",
+    "name": "Special Kitfo",
+    "description": "Finely minced lean beef seasoned with niter kibbeh and mitmita, served with ayib and gomen.",
+    "price": 520,
+    "category": "Meat"
+  },
+  {
+    "id": "dish-3",
+    "name": "Tibs Firfir",
+    "description": "Tender sautéed beef cubes tossed with shredded injera in a savory, spiced onion sauce.",
+    "price": 380,
+    "category": "Meat"
+  },
+  {
+    "id": "dish-4",
+    "name": "Yetsom Beyaynetu",
+    "description": "A vibrant platter of misir wat, kik alicha, shiro, fasolia, gomen, and beetroot over fresh injera.",
+    "price": 320,
+    "category": "Fasting"
+  },
+  {
+    "id": "dish-5",
+    "name": "Tegabino Shiro",
+    "description": "Thick, bubbling chickpea flour stew served sizzling hot in an authentic clay pot.",
+    "price": 260,
+    "category": "Fasting"
+  },
+  {
+    "id": "dish-6",
+    "name": "Gomen Kitfo",
+    "description": "Collard greens finely chopped, spiced with cardamom and mitmita, sautéed in vegetable oil.",
+    "price": 240,
+    "category": "Fasting"
+  },
+  {
+    "id": "dish-7",
+    "name": "Spiced Buna",
+    "description": "Traditional dark roast Ethiopian clay pot jebena coffee with fragrant rue herb.",
+    "price": 80,
+    "category": "Drinks"
+  },
+  {
+    "id": "dish-8",
+    "name": "Fresh Spiced Tej",
+    "description": "House-brewed sweet and aromatic Ethiopian honey wine.",
+    "price": 180,
+    "category": "Drinks"
+  }
+]
