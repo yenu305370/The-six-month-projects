@@ -1,0 +1,39 @@
+[
+  {
+    "course": "Stage I: Traditional Drinks",
+    "badge": "Bar Station",
+    "items": [
+      { "id": "drk1", "name": "Pure Honey Tej Wine", "time": 600 },
+      { "id": "drk2", "name": "Spiced Flaxseed Telba", "time": 500 },
+      { "id": "drk3", "name": "House Crafted Tella Beer", "time": 800 }
+    ]
+  },
+  {
+    "course": "Stage II: Starters & Rolls",
+    "badge": "Appetizer Station",
+    "items": [
+      { "id": "app1", "name": "Crispy Sambusa Trio", "time": 1000 },
+      { "id": "app2", "name": "Timatim Fitfit Salad", "time": 800 },
+      { "id": "app3", "name": "Spiced Kategna with Kibbeh", "time": 900 }
+    ]
+  },
+  {
+    "course": "Stage III: Main Feast Platters",
+    "badge": "Clay Pot & Grill Station",
+    "items": [
+      { "id": "main1", "name": "Doro Wat with Boiled Egg", "time": 2500 },
+      { "id": "main2", "name": "Special Sautéed Beef Tibs", "time": 1800 },
+      { "id": "main3", "name": "Kitfo Tartare with Ayib & Gomen", "time": 1600 },
+      { "id": "main4", "name": "Shiro Tegabino in Sizzling Pot", "time": 1400 }
+    ]
+  },
+  {
+    "course": "Stage IV: Traditional Coffee Ceremony",
+    "badge": "Jebena Coffee Station",
+    "items": [
+      { "id": "des1", "name": "Roasting Green Coffee Beans", "time": 1200 },
+      { "id": "des2", "name": "Jebena Clay Pot Brew", "time": 1500 },
+      { "id": "des3", "name": "Roasted Popcorn & Frankincense", "time": 600 }
+    ]
+  }
+]

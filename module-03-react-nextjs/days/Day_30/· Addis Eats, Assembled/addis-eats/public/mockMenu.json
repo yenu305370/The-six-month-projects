@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Doro Wat",
+    "category": "traditional",
+    "price": 450,
+    "description": "Slow-cooked tender chicken drumstick in berbere sauce, served with hard-boiled egg and injera.",
+    "popular": true
+  },
+  {
+    "id": 2,
+    "name": "Special Kitfo",
+    "category": "traditional",
+    "price": 520,
+    "description": "Finely minced lean beef seasoned with niter kibbeh and mitmita, served with ayib and gomen.",
+    "popular": true
+  },
+  {
+    "id": 3,
+    "name": "Beyaynetu (Fasting Platter)",
+    "category": "vegetarian",
+    "price": 320,
+    "description": "Vibrant assortment of shiro, misir wat, ater kik, gomen, and cabbage on fresh teff injera.",
+    "popular": true
+  },
+  {
+    "id": 4,
+    "name": "Tegabino Shiro",
+    "category": "vegetarian",
+    "price": 240,
+    "description": "Simmering, spiced ground chickpea stew served bubbling hot in a traditional clay pot.",
+    "popular": false
+  },
+  {
+    "id": 5,
+    "name": "Siga Tibs",
+    "category": "traditional",
+    "price": 480,
+    "description": "Pan-seared beef cubes sauteed with rosemary, red onions, garlic, and fresh green chilies.",
+    "popular": true
+  },
+  {
+    "id": 6,
+    "name": "Fish Goulash",
+    "category": "fast-food",
+    "price": 380,
+    "description": "Crispy fried Lake Tana tilapia bites tossed in a tangy tomato and rosemary glaze with pita.",
+    "popular": false
+  },
+  {
+    "id": 7,
+    "name": "Spaghetti Bolognese",
+    "category": "fast-food",
+    "price": 290,
+    "description": "Classic Addis bistro-style pasta served with seasoned minced beef ragu and fresh bread.",
+    "popular": false
+  },
+  {
+    "id": 8,
+    "name": "Bole Club Sandwich",
+    "category": "fast-food",
+    "price": 310,
+    "description": "Triple-decker toasted sandwich with roast chicken, egg, lettuce, tomato, and seasoned fries.",
+    "popular": false
+  },
+  {
+    "id": 9,
+    "name": "Gomen Wat",
+    "category": "vegetarian",
+    "price": 210,
+    "description": "Tender collard greens braised with ginger, garlic, cardamon, and mild green bell peppers.",
+    "popular": false
+  },
+  {
+    "id": 10,
+    "name": "Traditional Coffee Ceremony Set",
+    "category": "beverages",
+    "price": 120,
+    "description": "Freshly roasted single-origin Yirgacheffe coffee brewed in a jebena, served with popped corn.",
+    "popular": true
+  },
+  {
+    "id": 11,
+    "name": "Fresh Spris Juice",
+    "category": "beverages",
+    "price": 160,
+    "description": "Layers of fresh avocado, mango, and papaya puree served with a lime wedge.",
+    "popular": true
+  },
+  {
+    "id": 12,
+    "name": "Araki Herbal Tonic",
+    "category": "beverages",
+    "price": 180,
+    "description": "House-infused botanical beverage with ginger, lime, mint, and raw honey.",
+    "popular": false
+  }
+]

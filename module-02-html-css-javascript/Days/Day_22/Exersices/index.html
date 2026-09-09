@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETB FX Currency Converter & Watchlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <span class="badge">Base: ETB</span>
+      <h1>Currency Hub</h1>
+      <p class="subtitle">Real-time conversions and exchange rates</p>
+    </header>
+
+    <div id="status" class="status-msg" aria-live="polite"></div>
+
+    <form id="convert-form" class="convert-section">
+      <div class="field-group">
+        <label for="amount">Amount (ETB)</label>
+        <input 
+          type="number" 
+          id="amount" 
+          placeholder="e.g. 100" 
+          step="any" 
+          min="0"
+          required 
+        />
+      </div>
+
+      <div class="field-group">
+        <label for="currency-select">Target Currency</label>
+        <div class="select-row">
+          <select id="currency-select" aria-label="Select target currency"></select>
+          <button type="button" id="add-watchlist-btn" class="secondary-btn" title="Add to Watchlist">
+            + Watch
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn">Convert</button>
+    </form>
+
+    <div id="result" class="result-box" aria-live="polite"></div>
+
+    <section class="watchlist-section">
+      <div class="watchlist-header">
+        <h2>Your Watchlist</h2>
+      </div>
+      <ul id="watchlist" class="watchlist-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

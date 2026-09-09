@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Day 20 — fetch &amp; async/await</title>
+<style>
+  :root {
+    --bg: #e5eaf1;
+    --panel: #d2dae2;
+    --border: #637a94;
+    --text: #d7dee5;
+    --dim: #7c8894;
+    --accent: #5fd0a3;
+    --error: #ff6b6b;
+    --amber: #e8b95f;
+    --mono: "SF Mono", "Fira Code", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 40px 24px 24px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  header h1 {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    margin: 0 0 6px;
+    color: var(--accent);
+  }
+  header p {
+    color: var(--dim);
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  section h2 {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+  section h2 .num {
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  section p.desc {
+    color: var(--dim);
+    font-size: 0.87rem;
+    margin: 0 0 14px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  button {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    background: #1b232c;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.danger:hover { border-color: var(--error); color: var(--error); }
+
+  pre.out {
+    margin: 0;
+    background: #05080b;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break_word;
+    min-height: 20px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .line-info { color: var(--dim); }
+  .line-ok { color: var(--accent); }
+  .line-err { color: var(--error); }
+  .line-warn { color: var(--amber); }
+
+  #state5 {
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+  #state5.loading { color: var(--amber); }
+  #state5.error { color: var(--error); border-color: var(--error); background: #201014; }
+  #state5.success { color: var(--accent); border-color: var(--accent); background: #0f1c17; }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    color: var(--dim);
+    font-size: 0.8rem;
+  }
+  code { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Day 20 — fetch, async/await &amp; error handling</h1>
+  <p>All five exercises, merged into one page. Every button below makes a real request to a real public API — open DevTools → Network to watch it happen.</p>
+</header>
+
+<main>
+
+  <!-- 1 -->
+  <section>
+    <h2><span class="num">1.</span>USD → ETB exchange rate</h2>
+    <p class="desc">Async function fetches the rate, checks <code>res.ok</code>, and returns it.</p>
+    <div class="controls">
+      <button id="btn1">Fetch rate</button>
+    </div>
+    <pre class="out" id="out1"></pre>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2><span class="num">2.</span>.then chain → async/await</h2>
+    <p class="desc">Same fetch → json → render pipeline, done the old way and the async/await way. Real API: PyPI package info for <code>requests</code>.</p>
+    <div class="controls">
+      <button id="btn2old">Run old .then chain</button>
+      <button id="btn2new">Run async/await version</button>
+    </div>
+    <pre class="out" id="out2"></pre>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2><span class="num">3.</span>Bad URL vs. real 404</h2>
+    <p class="desc">Shows why a network error triggers <code>catch</code> automatically, but an HTTP 404 does not — unless you check <code>res.ok</code> yourself.</p>
+    <div class="controls">
+      <button id="btn3a">Fetch a bad domain</button>
+      <button id="btn3b">Fetch real 404, no res.ok check</button>
+      <button id="btn3c">Fetch real 404, WITH res.ok check</button>
+    </div>
+    <pre class="out" id="out3"></pre>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2><span class="num">4.</span>List → Promise.all for first two</h2>
+    <p class="desc">Fetches a list of npm packages, then fetches full details for the first two in parallel.</p>
+    <div class="controls">
+      <button id="btn4">Fetch list + parallel details</button>
+    </div>
+    <pre class="out" id="out4"></pre>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2><span class="num">5.</span>Loading / data / error states</h2>
+    <p class="desc">Turn on DevTools → Network → "Offline" and click Retry to see the error state for real, or use the simulate button below.</p>
+    <div class="controls">
+      <button id="btn5retry">Retry real fetch</button>
+      <button id="btn5fail" class="danger">Simulate offline (bad URL)</button>
+    </div>
+    <div id="state5" class="loading">Loading...</div>
+  </section>
+
+</main>
+
+<footer>
+  Real APIs used: <code>open.er-api.com</code> (exchange rates), <code>pypi.org</code> (package info), <code>registry.npmjs.org</code> (package list + details). No API keys required.
+</footer>
+
+<script>
+  // ---------- small logging helper ----------
+  function log(el, msg, cls) {
+    const line = document.createElement("div");
+    if (cls) line.className = cls;
+    line.textContent = msg;
+    el.appendChild(line);
+    el.scrollTop = el.scrollHeight;
+  }
+  function clear(el) { el.textContent = ""; }
+
+  // ============================================================
+  // 1. Async function: fetch USD -> ETB, check res.ok, return rate
+  // ============================================================
+  async function getUsdToEtbRate() {
+    const res = await fetch("https://open.er-api.com/v6/latest/USD");
+    if (!res.ok) {
+      throw new Error(`Exchange rate request failed: ${res.status} ${res.statusText}`);
+    }
+    const data = await res.json();
+    const rate = data.rates.ETB;
+    if (rate === undefined) throw new Error("ETB rate not found in response");
+    return rate;
+  }
+
+  document.getElementById("btn1").addEventListener("click", async () => {
+    const out = document.getElementById("out1");
+    clear(out);
+    log(out, "Fetching...", "line-info");
+    try {
+      const rate = await getUsdToEtbRate();
+      clear(out);
+      log(out, `1 USD = ${rate} ETB`, "line-ok");
+    } catch (err) {
+      clear(out);
+      log(out, "Error: " + err.message, "line-err");
+    }
+  });
+
+  // ============================================================
+  // 2. .then chain rewritten as async/await + try/catch
+  // ============================================================
+  const PKG_URL = "https://pypi.org/pypi/requests/json";
+
+  function renderPkg(out, data) {
+    const { name, version, summary } = data.info;
+    log(out, `Rendered: ${name}@${version} — ${summary}`, "line-ok");
+  }
+
+  function loadPackageOldWay(out) {
+    fetch(PKG_URL)
+      .then((res) => res.json())
+      .then((data) => renderPkg(out, data))
+      .catch((err) => log(out, "Old-way error: " + err.message, "line-err"));
+  }
+
+  async function loadPackageNewWay(out) {
+    try {
+      const res = await fetch(PKG_URL);
+      if (!res.ok) throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+      const data = await res.json();
+      renderPkg(out, data);
+    } catch (err) {
+      log(out, "Failed to load package: " + err.message, "line-err");
+    }
+  }
+
+  document.getElementById("btn2old").addEventListener("click", () => {
+    const out = document.getElementById("out2");
+    clear(out);
+    log(out, "[.then chain] fetching...", "line-info");
+    loadPackageOldWay(out);
+  });
+  document.getElementById("btn2new").addEventListener("click", () => {
+    const out = document.getElementById("out2");
+    clear(out);
+    log(out, "[async/await] fetching...", "line-info");
+    loadPackageNewWay(out);
+  });
+
+  // ============================================================
+  // 3. Bad URL vs. real 404, with/without res.ok
+  // ============================================================
+  document.getElementById("btn3a").addEventListener("click", async () => {
+    const out = document.getElementById("out3");
+    clear(out);
+    log(out, "Fetching https://this-domain-does-not-exist-asdf123.invalid/data ...", "line-info");
+    try {
+      const res = await fetch("https://this-domain-does-not-exist-asdf123.invalid/data");
+      log(out, "Unexpectedly succeeded: " + res.status, "line-warn");
+    } catch (err) {
+      log(out, "catch block ran, as expected: " + err.message, "line-ok");
+    }
+  });
+
+  document.getElementById("btn3b").addEventListener("click", async () => {
+    const out = document.getElementById("out3");
+    clear(out);
+    log(out, "Fetching a real 404 WITHOUT checking res.ok ...", "line-info");
+    try {
+      const res = await fetch("https://pypi.org/pypi/this-package-does-not-exist-xyz123/json");
+      const data = await res.json();
+      log(out, `No error thrown! status=${res.status}, body=${JSON.stringify(data)}`, "line-warn");
+      log(out, "This is why you must check res.ok yourself.", "line-warn");
+    } catch (err) {
+      log(out, "Caught: " + err.message, "line-err");
+    }
+  });
+
+  document.getElementById("btn3c").addEventListener("click", async () => {
+    const out = document.getElementById("out3");
+    clear(out);
+    log(out, "Fetching the same 404 WITH a res.ok check ...", "line-info");
+    try {
+      const res = await fetch("https://pypi.org/pypi/this-package-does-not-exist-xyz123/json");
+      if (!res.ok) throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+      const data = await res.json();
+      log(out, JSON.stringify(data), "line-ok");
+    } catch (err) {
+      log(out, "Caught correctly: " + err.message, "line-ok");
+    }
+  });
+
+  // ============================================================
+  // 4. Fetch a list, then Promise.all for first two items' details
+  // ============================================================
+  document.getElementById("btn4").addEventListener("click", async () => {
+    const out = document.getElementById("out4");
+    clear(out);
+    log(out, "Fetching package list...", "line-info");
+    try {
+      const listRes = await fetch("https://registry.npmjs.org/-/v1/search?text=react&size=5");
+      if (!listRes.ok) throw new Error(`List request failed: ${listRes.status}`);
+      const listData = await listRes.json();
+      const names = listData.objects.map((o) => o.package.name);
+      log(out, "List: " + names.join(", "), "line-info");
+
+      const firstTwo = names.slice(0, 2);
+      log(out, `Fetching details for [${firstTwo.join(", ")}] in parallel...`, "line-info");
+
+      const details = await Promise.all(
+        firstTwo.map(async (name) => {
+          const res = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}`);
+          if (!res.ok) throw new Error(`Detail request for ${name} failed: ${res.status}`);
+          const data = await res.json();
+          return {
+            name: data.name,
+            description: data.description,
+            latestVersion: data["dist-tags"].latest,
+          };
+        })
+      );
+
+      details.forEach((d) =>
+        log(out, `${d.name}@${d.latestVersion} — ${d.description}`, "line-ok")
+      );
+    } catch (err) {
+      log(out, "Error: " + err.message, "line-err");
+    }
+  });
+
+  // ============================================================
+  // 5. Loading / data / error states
+  // ============================================================
+  const state5 = document.getElementById("state5");
+
+  async function loadState5(url) {
+    state5.className = "loading";
+    state5.textContent = "Loading...";
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Request failed: ${res.status} ${res.statusText}`);
+      const data = await res.json();
+      state5.className = "success";
+      state5.textContent = `Loaded: ${data.info.name}@${data.info.version} — ${data.info.summary}`;
+    } catch (err) {
+      state5.className = "error";
+      state5.textContent = "Error: " + err.message;
+    }
+  }
+
+  document.getElementById("btn5retry").addEventListener("click", () => loadState5(PKG_URL));
+  document.getElementById("btn5fail").addEventListener("click", () =>
+    loadState5("https://this-domain-does-not-exist-asdf123.invalid/data")
+  );
+
+  // initial load on page open
+  loadState5(PKG_URL);
+</script>
+
+</body>
+</html>

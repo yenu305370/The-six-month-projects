@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "name": "Special Kitfo",
+    "category": "Beef",
+    "desc": "Freshly minced lean beef kneaded with niter kibbeh, mitmita, served with ayib and gomen kitfo",
+    "price": 650
+  },
+  {
+    "id": "2",
+    "name": "Doro Wat",
+    "category": "Poultry",
+    "desc": "Slow-simmered rich spicy chicken stew flavored with berbere, garlic, ginger, and hard-boiled egg",
+    "price": 750
+  },
+  {
+    "id": "3",
+    "name": "Shiro Tegabino",
+    "category": "Vegetarian",
+    "desc": "Thick spiced chickpea powder stew simmering hot in a clay pot with fresh green chili",
+    "price": 320
+  },
+  {
+    "id": "4",
+    "name": "Zilzil Tibs",
+    "category": "Beef",
+    "desc": "Strips of tender beef sautéed with onions, rosemary, sliced green chili, and awaze on the side",
+    "price": 600
+  },
+  {
+    "id": "5",
+    "name": "Yetsom Beyaynetu",
+    "category": "Vegetarian",
+    "desc": "Colorful combination platter of misir wat, kik alicha, gomen, atkilt wat, and beetroot salad",
+    "price": 420
+  },
+  {
+    "id": "6",
+    "name": "Gored Gored",
+    "category": "Beef",
+    "desc": "Cubes of raw tenderloin beef tossed in warm niter kibbeh and pungent awaze paste",
+    "price": 680
+  },
+  {
+    "id": "7",
+    "name": "Bozena Shiro",
+    "category": "Beef",
+    "desc": "Rich roasted chickpea powder stew cooked with bite-sized chunks of marinated dried beef",
+    "price": 450
+  },
+  {
+    "id": "8",
+    "name": "Special Firfir",
+    "category": "Breakfast",
+    "desc": "Torn injera pieces sautéed in berbere sauce, spiced clarified butter, and dried beef cubes",
+    "price": 380
+  },
+  {
+    "id": "9",
+    "name": "Chechebsa (Kita Firfir)",
+    "category": "Breakfast",
+    "desc": "Shredded flatbread pan-fried in seasoned spiced butter and berbere, served with fresh honey",
+    "price": 300
+  },
+  {
+    "id": "10",
+    "name": "Traditional Buna Ceremony",
+    "category": "Beverages",
+    "desc": "Freshly roasted and ground Ethiopian coffee brewed in a clay jebena, served with popcorn",
+    "price": 120
+  },
+  {
+    "id": "11",
+    "name": "Tej (Honey Wine)",
+    "category": "Beverages",
+    "desc": "Traditional fermented honey wine brewed with gesho leaves, served in a round berele flask",
+    "price": 250
+  },
+  {
+    "id": "12",
+    "name": "Spris Fresh Juice",
+    "category": "Beverages",
+    "desc": "Layered thick fruit puree featuring fresh avocado, mango, and papaya with lime slice",
+    "price": 180
+  }
+]

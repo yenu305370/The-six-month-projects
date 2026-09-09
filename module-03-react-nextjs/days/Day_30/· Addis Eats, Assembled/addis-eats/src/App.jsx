@@ -1,47 +1,32 @@
-import "./index.css";
-import { useState, useMemo } from "react";
-import { Header } from "./components/Header";
-import { CategoryFilter } from "./components/CategoryFilter";
-import { MenuList } from "./components/MenuList";
-import { CheckoutPanel } from "./components/CheckoutPanel";
-import { useFetch } from "./hooks/useFetch";
+import { useState } from "react";
+import { CartProvider } from "./context/CartProvider";
+import { Navbar } from "./components/Navbar";
+import { Menu } from "./components/Menu";
+import { CheckoutModal } from "./components/CheckoutModal";
+import "./App.css";
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [isCartOpen, setIsCartOpen] = useState(false);
-
-  const fetchUrl = useMemo(() => {
-    return activeCategory === "All"
-      ? "/dishes.json"
-      : `/dishes.json?category=${encodeURIComponent(activeCategory)}`;
-  }, [activeCategory]);
-
-  const { data, loading, error } = useFetch(fetchUrl);
-
-  const filteredDishes = useMemo(() => {
-    if (!data) return [];
-    if (activeCategory === "All") return data;
-    return data.filter((item) => item.category === activeCategory);
-  }, [data, activeCategory]);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   return (
-    <div className="app-shell">
-      <Header onToggleCart={() => setIsCartOpen((prev) => !prev)} />
-      <main className="main-content">
-        <CategoryFilter
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
+    <CartProvider>
+      <div className="app-shell">
+        <Navbar onOpenCheckout={() => setCheckoutOpen(true)} />
+        <section className="hero-banner">
+          <div className="hero-content">
+            <h2>Taste the Heart of Addis Ababa</h2>
+            <p>
+              Freshly prepared traditional delights, fasting platters, and
+              beverages delivered straight to your table.
+            </p>
+          </div>
+        </section>
+        <Menu />
+        <CheckoutModal
+          isOpen={checkoutOpen}
+          onClose={() => setCheckoutOpen(false)}
         />
-        <MenuList
-          items={filteredDishes}
-          loading={loading}
-          error={error}
-        />
-      </main>
-      <CheckoutPanel
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-      />
-    </div>
+      </div>
+    </CartProvider>
   );
 }

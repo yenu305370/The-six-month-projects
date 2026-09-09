@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habesha Loyalty • Interactive Rewards & Functional Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="badge-pill">Functional Programming • Closures & Higher-Order Engine</div>
+      <h1>Habesha Rewards & Exercise Suite</h1>
+      <p>Interactive loyalty card ledger with dynamic reward rules and live function sandboxes</p>
+    </header>
+
+    <!-- Metrics Bar -->
+    <div class="metrics-ribbon">
+      <div class="metric-card">
+        <div class="metric-label">Card Balance</div>
+        <div class="metric-val text-gold" id="balance">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Earn Multiplier</div>
+        <div class="metric-val text-cyan" id="metric-multiplier">1x</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Lifetime Points Earned</div>
+        <div class="metric-val text-emerald" id="metric-lifetime">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Transactions Processed</div>
+        <div class="metric-val" id="metric-tx-count">0</div>
+      </div>
+    </div>
+
+    <!-- Interactive Loyalty Studio -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">1. Interactive Loyalty Studio</h2>
+        <span class="panel-badge">Live Closure Instance</span>
+      </div>
+
+      <!-- Rule Selectors -->
+      <div class="section-label">Select Reward Program Rate</div>
+      <div class="button-group">
+        <button id="rule-standard" class="btn-rule active">Standard Rate (1 pt / 10 ETB)</button>
+        <button id="rule-holiday" class="btn-rule">Holiday Double (2 pts / 10 ETB)</button>
+        <button id="rule-vip" class="btn-rule">VIP Triple (3 pts / 10 ETB)</button>
+      </div>
+
+      <!-- Quick Preset Actions -->
+      <div class="section-label">Quick Action Presets</div>
+      <div class="button-group">
+        <button id="earn-100" class="btn-action">+100 ETB Spend</button>
+        <button id="earn-250" class="btn-action">+250 ETB Spend</button>
+        <button id="earn-1000" class="btn-action">+1,000 ETB Spend</button>
+        <button id="redeem-10" class="btn-secondary">Redeem 10 Pts</button>
+        <button id="redeem-50" class="btn-secondary">Redeem 50 Pts</button>
+        <button id="redeem-1000" class="btn-danger">Over-Redeem (1,000 Pts)</button>
+        <button id="new-card" class="btn-glass">Reset / New Card</button>
+      </div>
+
+      <!-- Custom Transaction Inputs -->
+      <div class="custom-tx-grid">
+        <div class="input-card">
+          <label for="custom-spend-input">Custom Spend (ETB)</label>
+          <div class="input-inline">
+            <input type="number" id="custom-spend-input" placeholder="e.g. 750" min="1" />
+            <button id="btn-custom-earn" class="btn-action">Process Spend</button>
+          </div>
+        </div>
+
+        <div class="input-card">
+          <label for="custom-redeem-input">Custom Point Redemption</label>
+          <div class="input-inline">
+            <input type="number" id="custom-redeem-input" placeholder="e.g. 35" min="1" />
+            <button id="btn-custom-redeem" class="btn-secondary">Redeem Points</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Stream Log -->
+      <div class="section-label">Transaction Audit Ledger</div>
+      <div class="log-container">
+        <ul id="log"></ul>
+      </div>
+    </section>
+
+    <!-- Function Exercises 1-5 Interactive Playground -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">2. Functional Programming Exercises (1–5)</h2>
+        <span class="panel-badge">Interactive Test Runner</span>
+      </div>
+
+      <div class="sandbox-controls">
+        <button id="run-exercises" class="btn-premium">⚡ Run All Suite Exercises</button>
+        <button id="clear-exercises" class="btn-glass">Clear Output</button>
+      </div>
+
+      <!-- Interactive Mini-Sandboxes -->
+      <div class="exercise-grid">
+        <div class="sandbox-box">
+          <div class="sandbox-title">VAT Calculator (Exercises 1 & 4)</div>
+          <div class="input-inline">
+            <label>
+  Base Amount (ETB)
+  <input type="number" id="calc-vat-input" value="1000" min="0" step="any" />
+</label>
+
+<label>
+  VAT Rate
+  <select id="calc-vat-rate">
+    <option value="0.15">15% Standard VAT</option>
+    <option value="0.10">10% Preferential</option>
+    <option value="0.05">5% Concession</option>
+  </select>
+</label>
+              <option value="0.15">15% Standard VAT</option>
+              <option value="0.10">10% Preferential</option>
+              <option value="0.05">5% Concession</option>
+            </select>
+            <button id="btn-run-vat" class="btn-secondary">Calculate</button>
+          </div>
+          <div class="sandbox-res" id="vat-result">Output: VAT = 150 ETB, Total = 1,150 ETB</div>
+        </div>
+
+        <div class="sandbox-box">
+          <div class="sandbox-title">Discount Factory (Exercise 3)</div>
+          <div class="input-inline">
+         <label>
+  Original Price (ETB)
+  <input type="number" id="calc-discount-price" value="1500" min="0" step="any" />
+</label>
+
+<label>
+  Discount Rate
+  <select id="calc-discount-rate">
+    <option value="0.10">Member (10% Off)</option>
+    <option value="0.25">Holiday Sale (25% Off)</option>
+    <option value="0.40">VIP Clearance (40% Off)</option>
+  </select>
+</label>
+              <option value="0.10">Member (10% Off)</option>
+              <option value="0.25">Holiday Sale (25% Off)</option>
+              <option value="0.40">VIP Clearance (40% Off)</option>
+            </select>
+            <button id="btn-run-discount" class="btn-secondary">Apply Discount</button>
+          </div>
+          <div class="sandbox-res" id="discount-result">Output: Discounted Price = 1,350 ETB</div>
+        </div>
+      </div>
+
+      <div class="section-label">Execution Results & Memory Trace</div>
+      <pre id="exercises-output">Click "Run All Suite Exercises" or use the sandboxes above to evaluate output.</pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

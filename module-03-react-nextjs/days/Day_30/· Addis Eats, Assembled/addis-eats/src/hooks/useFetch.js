@@ -2,46 +2,54 @@ import { useState, useEffect } from "react";
 
 export function useFetch(url) {
   const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(Boolean(url));
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!url) return;
-
     const controller = new AbortController();
+    const { signal } = controller;
 
-    async function fetchData() {
-      try {
-        setLoading(true);
-        setError(null);
+    const timer = setTimeout(() => {
+      setLoading(true);
+      setError(null);
 
-        const res = await fetch(url, { signal: controller.signal });
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
-        const json = await res.json();
-        setData(json);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message || "Failed to load data");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
+      const [basePath, searchParams] = url.split("?");
+      const params = new URLSearchParams(searchParams || "");
+      const categoryFilter = params.get("category");
+
+      fetch(basePath, { signal })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((result) => {
+          if (categoryFilter && categoryFilter !== "all") {
+            const filtered = result.filter(
+              (item) => item.category === categoryFilter
+            );
+            setData(filtered);
+          } else {
+            setData(result);
+          }
           setLoading(false);
-        }
-      }
-    }
-
-    fetchData();
+        })
+        .catch((err) => {
+          if (err.name !== "AbortError") {
+            setError(err.message || "Failed to load dishes");
+            setLoading(false);
+          }
+        });
+    }, 250);
 
     return () => {
+      clearTimeout(timer);
       controller.abort();
     };
   }, [url]);
 
-  if (!url) {
-    return { data: null, loading: false, error: null };
-  }
-
   return { data, loading, error };
 }
+
+export default useFetch;
