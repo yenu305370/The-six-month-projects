@@ -1,11 +1,12 @@
-import { useCartStore } from "../store/useCartStore";
+import { Link } from "react-router-dom";
+import { useCartStore } from "../store/cartStore";
 
 export default function CartBadge() {
   const count = useCartStore((state) => state.items.length);
 
   return (
-    <span className="cart-badge">
+    <Link to="/cart" style={{ textDecoration: "none", color: "inherit" }}>
       🛒 Cart ({count})
-    </span>
+    </Link>
   );
 }
