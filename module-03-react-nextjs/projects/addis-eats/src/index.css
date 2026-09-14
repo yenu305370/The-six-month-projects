@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ethio-red: #b3391b;
+  --color-ethio-red-dark: #85260f;
+  --color-ethio-red-light: #fbeee9;
+  --color-ethio-cream: #f8f6f2;
+  --color-ethio-surface: #ffffff;
+  --color-ethio-gold: #d97706;
+  --color-ethio-green: #15803d;
+  --color-ethio-dark: #1f2421;
+  --color-ethio-muted: #6b7280;
+  --color-ethio-border: #ede8e1;
+}
+
+body {
+  background-color: var(--color-ethio-cream);
+  color: var(--color-ethio-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  background: var(--color-ethio-surface);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
