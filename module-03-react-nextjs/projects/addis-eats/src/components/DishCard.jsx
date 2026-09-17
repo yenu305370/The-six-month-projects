@@ -1,67 +1,93 @@
-import { Heart, Plus, Clock, Star } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { useFavoritesStore } from '../store/useFavoritesStore';
-import { useCartStore } from '../store/useCartStore';
-import { formatETB } from '../utils/formatCurrency';
+import { Link, useOutletContext } from 'react-router-dom';
 
-export default function DishCard({ dish }) {
-  const { isFavorite, toggleFavorite } = useFavoritesStore();
-  const addItem = useCartStore((state) => state.addItem);
-  const favoriteActive = isFavorite(dish.id);
+export default function DishCard({ dish, onAddToCart }) {
+  // Gracefully read dark mode from Outlet context if present
+  const context = useOutletContext();
+  const isDarkMode = context?.isDarkMode ?? false;
+
+  const {
+    id,
+    name,
+    category,
+    price,
+    description,
+    image,
+    spicyLevel = 'Medium',
+    heroTag = 'Traditional'
+  } = dish;
 
   return (
-    <div className="bg-white rounded-3xl p-3 border border-brandBorder shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
-      <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-cream-dark">
-        <img src={dish.image} alt={dish.name} className="w-full h-full object-cover" />
+    <div
+      className={`rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col group hover:shadow-md ${
+        isDarkMode
+          ? 'bg-[#18211e] border-white/10 text-cream'
+          : 'bg-white border-brandBorder text-ink'
+      }`}
+    >
+      {/* Dish Image + Badges */}
+      <Link to={`/menu/${id}`} className="relative h-44 w-full overflow-hidden block bg-cream-dark">
+        <img
+          src={image}
+          alt={name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
 
-        {dish.isBestseller && (
-          <span className="absolute top-2 left-2 px-2 py-0.5 bg-gold text-ink font-extrabold text-[10px] rounded-md backdrop-blur-sm">
-            Bestseller
+        {/* Hero Tag (e.g. Signature, Vegetarian) */}
+        {heroTag && (
+          <span className="absolute top-3 left-3 bg-ink/80 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            {heroTag}
           </span>
         )}
 
-        <button
-          type="button"
-          aria-label={favoriteActive ? `Remove ${dish.name} from favorites` : `Add ${dish.name} to favorites`}
-          onClick={(e) => {
-            e.preventDefault();
-            toggleFavorite(dish);
-          }}
-          className={`absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-full bg-white/90 shadow transition-transform active:scale-90 ${
-            favoriteActive ? 'text-orange' : 'text-ink hover:text-orange'
+        {/* Price Tag Overlay */}
+        <span
+          className={`absolute bottom-3 right-3 backdrop-blur-md text-xs font-black px-2.5 py-1 rounded-xl shadow-sm ${
+            isDarkMode
+              ? 'bg-[#18211e]/90 text-gold border border-white/10'
+              : 'bg-white/90 text-ink'
           }`}
         >
-          <Heart className={`w-3.5 h-3.5 ${favoriteActive ? 'fill-orange stroke-orange' : ''}`} />
-        </button>
-      </div>
+          ETB {Number(price).toFixed(2)}
+        </span>
+      </Link>
 
-      <div className="pt-2 flex-1 flex flex-col justify-between">
-        <Link to={`/menu/${dish.id}`} className="block focus:outline-none">
-          <div className="flex items-center gap-3 text-muted text-[10px] font-bold">
-            <span className="flex items-center gap-1">
-              <Clock className="w-3 h-3 text-orange" /> {dish.prepTime}
-            </span>
-            <span className="flex items-center gap-1">
-              <Star className="w-3 h-3 text-gold fill-gold" /> {dish.rating}
+      {/* Card Body */}
+      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+        <div>
+          <div className="flex items-start justify-between gap-2">
+            <Link
+              to={`/menu/${id}`}
+              className="font-extrabold text-base leading-snug hover:text-orange transition-colors"
+            >
+              {name}
+            </Link>
+            <span className="text-[11px] font-bold text-orange shrink-0">
+              🌶️ {spicyLevel}
             </span>
           </div>
 
-          <h3 className="font-bold text-sm text-ink mt-1 line-clamp-1">{dish.name}</h3>
-          <p className="text-[11px] text-muted line-clamp-2 mt-0.5 leading-snug">{dish.description}</p>
-        </Link>
+          <p className="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
+            {description}
+          </p>
+        </div>
 
-        <div className="flex items-center justify-between mt-3 pt-2 border-t border-brandBorder/50">
-          <div>
-            <div className="text-[9px] uppercase tracking-wider text-muted font-bold">Price</div>
-            <div className="font-black text-xs text-orange">{formatETB(dish.price)}</div>
-          </div>
+        {/* Card Footer: Category & Add Action */}
+        <div
+          className={`flex items-center justify-between pt-3 border-t transition-colors ${
+            isDarkMode ? 'border-white/10' : 'border-brandBorder'
+          }`}
+        >
+          <span className="text-xs font-semibold text-muted">
+            {category}
+          </span>
+
           <button
             type="button"
-            onClick={() => addItem(dish, { spice: dish.spiceLevel })}
-            aria-label={`Add ${dish.name} to cart`}
-            className="w-8 h-8 rounded-full bg-orange text-white grid place-items-center hover:bg-orange-dark active:scale-95 transition-all shadow-sm"
+            onClick={() => onAddToCart && onAddToCart(dish)}
+            className="px-3.5 py-1.5 rounded-xl bg-orange hover:bg-orange-dark text-white text-xs font-bold transition shadow-sm active:scale-95 flex items-center gap-1"
           >
-            <Plus className="w-4 h-4" />
+            <span>+</span> Add
           </button>
         </div>
       </div>

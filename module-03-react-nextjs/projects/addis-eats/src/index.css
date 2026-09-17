@@ -1,34 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-ethio-red: #b3391b;
-  --color-ethio-red-dark: #85260f;
-  --color-ethio-red-light: #fbeee9;
-  --color-ethio-cream: #f8f6f2;
-  --color-ethio-surface: #ffffff;
-  --color-ethio-gold: #d97706;
-  --color-ethio-green: #15803d;
-  --color-ethio-dark: #1f2421;
-  --color-ethio-muted: #6b7280;
-  --color-ethio-border: #ede8e1;
+  --color-ink: #18332d;
+  --color-green: #17483d;
+  --color-green-light: #2c6657;
+  --color-orange: #ee6a36;
+  --color-orange-dark: #d95526;
+  --color-cream: #f7f1e7;
+  --color-cream-dark: #eee4d4;
+  --color-gold: #f5b544;
+  --color-muted: #6d7b76;
+  --color-brandBorder: rgba(24, 51, 45, 0.12);
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-  background-color: var(--color-ethio-cream);
-  color: var(--color-ethio-dark);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-tap-highlight-color: transparent;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: #ede8de;
+  -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  width: 100%;
-  max-width: 1200px;
-  min-height: 100vh;
-  background: var(--color-ethio-surface);
-  display: flex;
-  flex-direction: column;
-  position: relative;
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
