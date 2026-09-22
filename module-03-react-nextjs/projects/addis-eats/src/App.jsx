@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import Navbar from './components/Navbar';
 import BottomNav from './components/BottomNav';
 import HomeScreen from './screens/HomeScreen';
@@ -11,6 +12,8 @@ import FavoritesScreen from './screens/FavoritesScreen';
 import OrdersScreen from './screens/OrdersScreen';
 import LoginScreen from './screens/LoginScreen';
 import AdminDashboardScreen from './screens/AdminDashboardScreen';
+import ErrorBoundary from './components/ErrorBoundary';
+import { useCartStore } from './store/useCartStore';
 
 function getNotificationTitleColor(isUnread, isDark) {
   if (isUnread) return 'text-orange';
@@ -32,6 +35,10 @@ function AppLayout({
   ratingValue,
   setRatingValue
 }) {
+  const location = useLocation();
+  const cartCount = useCartStore((state) => state.getItemCount());
+  const isHome = location.pathname === '/';
+
   return (
     <div
       className={`min-h-screen transition-colors duration-300 flex items-center justify-center sm:p-4 ${
@@ -44,7 +51,7 @@ function AppLayout({
         }`}
       >
         {/* Quick Access Top Bar */}
-        <header
+        {!isHome && <header
           className={`px-4 pt-3 pb-2 border-b transition-colors flex items-center justify-between text-xs font-bold ${
             isDarkMode ? 'border-white/10 bg-[#161e1b]' : 'border-brandBorder bg-white/70 backdrop-blur-sm'
           }`}
@@ -125,7 +132,7 @@ function AppLayout({
               {isDarkMode ? '☀️' : '🌙'}
             </button>
           </div>
-        </header>
+        </header>}
 
         {/* Notification Drawer Modal */}
         {isNotificationOpen && (
@@ -221,22 +228,122 @@ function AppLayout({
           </div>
         )}
 
-        <Navbar />
+        {!isHome && <Navbar />}
 
-        <main className="flex-1 overflow-y-auto px-4 pt-3">
-          <Outlet
-            context={{
-              isDarkMode,
-              fulfillmentMode,
-              ratingValue
-            }}
-          />
+        <main className={`flex-1 overflow-y-auto pb-24 ${isHome ? 'px-4 pt-4' : 'px-4 pt-3'}`}>
+          <ErrorBoundary region="Addis Eats App">
+            <Outlet
+              context={{
+                isDarkMode,
+                fulfillmentMode,
+                ratingValue,
+                isNotificationOpen,
+                setIsNotificationOpen,
+                setIsDarkMode,
+                setIsRatingOpen
+              }}
+            />
+          </ErrorBoundary>
         </main>
 
-        <BottomNav />
+        <footer className="border-t border-[#263e63] bg-[#12213a] px-4 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c8d3e5]">
+          <div className="flex items-center justify-between gap-3">
+            <span>Addis Eats</span>
+            <span className="text-[#f7a52a]">Fresh. Fast. Gursha.</span>
+          </div>
+        </footer>
+
+        <BottomNav currentPath={location.pathname} cartCount={cartCount} />
       </div>
     </div>
   );
+}
+
+function AdminPasswordGate() {
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+
+    if (password === 'admin123') {
+      window.sessionStorage.setItem('addis_eats_admin', 'true');
+      console.info('[Admin] access granted');
+      navigate('/admin-dashboard', { replace: true });
+      return;
+    }
+
+    console.warn('[Admin] invalid password attempt');
+    setError('Invalid password. Try admin123');
+    setIsSubmitting(false);
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#f6efe7] p-4">
+      <div className="w-full max-w-sm rounded-[32px] border border-[#f4d5b3] bg-white p-6 shadow-[0_18px_45px_rgba(31,39,31,0.08)]">
+        <div className="mb-5 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f7a52a] text-2xl text-[#1f271f] shadow-md">
+            🔐
+          </div>
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-[#d98b10]">Private Access</p>
+          <h1 className="mt-2 text-2xl font-black text-[#1f271f]">Admin Portal</h1>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="adminPassword" className="mb-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#59635a]">
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="adminPassword"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  if (error) setError('');
+                }}
+                className="w-full rounded-2xl border border-[#ead9c3] bg-[#fbf8f2] px-4 py-3 pr-12 text-sm font-semibold text-[#1f271f] outline-none transition focus:border-orange"
+                placeholder="Enter admin password"
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#667066] transition hover:bg-[#eee4d4] hover:text-[#2a2520]"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {error && <p className="text-xs font-bold text-red-500">{error}</p>}
+
+          <button
+            type="submit"
+            className="w-full rounded-2xl bg-orange px-4 py-3 text-sm font-black text-white transition hover:bg-orange-dark disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={isSubmitting || !password}
+          >
+            {isSubmitting ? 'Checking access...' : 'Unlock Dashboard'}
+          </button>
+
+          <p className="text-center text-[10px] font-bold text-[#667066]">
+            Demo password: <span className="text-[#1f271f]">admin123</span>
+          </p>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function AdminRoute() {
+  const isAuthorized = window.sessionStorage.getItem('addis_eats_admin') === 'true';
+  return isAuthorized ? <AdminDashboardScreen /> : <Navigate to="/admin" replace />;
 }
 
 export default function App() {
@@ -270,7 +377,10 @@ export default function App() {
     }
   ]);
 
-  const unreadCount = notifications.filter((n) => n.unread).length;
+  const unreadCount = useMemo(
+    () => notifications.filter((n) => n.unread).length,
+    [notifications]
+  );
 
   const markAllNotificationsRead = () => {
     setNotifications((prev) => prev.map((item) => ({ ...item, unread: false })));
@@ -307,7 +417,8 @@ export default function App() {
         <Route path="/login" element={<LoginScreen />} />
       </Route>
 
-      <Route path="/admin" element={<AdminDashboardScreen />} />
+      <Route path="/admin" element={<AdminPasswordGate />} />
+      <Route path="/admin-dashboard" element={<AdminRoute />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

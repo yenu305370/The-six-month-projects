@@ -1,95 +1,66 @@
-import { Link, useOutletContext } from 'react-router-dom';
+import { Heart } from 'lucide-react';
+import { useFavoritesStore } from '../store/useFavoritesStore';
 
-export default function DishCard({ dish, onAddToCart }) {
-  // Gracefully read dark mode from Outlet context if present
-  const context = useOutletContext();
-  const isDarkMode = context?.isDarkMode ?? false;
-
-  const {
-    id,
-    name,
-    category,
-    price,
-    description,
-    image,
-    spicyLevel = 'Medium',
-    heroTag = 'Traditional'
-  } = dish;
+export default function DishCard({ dish, onSelectDish, onAddToCart }) {
+  const { name, price, description, image, category } = dish;
+  const isFavorite = useFavoritesStore((state) => state.isFavorite(dish.id));
+  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
 
   return (
-    <div
-      className={`rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col group hover:shadow-md ${
-        isDarkMode
-          ? 'bg-[#18211e] border-white/10 text-cream'
-          : 'bg-white border-brandBorder text-ink'
-      }`}
-    >
-      {/* Dish Image + Badges */}
-      <Link to={`/menu/${id}`} className="relative h-44 w-full overflow-hidden block bg-cream-dark">
-        <img
-          src={image}
-          alt={name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          loading="lazy"
-        />
-
-        {/* Hero Tag (e.g. Signature, Vegetarian) */}
-        {heroTag && (
-          <span className="absolute top-3 left-3 bg-ink/80 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
-            {heroTag}
-          </span>
-        )}
-
-        {/* Price Tag Overlay */}
-        <span
-          className={`absolute bottom-3 right-3 backdrop-blur-md text-xs font-black px-2.5 py-1 rounded-xl shadow-sm ${
-            isDarkMode
-              ? 'bg-[#18211e]/90 text-gold border border-white/10'
-              : 'bg-white/90 text-ink'
-          }`}
+    <div className="bg-[#fffdf9] rounded-2xl overflow-hidden border border-stone-200 shadow-[0_14px_35px_rgba(60,48,38,0.08)] flex flex-col justify-between">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => onSelectDish?.(dish)}
+          className="text-left w-full group focus:outline-none focus:ring-2 focus:ring-orange rounded-t-xl"
         >
-          ETB {Number(price).toFixed(2)}
-        </span>
-      </Link>
-
-      {/* Card Body */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
-        <div>
-          <div className="flex items-start justify-between gap-2">
-            <Link
-              to={`/menu/${id}`}
-              className="font-extrabold text-base leading-snug hover:text-orange transition-colors"
-            >
-              {name}
-            </Link>
-            <span className="text-[11px] font-bold text-orange shrink-0">
-              🌶️ {spicyLevel}
-            </span>
+          <div className="h-44 w-full overflow-hidden bg-stone-200 relative">
+            <img
+              src={image}
+              alt={name}
+              className="standard-image group-hover:scale-105 transition duration-300"
+            />
+            {category && (
+              <span className="absolute top-2 right-2 bg-[#2a2520]/85 backdrop-blur-sm text-[#f5c09f] text-xs px-2 py-0.5 rounded-full">
+                {category}
+              </span>
+            )}
           </div>
 
-          <p className="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
-            {description}
-          </p>
-        </div>
+          <div className="p-4 space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-semibold text-lg text-ink group-hover:text-orange transition">
+                {name}
+              </h3>
+              <span className="font-bold text-orange text-sm">{price} ETB</span>
+            </div>
+            <p className="text-muted text-xs line-clamp-2 leading-relaxed">
+              {description}
+            </p>
+          </div>
+        </button>
 
-        {/* Card Footer: Category & Add Action */}
-        <div
-          className={`flex items-center justify-between pt-3 border-t transition-colors ${
-            isDarkMode ? 'border-white/10' : 'border-brandBorder'
-          }`}
+        <button
+          type="button"
+          aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleFavorite(dish);
+          }}
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-[#2a2520]/60 text-white backdrop-blur-sm transition hover:scale-105"
         >
-          <span className="text-xs font-semibold text-muted">
-            {category}
-          </span>
+          <Heart className={`h-4 w-4 ${isFavorite ? 'fill-red-500 text-red-500' : 'text-white'}`} />
+        </button>
+      </div>
 
-          <button
-            type="button"
-            onClick={() => onAddToCart && onAddToCart(dish)}
-            className="px-3.5 py-1.5 rounded-xl bg-orange hover:bg-orange-dark text-white text-xs font-bold transition shadow-sm active:scale-95 flex items-center gap-1"
-          >
-            <span>+</span> Add
-          </button>
-        </div>
+      <div className="px-4 pb-4 pt-1">
+        <button
+          type="button"
+          onClick={() => onAddToCart?.(dish)}
+          className="w-full rounded-xl bg-orange py-2 text-xs font-semibold text-white transition hover:bg-orange-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-orange"
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );

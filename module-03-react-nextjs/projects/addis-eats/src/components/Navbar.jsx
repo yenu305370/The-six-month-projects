@@ -1,39 +1,39 @@
-import { Bell, ChevronDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo.jsx';
+import { NavLink, useNavigate } from 'react-router-dom';
 
-export default function Navbar() {
+export default function Navbar({ cartCount = 0 }) {
+  const navigate = useNavigate();
+
   return (
-    <header className="sticky top-0 z-40 bg-[#fbf9f5]/90 backdrop-blur-md px-4 py-3 border-b border-ink/5">
-      <div className="max-w-md mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-orange/10 flex items-center justify-center text-orange font-bold text-xs">
-            AE
-          </div>
-          <div>
-            <div className="text-[10px] font-bold tracking-wider text-muted uppercase">Deliver To</div>
-            <button type="button" className="flex items-center gap-1 text-sm font-black text-ink">
-              Bole, Addis Ababa <ChevronDown className="w-3.5 h-3.5 text-orange" />
-            </button>
-          </div>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-[#263e63] bg-[#12213a]/98 text-white shadow-[0_8px_20px_rgba(18,33,58,0.18)] backdrop-blur">
+      <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 font-black text-xl tracking-tight focus:outline-none"
+        >
+          <BrandLogo light />
+        </button>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="relative w-9 h-9 grid place-items-center rounded-full bg-white border border-brandBorder text-ink"
-          >
-            <Bell className="w-4 h-4" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-orange" />
-          </button>
-          <Link to="/admin" title="Switch to Merchant Admin">
-            <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-              alt="Profile"
-              className="w-9 h-9 rounded-full object-cover ring-2 ring-orange/30"
-            />
-          </Link>
-        </div>
+        <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-[#c8d3e5]">
+          <NavLink to="/" className={({ isActive }) => `transition hover:text-orange ${isActive ? 'text-orange' : ''}`}>
+            Home
+          </NavLink>
+          <NavLink to="/menu" className={({ isActive }) => `transition hover:text-orange ${isActive ? 'text-orange' : ''}`}>
+            Menu
+          </NavLink>
+          <NavLink to="/admin" className={({ isActive }) => `transition hover:text-orange ${isActive ? 'text-orange' : ''}`}>
+            Admin
+          </NavLink>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => navigate('/cart')}
+          className="rounded-full border border-orange/25 bg-orange/10 px-3 py-1 text-xs font-semibold text-orange transition hover:bg-orange hover:text-white"
+        >
+            Cart ({cartCount})
+        </button>
       </div>
     </header>
   );
