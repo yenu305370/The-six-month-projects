@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange: #ea580c;
+  --color-orange-dark: #c2410c;
+  --color-gold: #f59e0b;
+  --color-cream: #fbf9f5;
+  --color-cream-dark: #eee8df;
+  --color-ink: #1f271f;
+  --color-brand-border: #e5e0d8;
+  --color-muted: #78716c;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #121917;
+  color: #fbf9f5;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100%;
+}
