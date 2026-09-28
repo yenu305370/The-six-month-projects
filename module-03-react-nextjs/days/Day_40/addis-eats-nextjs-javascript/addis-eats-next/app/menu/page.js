@@ -1,63 +1,43 @@
-import Link from "next/link";
-import CategoryBar from "@/components/CategoryBar";
-import AddToCartButton from "@/components/AddToCartButton";
-import { getCategories, getDishes } from "@/lib/data";
+"use client";
 
-export const revalidate = 3600;
+import { useState } from "react";
+import { MENU_ITEMS, CATEGORIES } from "@/lib/data";
+import DishCard from "@/components/DishCard";
+import CategoryFilter from "@/components/CategoryFilter";
 
-export default async function MenuPage({ searchParams }) {
-  const [dishes, categories] = await Promise.all([
-    getDishes(),
-    getCategories(),
-  ]);
-
-  const params = await searchParams;
-  const category = params?.category || "all";
+export default function MenuPage() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredDishes =
-    category === "all"
-      ? dishes
-      : dishes.filter((dish) => dish.category === category);
+    selectedCategory.toLowerCase() === "all"
+      ? MENU_ITEMS
+      : MENU_ITEMS.filter(
+          (dish) =>
+            dish.category.toLowerCase() === selectedCategory.toLowerCase()
+        );
 
   return (
-    <div className="menu-page">
-      <CategoryBar categories={categories} />
-
-      {filteredDishes.length === 0 ? (
-        <div className="empty-state">
-          <h2>No dishes found</h2>
-          <p>Try another category.</p>
+    <div className="menu-container">
+      <div className="section-header">
+        <div>
+          <h1 className="section-title">Explore Addis Menu</h1>
+          <p className="section-desc">
+            Authentic stews, sizzled tibs, and vegetarian delights.
+          </p>
         </div>
-      ) : (
-        <div className="dish-grid">
-          {filteredDishes.map((dish) => (
-            <article className="dish-card" key={dish.id}>
-              <div className="dish-image">{dish.image}</div>
+      </div>
 
-              <span className="category">
-                {dish.category}
-              </span>
+      <CategoryFilter
+        categories={CATEGORIES}
+        activeCategory={selectedCategory}
+        onSelectCategory={setSelectedCategory}
+      />
 
-              <h2>{dish.name}</h2>
-
-              <p>{dish.description}</p>
-
-              <div className="dish-footer">
-                <strong>{dish.price} ETB</strong>
-
-                <Link
-                  href={`/menu/${dish.id}`}
-                  className="text-link"
-                >
-                  Details
-                </Link>
-              </div>
-
-              <AddToCartButton dish={dish} />
-            </article>
-          ))}
-        </div>
-      )}
+      <div className="dish-grid">
+        {filteredDishes.map((dish) => (
+          <DishCard key={dish.id} dish={dish} />
+        ))}
+      </div>
     </div>
   );
 }

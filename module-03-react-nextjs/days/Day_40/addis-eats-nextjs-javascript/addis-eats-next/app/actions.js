@@ -1,51 +1,43 @@
 "use server";
 
-import { orderSchema } from "@/lib/validation";
+import { orders } from "../lib/data";
+import { validateOrder } from "../lib/validation";
 
-export async function placeOrder(previousState, formData) {
-  const values = {
-    name: formData.get("name"),
-    phone: formData.get("phone"),
-    address: formData.get("address"),
-    notes: formData.get("notes") || "",
-  };
+export async function placeOrder(prevState, formData) {
+  const name = formData.get("name");
+  const phone = formData.get("phone");
+  const rawItems = formData.get("items");
 
-  const result = orderSchema.safeParse(values);
+  let items = [];
+  try {
+    items = JSON.parse(rawItems || "[]");
+  } catch {
+    items = [];
+  }
 
-  if (!result.success) {
+  const payload = { name, phone, items };
+  const validation = validateOrder(payload);
+
+  if (!validation.valid) {
     return {
       success: false,
-      message: "Please correct the errors below.",
-      fieldErrors: result.error.flatten().fieldErrors,
+      fieldErrors: validation.errors,
     };
   }
 
-  // Demo authorization check.
-  // Replace this with your real authentication system.
-  const demoUser = {
-    id: "user-1",
-    name: "Demo Customer",
+  const newOrder = {
+    id: `ORD-${Date.now()}`,
+    name,
+    phone,
+    items,
+    createdAt: new Date().toISOString(),
   };
 
-  if (!demoUser) {
-    return {
-      success: false,
-      message: "You must be logged in to place an order.",
-      fieldErrors: {},
-    };
-  }
-
-  // In a real application, this is where you would
-  // insert the order into your database.
-
-  console.log("ORDER CREATED:", {
-    customer: demoUser,
-    order: result.data,
-  });
+  orders.push(newOrder);
 
   return {
     success: true,
-    message: "Your order has been placed successfully!",
+    orderId: newOrder.id,
     fieldErrors: {},
   };
 }

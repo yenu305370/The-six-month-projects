@@ -1,26 +1,16 @@
+// app/menu/error.js
 "use client";
 
-import { useEffect } from "react";
-
-export default function MenuError({ error, reset }) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+export default function MenuError({ reset }) {
   return (
-    <div className="container error-box">
-      <h2>We couldn&apos;t load the menu.</h2>
-
-      <p>
-        Something went wrong while getting the dishes.
-      </p>
-
+    <div className="p-6 border border-red-200 bg-red-50 rounded-lg text-center">
+      <h3 className="text-red-700 font-bold text-lg">Unable to load the menu</h3>
+      <p className="text-red-600 text-sm mt-1">An unexpected error occurred while fetching dishes.</p>
       <button
-        type="button"
-        className="button"
         onClick={() => reset()}
+        className="mt-4 px-4 py-2 bg-red-600 text-white rounded font-medium hover:bg-red-700"
       >
-        Try again
+        Retry
       </button>
     </div>
   );

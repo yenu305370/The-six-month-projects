@@ -1,19 +1,25 @@
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Header from "../components/Header";
+import { Providers } from "../components/Providers";
 
 export const metadata = {
   title: "Addis Eats",
-  description: "Food ordering platform for Addis Ababa",
+  description: "Authentic Ethiopian dining delivered to your door.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <Providers>
+          <Header />
+          <main className="main-content">
+            {children}
+          </main>
+        </Providers>
+        <footer className="site-footer">
+          <p>© {new Date().getFullYear()} Addis Eats. All rights reserved.</p>
+        </footer>
       </body>
     </html>
   );
