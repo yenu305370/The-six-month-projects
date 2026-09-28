@@ -1,38 +1,67 @@
 "use client";
 
-import { useState } from "react";
-import { MENU_ITEMS, CATEGORIES } from "../../lib/data";
+import { useMemo, useState } from "react";
+import {
+  MENU_ITEMS,
+  CATEGORIES,
+} from "../../lib/data";
+
 import DishCard from "../../components/DishCard";
 import CategoryFilter from "../../components/CategoryBar";
 
 export default function MenuPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [activeCategory, setActiveCategory] =
+    useState("All");
 
-  const filteredItems =
-    selectedCategory === "All"
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter(
-          (item) =>
-            item.category.toLowerCase() === selectedCategory.toLowerCase()
-        );
+  const filteredDishes = useMemo(() => {
+    if (activeCategory === "All") {
+      return MENU_ITEMS;
+    }
+
+    return MENU_ITEMS.filter(
+      (dish) =>
+        dish.category === activeCategory
+    );
+  }, [activeCategory]);
 
   return (
-    <main className="menu-container">
-      <header className="menu-header">
+    <main className="menu-page">
+      <section className="section-header">
+        <span className="eyebrow">
+          Addis Eats
+        </span>
+
         <h1>Our Menu</h1>
-        <p>Select a category to explore our dishes.</p>
-      </header>
+
+        <p>
+          Explore authentic Ethiopian dishes
+          prepared with traditional ingredients
+          and rich cultural flavors.
+        </p>
+      </section>
 
       <CategoryFilter
         categories={CATEGORIES}
-        activeCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
       />
 
-      <section className="dish-grid">
-        {filteredItems.map((dish) => (
-          <DishCard key={dish.id} dish={dish} />
-        ))}
+      <section
+        className="dish-grid"
+        aria-live="polite"
+      >
+        {filteredDishes.length > 0 ? (
+          filteredDishes.map((dish) => (
+            <DishCard
+              key={dish.id}
+              dish={dish}
+            />
+          ))
+        ) : (
+          <div className="empty-notice">
+            <h3>No dishes found</h3>
+          </div>
+        )}
       </section>
     </main>
   );

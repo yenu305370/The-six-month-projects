@@ -1,10 +1,15 @@
 import "./globals.css";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { Providers } from "../components/Providers";
 
 export const metadata = {
-  title: "Addis Eats",
-  description: "Authentic Ethiopian dining delivered to your door.",
+  title: {
+    default: "Addis Eats",
+    template: "%s | Addis Eats",
+  },
+  description:
+    "Authentic Ethiopian cuisine delivered to your door. Discover traditional flavors, chef-selected specials, and delicious dishes from Addis Eats.",
 };
 
 export default function RootLayout({ children }) {
@@ -12,14 +17,14 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <Providers>
-          <Header />
-          <main className="main-content">
-            {children}
-          </main>
+          <div className="app-shell">
+            <Header />
+
+            <main className="site-main">{children}</main>
+
+            <Footer />
+          </div>
         </Providers>
-        <footer className="site-footer">
-          <p>© {new Date().getFullYear()} Addis Eats. All rights reserved.</p>
-        </footer>
       </body>
     </html>
   );
