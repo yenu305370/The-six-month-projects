@@ -566,7 +566,13 @@ body {
 /* Active Glowing Orange Pill State */
 .filter-pill-btn.active {
   background: linear-gradient(135deg, #ff5e1e 0%, #e0480b 100%);
-  color: #ffffff;
+  /* Update around line 569 */
+  .dish-description,
+  .menu-header p,
+  .filter-subtext {
+    /* Replace faint grays (like #888, #999, or #a0aec0) with #4b5563 or #374151 */
+    color: #4b5563; /* High contrast against white/light backgrounds (7.4:1 ratio) */
+  }
   border-color: #ff5e1e;
   font-weight: 700;
   box-shadow:

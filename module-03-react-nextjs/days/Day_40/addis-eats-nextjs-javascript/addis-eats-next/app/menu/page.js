@@ -1,31 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { MENU_ITEMS, CATEGORIES } from "@/lib/data";
-import DishCard from "@/components/DishCard";
-import CategoryFilter from "@/components/CategoryFilter";
+import { MENU_ITEMS, CATEGORIES } from "../../lib/data";
+import DishCard from "../../components/DishCard";
+import CategoryFilter from "../../components/CategoryBar";
 
 export default function MenuPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredDishes =
-    selectedCategory.toLowerCase() === "all"
+  const filteredItems =
+    selectedCategory === "All"
       ? MENU_ITEMS
       : MENU_ITEMS.filter(
-          (dish) =>
-            dish.category.toLowerCase() === selectedCategory.toLowerCase()
+          (item) =>
+            item.category.toLowerCase() === selectedCategory.toLowerCase()
         );
 
   return (
-    <div className="menu-container">
-      <div className="section-header">
-        <div>
-          <h1 className="section-title">Explore Addis Menu</h1>
-          <p className="section-desc">
-            Authentic stews, sizzled tibs, and vegetarian delights.
-          </p>
-        </div>
-      </div>
+    <main className="menu-container">
+      <header className="menu-header">
+        <h1>Our Menu</h1>
+        <p>Select a category to explore our dishes.</p>
+      </header>
 
       <CategoryFilter
         categories={CATEGORIES}
@@ -33,11 +29,11 @@ export default function MenuPage() {
         onSelectCategory={setSelectedCategory}
       />
 
-      <div className="dish-grid">
-        {filteredDishes.map((dish) => (
+      <section className="dish-grid">
+        {filteredItems.map((dish) => (
           <DishCard key={dish.id} dish={dish} />
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
