@@ -1,36 +1,36 @@
 import { NextResponse } from "next/server";
-import { MENU_ITEMS } from "../../../lib/data";
+import { randomUUID } from "node:crypto";
+import { getOrders, addOrder } from "../../../lib/data";
 
-export async function GET(request) {
+export async function GET() {
+  return NextResponse.json({ success: true, data: getOrders() });
+}
+
+export async function POST(request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const category = searchParams.get("category");
+    const body = await request.json();
 
-    // Standardize dish structure with image URL and detailed description
-    const responsePayload = MENU_ITEMS.map((dish) => ({
-      id: dish.id,
-      name: dish.name,
-      category: dish.category,
-      price: dish.price,
-      currency: "ETB",
-      image: typeof dish.image === "object" ? dish.image.src : dish.image,
-      description: dish.description,
-      isSpecial: Boolean(dish.isSpecial),
-    }));
+    const uniqueSuffix = randomUUID().slice(0, 8).toUpperCase();
 
-    if (category && category.toLowerCase() !== "all") {
-      const filtered = responsePayload.filter(
-        (dish) => dish.category.toLowerCase() === category.toLowerCase()
-      );
-      return NextResponse.json(filtered, { status: 200 });
-    }
+    const orderPayload = {
+      id: `ORD-${uniqueSuffix}`,
+      customerName: body.customerName,
+      phone: body.phone,
+      orderType: body.orderType,
+      address: body.address || "",
+      pickupTime: body.pickupTime || "",
+      instructions: body.instructions || "",
+      items: body.items,
+      subtotal: body.subtotal,
+      deliveryFee: body.deliveryFee,
+      totalAmount: body.totalAmount,
+      status: "Pending",
+      createdAt: new Date().toISOString(),
+    };
 
-    return NextResponse.json(responsePayload, { status: 200 });
+    const newOrder = addOrder(orderPayload);
+    return NextResponse.json({ success: true, data: newOrder }, { status: 201 });
   } catch (error) {
-    console.error("Error generating dishes response:", error);
-    return NextResponse.json(
-      { error: "Internal Server Error: Unable to fetch menu dishes." },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
   }
 }

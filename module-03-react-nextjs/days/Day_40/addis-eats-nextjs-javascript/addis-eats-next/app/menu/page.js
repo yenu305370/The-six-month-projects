@@ -1,68 +1,62 @@
-"use client";
+// app/menu/page.js
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
 
-import { useMemo, useState } from "react";
-import {
-  MENU_ITEMS,
-  CATEGORIES,
-} from "../../lib/data";
+// Always read the latest menu.json (useful if your API edits it)
+export const dynamic = "force-dynamic";
 
-import DishCard from "../../components/DishCard";
-import CategoryFilter from "../../components/CategoryBar";
+async function getMenu() {
+  try {
+    const file = path.join(process.cwd(), "public", "menu.json");
+    const data = await fs.readFile(file, "utf8");
+    return JSON.parse(data);
+  } catch (error) {
+    console.error("Failed to load menu.json:", error);
+    return [];
+  }
+}
 
-export default function MenuPage() {
-  const [activeCategory, setActiveCategory] =
-    useState("All");
+export default async function MenuPage() {
+  const menu = await getMenu();
+  const categories = [...new Set(menu.map((dish) => dish.category))];
 
-  const filteredDishes = useMemo(() => {
-    if (activeCategory === "All") {
-      return MENU_ITEMS;
-    }
-
-    return MENU_ITEMS.filter(
-      (dish) =>
-        dish.category === activeCategory
+  if (menu.length === 0) {
+    return (
+      <main>
+        <p>Menu is not available right now. Please try again later.</p>
+      </main>
     );
-  }, [activeCategory]);
+  }
 
   return (
-    <main className="menu-page">
-      <section className="section-header">
-        <span className="eyebrow">
-          Addis Eats
-        </span>
-
-        <h1>Our Menu</h1>
-
-        <p>
-          Explore authentic Ethiopian dishes
-          prepared with traditional ingredients
-          and rich cultural flavors.
-        </p>
-      </section>
-
-      <CategoryFilter
-        categories={CATEGORIES}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-      />
-
-      <section
-        className="dish-grid"
-        aria-live="polite"
-      >
-        {filteredDishes.length > 0 ? (
-          filteredDishes.map((dish) => (
-            <DishCard
-              key={dish.id}
-              dish={dish}
-            />
-          ))
-        ) : (
-          <div className="empty-notice">
-            <h3>No dishes found</h3>
+    <main>
+      {categories.map((cat) => (
+        <section key={cat}>
+          <h2>{cat}</h2>
+          <div className="dish-grid">
+            {menu
+              .filter((dish) => dish.category === cat)
+              .map((dish) => (
+                <article key={dish.id}>
+                  <Image
+                    src={dish.image}
+                    alt={dish.name}
+                    width={600}
+                    height={400}
+                    style={{ width: "100%", height: "auto" }}
+                  />
+                  <h3>{dish.name}</h3>
+                  <p>{dish.description}</p>
+                  <p>
+                    {dish.price} ETB · ⭐ {dish.rating} ({dish.reviewCount})
+                  </p>
+                  {dish.isBestseller && <span>Bestseller</span>}
+                </article>
+              ))}
           </div>
-        )}
-      </section>
+        </section>
+      ))}
     </main>
   );
 }

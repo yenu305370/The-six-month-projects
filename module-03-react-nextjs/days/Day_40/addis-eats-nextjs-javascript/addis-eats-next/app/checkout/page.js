@@ -3,7 +3,7 @@
 
 import { useActionState, useEffect } from "react";
 import { placeOrder } from "../actions";
-import { useCart } from "../../components/Providers";
+import { useCart } from "../components/Providers";
 
 const initialState = {
   success: false,
