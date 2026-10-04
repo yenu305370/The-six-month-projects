@@ -17,6 +17,22 @@
             gap: 10px;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1 1 220px;
+            min-width: 180px;
+            padding: 10px 14px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            background: transparent;
         }
         .toolbar button {
             padding: 8px 16px;
@@ -26,9 +42,9 @@
             font-weight: bold;
             transition: all 0.2s;
         }
-        .btn-add { background: #28a745; color: white; }
+        .btn-add { background: #28a745; color: #111827; }
         .btn-add:hover { background: #218838; }
-        .btn-toggle { background: #ffc107; color: #212529; }
+        .btn-toggle { background: #ffc107; color: #111827; }
         .btn-toggle:hover { background: #e0a800; }
         .btn-remove { background: #dc3545; color: white; }
         .btn-remove:hover { background: #c82333; }
@@ -55,7 +71,7 @@
         }
         .item .delete-btn {
             background: #ff6b6b;
-            color: rgb(193, 201, 216);
+            color: #111827;
             border: none;
             padding: 4px 10px;
             border-radius: 4px;
@@ -84,6 +100,9 @@
     <h1>📝 Task Manager</h1>
 
     <div class="toolbar">
+        <label class="search-box" aria-label="Search tasks">
+            <input type="search" id="searchInput" placeholder="Search tasks..." />
+        </label>
         <button class="btn-add" id="addBtn">➕ Add Task</button>
         <button class="btn-toggle" id="toggleBtn">🔄 Toggle First</button>
         <button class="btn-remove" id="removeBtn">🗑️ Remove Last</button>
@@ -106,6 +125,13 @@
         // ===== DOM REFS =====
         const taskList = document.querySelector("#task-list");
         const counter = document.querySelector("#counter");
+        const searchInput = document.querySelector("#searchInput");
+
+        function getVisibleTasks() {
+            const query = searchInput.value.trim().toLowerCase();
+            if (!query) return tasks;
+            return tasks.filter((task) => task.text.toLowerCase().includes(query));
+        }
 
         // ===== COMPLETE THESE FUNCTIONS =====
 
@@ -113,6 +139,7 @@
         function render() {
             // Clear the list
             taskList.innerHTML = "";
+            const visibleTasks = getVisibleTasks();
 
             // If no tasks, show empty state
             if (tasks.length === 0) {
@@ -121,8 +148,14 @@
                 return;
             }
 
+            if (visibleTasks.length === 0) {
+                taskList.innerHTML = `<div class="empty-state">No tasks match your search 🔎</div>`;
+                counter.textContent = `Showing 0 of ${tasks.length} tasks`;
+                return;
+            }
+
             // Loop through tasks and create elements
-            tasks.forEach(({ id, text, done }) => {
+            visibleTasks.forEach(({ id, text, done }) => {
                 const item = document.createElement("div");
                 item.className = `item${done ? " done" : ""}`;
                 item.dataset.id = id;
@@ -134,7 +167,7 @@
             });
 
             // Update counter
-            counter.textContent = `Total Tasks: ${tasks.length}`;
+            counter.textContent = `Showing ${visibleTasks.length} of ${tasks.length} tasks`;
         }
 
         // Small helper to avoid injecting raw HTML from user input
@@ -187,6 +220,8 @@
         }
 
         // ===== EVENT LISTENERS =====
+        searchInput.addEventListener("input", render);
+
         document.querySelector("#addBtn").addEventListener("click", function() {
             const text = prompt("Enter task name:");
             if (text && text.trim()) {

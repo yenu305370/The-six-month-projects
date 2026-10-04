@@ -266,14 +266,14 @@ function AdminPasswordGate() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
 
     if (password === 'admin123') {
       window.sessionStorage.setItem('addis_eats_admin', 'true');
       console.info('[Admin] access granted');
-      navigate('/admin-dashboard', { replace: true });
+      await navigate('/admin-dashboard', { replace: true });
       return;
     }
 
@@ -331,10 +331,6 @@ function AdminPasswordGate() {
           >
             {isSubmitting ? 'Checking access...' : 'Unlock Dashboard'}
           </button>
-
-          <p className="text-center text-[10px] font-bold text-[#667066]">
-            Demo password: <span className="text-[#1f271f]">admin123</span>
-          </p>
         </form>
       </div>
     </div>

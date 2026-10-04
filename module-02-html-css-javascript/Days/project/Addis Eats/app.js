@@ -8,7 +8,7 @@ const STORAGE = {
   MENU: `addiseats_menu_${CACHE_VERSION}`,
   ORDERS: 'addiseats_orders',
   CART: 'addiseats_cart',
-  FAVORITES: 'addiseats_favorites',
+  FAVORITES: 'addiseats_saved_favorites',
   THEME: 'addiseats_theme'
 };
 
@@ -24,6 +24,11 @@ const LOCATION_DATA = {
   'CMC / Ayat': { fee: 90, eta: '45-60 min' },
   'Lebu / Jomo': { fee: 85, eta: '45-55 min' },
   'Summit': { fee: 95, eta: '50-65 min' }
+};
+
+const PROMO = {
+  rate: 0.25,
+  label: '25% Promotion'
 };
 
 let menuList = [];
@@ -46,6 +51,7 @@ const el = {
   trayItems: document.getElementById('trayItems'),
   trayBilling: document.getElementById('trayBilling'),
   billSubtotal: document.getElementById('billSubtotal'),
+  billDiscount: document.getElementById('billDiscount'),
   billLocation: document.getElementById('billLocation'),
   billDelivery: document.getElementById('billDelivery'),
   billTotal: document.getElementById('billTotal'),
@@ -94,15 +100,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initTheme() {
   const current = localStorage.getItem(STORAGE.THEME) || 'light';
-  document.documentElement.setAttribute('data-theme', current);
+  document.documentElement.dataset.theme = current;
   el.themeToggle.innerText = current === 'dark' ? '☀️' : '🌙';
 }
 
 function loadStoredData() {
   try {
+    const oldFavoritesKey = 'addiseats_favorites';
+    const savedFavorites = JSON.parse(localStorage.getItem(STORAGE.FAVORITES)) || [];
+    const legacyFavorites = JSON.parse(localStorage.getItem(oldFavoritesKey)) || [];
+
+    favorites = savedFavorites.length ? savedFavorites : legacyFavorites;
+
+    if (favorites.length && !localStorage.getItem(STORAGE.FAVORITES)) {
+      localStorage.setItem(STORAGE.FAVORITES, JSON.stringify(favorites));
+    }
+
+    if (legacyFavorites.length) {
+      localStorage.removeItem(oldFavoritesKey);
+    }
+
     cart = JSON.parse(localStorage.getItem(STORAGE.CART)) || [];
-    favorites = JSON.parse(localStorage.getItem(STORAGE.FAVORITES)) || [];
-  } catch (e) {
+  } catch (error) {
+    console.warn('Stored Addis Eats data was invalid and has been reset.', error);
     cart = [];
     favorites = [];
   }
@@ -138,10 +158,12 @@ async function fetchMenu() {
 // --- Catalog Rendering ---
 function renderCatalog() {
   const filtered = menuList.filter(item => {
-    const matchesCategory =
-      activeCat === 'all' ? true :
-      activeCat === 'favorites' ? favorites.includes(item.id) :
-      item.category.toLowerCase() === activeCat.toLowerCase();
+    let matchesCategory = true;
+    if (activeCat === 'favorites') {
+      matchesCategory = favorites.includes(item.id);
+    } else if (activeCat !== 'all') {
+      matchesCategory = item.category.toLowerCase() === activeCat.toLowerCase();
+    }
 
     const matchesSearch = item.name.toLowerCase().includes(searchKeyword) ||
                           item.description.toLowerCase().includes(searchKeyword);
@@ -254,22 +276,26 @@ function renderTray() {
   `).join('');
 
   const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+  const discount = subtotal * PROMO.rate;
+  const discountedSubtotal = subtotal - discount;
   const location = el.orderSubcity.value || 'Bole';
   const fee = LOCATION_DATA[location]?.fee || 50;
+  const total = discountedSubtotal + fee;
 
   el.billSubtotal.innerText = formatBirr(subtotal);
+  el.billDiscount.innerText = `-${formatBirr(discount)}`;
   el.billLocation.innerText = location;
   el.billDelivery.innerText = formatBirr(fee);
-  el.billTotal.innerText = formatBirr(subtotal + fee);
+  el.billTotal.innerText = formatBirr(total);
 }
 
 // --- Modals & Events ---
 function attachEvents() {
   // Theme Toggle
   el.themeToggle.addEventListener('click', () => {
-    const curr = document.documentElement.getAttribute('data-theme') || 'light';
+    const curr = document.documentElement.dataset.theme || 'light';
     const next = curr === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.dataset.theme = next;
     localStorage.setItem(STORAGE.THEME, next);
     el.themeToggle.innerText = next === 'dark' ? '☀️' : '🌙';
   });
@@ -293,7 +319,7 @@ function attachEvents() {
   el.foodGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-favid]');
     if (btn) {
-      toggleFav(parseInt(btn.dataset.favid, 10));
+      toggleFav(Number.parseInt(btn.dataset.favid, 10));
     }
   });
 
@@ -324,9 +350,11 @@ function attachEvents() {
     }
 
     const subtotal     = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    const discount     = subtotal * PROMO.rate;
+    const discountedSubtotal = subtotal - discount;
     const loc          = el.orderSubcity.value;
     const fee          = LOCATION_DATA[loc]?.fee || 50;
-    const total        = subtotal + fee;
+    const total        = discountedSubtotal + fee;
     const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'cash';
 
     // Build the order record (shared by both payment paths)
@@ -343,6 +371,9 @@ function attachEvents() {
         lng: document.getElementById('orderLng').value || null,
       },
       items: [...cart],
+      subtotal,
+      discountAmount: discount,
+      discountedSubtotal,
       deliveryFee: fee,
       total,
       paymentMethod,
@@ -387,8 +418,10 @@ function openTelebirrModal(orderRecord) {
   _pendingTelebirrOrder = orderRecord;
 
   // Generate a readable reference code
-  const ref = 'AE-' + orderRecord.orderId.replace('ADD-', '') +
-              Math.floor(10 + Math.random() * 90);
+  const randomValues = new Uint32Array(1);
+  crypto.getRandomValues(randomValues);
+  const referenceSuffix = (randomValues[0] % 90) + 10;
+  const ref = 'AE-' + orderRecord.orderId.replace('ADD-', '') + referenceSuffix;
 
   document.getElementById('telebirrAmount').textContent = formatBirr(orderRecord.total);
   document.getElementById('telebirrRef').textContent    = ref;
@@ -462,10 +495,12 @@ function initTelebirrModal() {
 
 function updateModalPricing() {
   const subtotal = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+  const discount = subtotal * PROMO.rate;
+  const discountedSubtotal = subtotal - discount;
   const loc = el.orderSubcity.value;
   const config = LOCATION_DATA[loc] || { fee: 50, eta: '30 min' };
   el.modalEta.innerText = config.eta;
-  el.modalTotal.innerText = formatBirr(subtotal + config.fee);
+  el.modalTotal.innerText = formatBirr(discountedSubtotal + config.fee);
 }
 
 window.viewDish = function(id) {
@@ -629,7 +664,7 @@ function autoSelectZone(lat, lng) {
   let minDist = Infinity;
 
   ZONE_BOUNDS.forEach(zone => {
-    const d = Math.sqrt((lat - zone.lat) ** 2 + (lng - zone.lng) ** 2);
+    const d = Math.hypot(lat - zone.lat, lng - zone.lng);
     if (d < minDist) { minDist = d; closest = zone.name; }
   });
 

@@ -15,5 +15,3 @@ def test_account_functionality():
     # Added 'assert' here as well
     assert Account1.balance == 5300.0, "Withdrawal failed!"
     print(f"Balance after withdrawal: {Account1.balance} ETB")
-    
-test_account_functionality()

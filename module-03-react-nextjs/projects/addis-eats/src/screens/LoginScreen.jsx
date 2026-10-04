@@ -9,11 +9,11 @@ export default function LoginScreen() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     login({ name, phone });
     const destination = location.state?.from?.pathname || '/';
-    navigate(destination, { replace: true });
+    await navigate(destination, { replace: true });
   };
 
   return (

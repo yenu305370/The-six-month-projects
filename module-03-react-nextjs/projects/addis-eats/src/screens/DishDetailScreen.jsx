@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useCartStore } from '../store/useCartStore';
 import { MENU_ITEMS } from '../data/menuData';
+import { navigateSafely } from '../utils/navigateSafely';
 
 export default function DishDetailScreen() {
   const { id } = useParams();
@@ -57,7 +58,7 @@ export default function DishDetailScreen() {
               type="button"
               onClick={() => {
                 addItem(dish, { spice: 'Standard' });
-                navigate('/cart');
+                navigateSafely(navigate, '/cart');
               }}
               className="w-full rounded-xl bg-orange py-3 font-bold text-white shadow-lg transition hover:bg-orange-dark active:scale-95"
             >

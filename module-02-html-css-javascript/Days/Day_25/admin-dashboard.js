@@ -248,7 +248,7 @@ window.handleCreateDish = function (e) {
     id:          nextId(menu),
     name:        dom.dishName.value.trim(),
     category:    dom.dishCat.value,
-    price:       NumberparseFloat(dom.dishPrice.value),
+    price:       Number.parseFloat(dom.dishPrice.value),
     description: dom.dishDesc.value.trim(),
     image:       '',
     ingredients: [],
@@ -297,13 +297,13 @@ window.handleSaveEdit = function (e) {
   e.preventDefault();
 
   const menu = getMenu();
-  const id   = parseInt(dom.editId.value, 10);
+  const id   = Number.parseInt(dom.editId.value, 10);
   const dish = menu.find(d => d.id === id);
   if (!dish) return;
 
   dish.name        = dom.editName.value.trim();
   dish.category    = dom.editCat.value;
-  dish.price       = parseFloat(dom.editPrice.value);
+  dish.price       = Number.parseFloat(dom.editPrice.value);
   dish.description = dom.editDesc.value.trim();
 
   saveMenu(menu);

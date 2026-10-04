@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import DishCard from '../components/DishCard.jsx';
 import { useCartStore } from '../store/useCartStore';
 import { CATEGORIES, MENU_ITEMS } from '../data/menuData';
+import { navigateSafely } from '../utils/navigateSafely';
 
 export default function MenuScreen() {
   const navigate = useNavigate();
@@ -20,10 +21,10 @@ export default function MenuScreen() {
     return matchesCategory && matchesSearch;
   });
 
-  const handleSelectDish = (dish) => navigate(`/menu/${dish.id}`);
+  const handleSelectDish = (dish) => navigateSafely(navigate, `/menu/${dish.id}`);
   const handleAddToCart = (dish) => {
     addItem(dish, { spice: 'Standard' });
-    navigate('/cart');
+    navigateSafely(navigate, '/cart');
   };
 
   return (

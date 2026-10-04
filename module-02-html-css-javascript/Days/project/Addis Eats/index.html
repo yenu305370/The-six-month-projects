@@ -21,6 +21,7 @@
 </script>
 </head>
 <body>
+  <div class="phone-frame">
   <!-- Navigation Header -->
   <header class="nav-header" id="navHeader">
     <div class="nav-container">
@@ -94,6 +95,11 @@
         Now delivering across Addis Ababa
       </div>
 
+      <div class="hero-promo" aria-label="25 percent promotion banner">
+        <span class="hero-promo-tag">25% OFF</span>
+        <span class="hero-promo-text">Weekend family deal on selected dishes</span>
+      </div>
+
       <!-- Headline -->
       <h1 class="hero-heading">
         Real Addis flavours,<br>
@@ -103,6 +109,11 @@
       <!-- Sub -->
       <p class="hero-sub">
         Ethiopian classics and international favourites — hot, fresh, in under 45 min.
+      </p>
+
+      <p class="hero-about">
+        Addis Eats brings the warmth of Addis Ababa to your table with freshly prepared meals,
+        trusted local kitchens, and delivery across the city.
       </p>
 
       <!-- CTAs -->
@@ -118,8 +129,8 @@
       <div class="hero-dishes">
         <div class="hero-dish-track" id="heroDishTrack">
           <div class="hero-dish-item">
-            <img src="image/SpecialDoroWat.jpg"        alt="Doro Wat" />
-            <span>Doro Wat</span>
+            <img src="image/Habesha_Resturant3.jpg"  alt="Habesha restaurant" />
+            <span>Habesha Kitchen</span>
           </div>
           <div class="hero-dish-item">
             <img src="image/sheklaTibs.avif"           alt="Shekla Tibs" />
@@ -186,7 +197,7 @@
 
         <div class="category-bar" role="tablist">
           <button class="chip active" data-cat="all">All Dishes</button>
-          <button class="chip" data-cat="favorites">★ My Favorites</button>
+          <button class="chip" data-cat="favorites">★ Saved</button>
           <button class="chip" data-cat="ethiopian">Ethiopian Traditional</button>
           <button class="chip" data-cat="pizza">Woodfired Pizza</button>
           <button class="chip" data-cat="burgers">Burgers</button>
@@ -225,6 +236,10 @@
             <div class="bill-row">
               <span>Subtotal</span>
               <span id="billSubtotal">ETB 0.00</span>
+            </div>
+            <div class="bill-row">
+              <span>Promo (25% off)</span>
+              <span id="billDiscount">-ETB 0.00</span>
             </div>
             <div class="bill-row">
               <span>Delivery (<span id="billLocation">Bole</span>)</span>
@@ -471,5 +486,6 @@
   </div>
 
   <script src="app.js"></script>
+  </div>
 </body>
 </html>

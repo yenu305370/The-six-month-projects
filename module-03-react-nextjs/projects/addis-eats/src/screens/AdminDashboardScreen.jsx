@@ -128,7 +128,7 @@ export default function AdminDashboardScreen() {
               GB
             </div>
             <div>
-              <p className="text-sm font-black tracking-wide">Gursha Bites</p>
+              <p className="text-sm font-black tracking-wide">Addis Eats</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-600">Operations</p>
             </div>
           </div>
@@ -178,7 +178,7 @@ export default function AdminDashboardScreen() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base font-black tracking-wide text-ink">
-                  Gursha Bites KDS Terminal
+                  Addis EATS -Admin Dashboard
                 </h1>
                 <span className="rounded border border-emerald-600/20 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
                   LIVE #04 BOLE
@@ -440,7 +440,7 @@ export default function AdminDashboardScreen() {
                   </button>
                 </div>
                 <div className="leading-tight text-[11px]">
-                  <p className="font-black text-sm">GURSHA BITES - BOLE #04</p>
+                  <p className="font-black text-sm">Addis Eats - BOLE #04</p>
                   <p>Ticket: #{activeTicket.id} ({activeTicket.type})</p>
                   <p>Customer: {activeTicket.customer}</p>
                   <p>Time: {activeTicket.timestamp}</p>

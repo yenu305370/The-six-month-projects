@@ -3,6 +3,7 @@ import { RotateCcw, CheckCircle, Package } from 'lucide-react';
 import { useOrderStore } from '../store/useOrderStore';
 import { useCartStore } from '../store/useCartStore';
 import { formatETB } from '../utils/formatCurrency';
+import { navigateSafely } from '../utils/navigateSafely';
 
 export default function OrdersScreen() {
   const orders = useOrderStore((state) => state.orders);
@@ -13,7 +14,7 @@ export default function OrdersScreen() {
     order.items.forEach((item) => {
       addItem(item, { spice: 'Standard' });
     });
-    navigate('/cart');
+    navigateSafely(navigate, '/cart');
   };
 
   if (orders.length === 0) {
