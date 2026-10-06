@@ -1,0 +1,14 @@
+[
+  {
+    "id": "64ef6765-89c2-4a7c-8d6f-31af6a9fe899",
+    "name": "Doro Wat",
+    "description": "Traditional\r\n\r\nSpicy chicken stew with injera and egg.",
+    "price": 450,
+    "category": "traditional",
+    "imageUrl": "/uploads/menu/64ef6765-89c2-4a7c-8d6f-31af6a9fe899.jpg",
+    "imageAlt": "Doro Wat dish",
+    "imageSourceUrl": "",
+    "isAvailable": true,
+    "createdAt": "2026-10-04T20:05:29.186Z"
+  }
+]
