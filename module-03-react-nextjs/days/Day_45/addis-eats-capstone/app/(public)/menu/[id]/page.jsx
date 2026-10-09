@@ -1,5 +1,6 @@
 import { dishes } from '@/lib/data';
 import JsonLd from '@/components/JsonLd';
+import FavoriteButton from '@/components/FavoriteButton';
 import Image from 'next/image';
 import { formatETB } from '@/lib/formatters';
 import { notFound } from 'next/navigation';
@@ -26,6 +27,10 @@ export default async function DishDetailPage({ params }) {
       <JsonLd dish={dish} />
       <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
         <div className="relative w-full h-72 rounded-xl overflow-hidden bg-slate-100">
+          <FavoriteButton
+            dish={dish}
+            className="absolute right-3 top-3 z-10"
+          />
           <Image
             src={dish.imageUrl}
             alt={dish.name}

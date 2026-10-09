@@ -1,24 +1,22 @@
 import { getSession } from '@/lib/auth';
-import { activeOrders } from '@/lib/data';
+import { getOrderById } from '@/lib/db/orders';
 import { NextResponse } from 'next/server';
 
-export async function GET(request, { params }) {
+export async function GET(_request, { params }) {
   const session = await getSession();
-
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const { id } = await params;
-  const order = activeOrders.find((o) => o.id === id);
-
+  const order = await getOrderById(id);
   if (!order) {
     return NextResponse.json({ error: 'Order not found' }, { status: 404 });
   }
 
-  if (order.userId !== session.id && session.role !== 'staff') {
+  if (String(order.userId) !== String(session.id)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  return NextResponse.json({ status: order.status });
+  return NextResponse.json({ id: order.id, status: order.status });
 }

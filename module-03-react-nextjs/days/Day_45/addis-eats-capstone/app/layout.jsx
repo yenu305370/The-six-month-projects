@@ -1,5 +1,8 @@
 import { Inter } from 'next/font/google';
 import Navbar from '@/components/Navbar';
+import ToastProvider from '@/components/ToastProvider';
+import { getSession } from '@/lib/auth';
+import { siteUrl } from '@/lib/site';
 import './globals.css';
 
 const inter = Inter({
@@ -7,8 +10,6 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-inter',
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -23,14 +24,7 @@ export const metadata = {
     description: 'Authentic Ethiopian food delivered to your doorstep.',
     url: '/',
     siteName: 'Addis Eats',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Addis Eats Food Delivery',
-      },
-    ],
+    images: [{ url: '/images/premium-habesha-plate.jpg', alt: 'Premium Ethiopian feast served on injera' }],
     locale: 'en_US',
     type: 'website',
   },
@@ -38,7 +32,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Addis Eats',
     description: 'Authentic Ethiopian food delivered to your doorstep.',
-    images: ['/og-image.png'],
+    images: ['/images/premium-habesha-plate.jpg'],
   },
 };
 
@@ -48,12 +42,16 @@ export const viewport = {
   themeColor: '#f8fafc',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const session = await getSession();
+
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
-        <Navbar />
-        <main className="flex-1">{children}</main>
+        <ToastProvider>
+          <Navbar session={session} />
+          <main className="flex-1">{children}</main>
+        </ToastProvider>
       </body>
     </html>
   );
