@@ -5,7 +5,7 @@ import CancelOrderButton from '@/components/CancelOrderButton';
 import { listOrdersForUser } from '@/lib/db/orders';
 
 export const metadata = {
-  title: 'My Orders | Addis Eats',
+  title: 'My Orders',
   description: 'View your Addis Eats order history and track active deliveries.',
 };
 

@@ -10,9 +10,13 @@ export default function OrderStatus({ initialStatus, orderId }) {
   const [pollError, setPollError] = useState(false);
   const lastNotifiedStatus = useRef(initialStatus);
   const notify = useToast();
+  const isTerminalStatus = status === 'DELIVERED' || status === 'CANCELLED';
 
   useEffect(() => {
+    if (isTerminalStatus) return;
+
     let active = true;
+    let interval;
     const pollStatus = async () => {
       try {
         const res = await fetch(`/api/orders/${orderId}`, {
@@ -31,19 +35,22 @@ export default function OrderStatus({ initialStatus, orderId }) {
           }
           setStatus(data.status);
           setPollError(false);
+          if (data.status === 'DELIVERED' || data.status === 'CANCELLED') {
+            clearInterval(interval);
+          }
         }
       } catch {
         if (active) setPollError(true);
       }
     };
     pollStatus();
-    const interval = setInterval(pollStatus, 5000);
+    interval = setInterval(pollStatus, 5000);
 
     return () => {
       active = false;
       clearInterval(interval);
     };
-  }, [orderId, notify]);
+  }, [orderId, notify, isTerminalStatus]);
 
   const currentStepIndex = STATUS_STEPS.indexOf(status);
 
@@ -53,11 +60,23 @@ export default function OrderStatus({ initialStatus, orderId }) {
         <h3 className="text-base font-bold text-slate-900">Live Order Status</h3>
         <span
           aria-live="polite"
-          className="animate-status-pulse bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full border border-emerald-200"
+          className={`rounded-full border px-3 py-1 text-xs font-extrabold ${
+            status === 'CANCELLED'
+              ? 'border-rose-200 bg-rose-100 text-rose-800'
+              : status === 'DELIVERED'
+                ? 'border-slate-200 bg-slate-100 text-slate-700'
+                : 'animate-status-pulse border-emerald-200 bg-emerald-100 text-emerald-800'
+          }`}
         >
           ● {status}
         </span>
       </div>
+      {status === 'CANCELLED' ? (
+        <p role="status" className="rounded-xl bg-rose-50 p-4 text-sm font-semibold text-rose-800">
+          This order has been cancelled.
+        </p>
+      ) : (
+        <>
       {pollError && (
         <p role="status" className="mb-4 text-xs font-medium text-amber-700">
           Live updates are temporarily unavailable. Retrying automatically.
@@ -87,6 +106,8 @@ export default function OrderStatus({ initialStatus, orderId }) {
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

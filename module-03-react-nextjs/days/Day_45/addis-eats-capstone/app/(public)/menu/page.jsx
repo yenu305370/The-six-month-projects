@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import { dishes } from '@/lib/data';
 import { useCartStore } from '@/lib/cartStore';
-import { useDebounce } from '@/lib/hooks/useDebounce';
 import CategorySidebar from '@/components/CategorySidebar';
 import DishCard from '@/components/DishCard';
 import MenuSearch from '@/components/MenuSearch';
@@ -15,10 +14,10 @@ export default function MenuPage() {
   const [priceRange, setPriceRange] = useState(2500);
   const [searchQuery, setSearchQuery] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const debouncedQuery = useDebounce(searchQuery.trim().toLowerCase());
 
   const addItem = useCartStore((state) => state.addItem);
   const favoriteIds = useFavoriteStore((state) => state.favoriteIds);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const categoryCounts = useMemo(
     () =>
       dishes.reduce(
@@ -31,25 +30,36 @@ export default function MenuPage() {
     []
   );
 
-  const filteredDishes = dishes.filter((dish) => {
-    const matchesCategory =
-      selectedCategory === 'all' || dish.category === selectedCategory;
-    const matchesFasting = !onlyFasting || dish.isFasting === true;
-    const matchesPrice = dish.price <= priceRange;
-    const matchesFavorite =
-      !favoritesOnly || favoriteIds.includes(dish.id);
-    const matchesQuery =
-      !debouncedQuery ||
-      `${dish.name} ${dish.description}`.toLowerCase().includes(debouncedQuery);
+  const filteredDishes = useMemo(
+    () =>
+      dishes.filter((dish) => {
+        const matchesCategory =
+          selectedCategory === 'all' || dish.category === selectedCategory;
+        const matchesFasting = !onlyFasting || dish.isFasting === true;
+        const matchesPrice = dish.price <= priceRange;
+        const matchesFavorite =
+          !favoritesOnly || favoriteIds.includes(dish.id);
+        const matchesQuery =
+          !normalizedQuery ||
+          `${dish.name} ${dish.description}`.toLowerCase().includes(normalizedQuery);
 
-    return (
-      matchesCategory &&
-      matchesFasting &&
-      matchesPrice &&
-      matchesFavorite &&
-      matchesQuery
-    );
-  });
+        return (
+          matchesCategory &&
+          matchesFasting &&
+          matchesPrice &&
+          matchesFavorite &&
+          matchesQuery
+        );
+      }),
+    [
+      favoritesOnly,
+      favoriteIds,
+      normalizedQuery,
+      onlyFasting,
+      priceRange,
+      selectedCategory,
+    ]
+  );
 
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orange-50 via-slate-50 to-white px-6 py-10">
@@ -135,7 +145,7 @@ export default function MenuPage() {
                   <DishCard
                     key={dish.id}
                     dish={dish}
-                    onAddToCart={(item) => addItem(item)}
+                    onAddToCart={addItem}
                   />
                 ))}
               </div>

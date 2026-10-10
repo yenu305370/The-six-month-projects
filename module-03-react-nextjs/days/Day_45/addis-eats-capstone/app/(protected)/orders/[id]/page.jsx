@@ -5,7 +5,10 @@ import { redirect, notFound } from 'next/navigation';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  return { title: `Order ${id} | Addis Eats` };
+  return {
+    title: `Order ${id}`,
+    robots: { index: false, follow: false },
+  };
 }
 
 export default async function OrderDetailPage({ params }) {

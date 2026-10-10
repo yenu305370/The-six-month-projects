@@ -1,25 +1,43 @@
-# AUTH.md - Sessions and Access Control
+# Authentication, Accounts, and Access Control
 
-## Sign-in
+## Account model
 
-- Sign-in is a server action in `actions/auth.js`.
-- Local demo customer: `user@example.com` / `password123`.
-- Local demo staff: `staff@example.com` / `password123`.
-- Production requires `SESSION_SECRET` (at least 32 characters), `ADDIS_CUSTOMER_EMAIL`, `ADDIS_CUSTOMER_PASSWORD`, `ADDIS_STAFF_EMAIL`, and `ADDIS_STAFF_PASSWORD`.
-- A signed, seven-day `session_token` cookie is HTTP-only, `SameSite=Lax`, path `/`, and Secure in production.
-- Redirect destinations are restricted to same-origin paths to prevent open redirects.
+This capstone currently uses two configured demo accounts; it does not implement account registration, a user database, password resets, or password hashing.
 
-## Route and action checks
+| Environment | Customer | Staff |
+| --- | --- | --- |
+| Local development | `user@example.com` / `password123` | `staff@example.com` / `password123` |
+| Production | `ADDIS_CUSTOMER_EMAIL` / `ADDIS_CUSTOMER_PASSWORD` | `ADDIS_STAFF_EMAIL` / `ADDIS_STAFF_PASSWORD` |
+
+Production sign-in also requires `SESSION_SECRET`, at least 32 characters long. Do not use the local demo credentials or commit production credentials to source control.
+
+## Session cookie
+
+Sign-in is handled by the server action in `actions/auth.js`. On successful authentication it issues a signed, seven-day `session_token` cookie with:
+
+- `HttpOnly`, so browser JavaScript cannot read the session token.
+- `Secure` in production; production must be served over HTTPS.
+- `SameSite=Lax` and `Path=/`.
+- A seven-day `Max-Age`.
+
+The token contains the account ID, email, name, role, and expiry, signed with HMAC-SHA256. `lib/auth.js` checks the signature and expiry before returning a session. Middleware checks for a cookie on protected paths; protected pages and server actions perform session validation and role/ownership checks.
+
+This is a signed stateless token, not a server-side session record. Signing out deletes the browser cookie, but there is no server-side revocation list for a copied token before its expiry.
+
+## Authorization boundaries
 
 | Surface | Enforcement |
 | --- | --- |
-| `/orders`, `/checkout`, `/kitchen` | Middleware checks cookie presence; each page then validates the signed session. |
-| `/orders/[id]` and `/api/orders/[id]` | Verifies the session and scopes the requested order to `session.id`; another account's order is denied. |
-| `/kitchen` | Requires a verified staff session. |
-| `placeOrder` | Revalidates the session in the server action, validates input and menu item IDs, and calculates prices on the server. |
-| `cancelOrder` | Revalidates the session, checks order ownership, and only allows cancellation while status is `PENDING`. |
-| `/signout` | Accepts same-origin POST only and clears the session cookie. |
+| `/orders`, `/checkout`, `/kitchen` | Middleware redirects requests without a session cookie; each page independently validates the signed session. |
+| Order history | `listOrdersForUser(session.id)` returns only the signed-in account's orders. |
+| `/orders/[id]` and `GET /api/orders/[id]` | Requires a valid session and matching `order.userId`; another account's order is denied. The status API response is `private, no-store`. |
+| `/kitchen` and order status transitions | Require a valid staff session. Status changes are restricted to the server-side sequence `PENDING` → `PREPARING` → `ON_THE_WAY` → `DELIVERED`. |
+| `placeOrder` | Revalidates the session, validates address, phone, dish IDs, and quantities, and calculates prices from the server menu. |
+| `cancelOrder` | Revalidates the session, verifies ownership, and permits cancellation only while `PENDING`. |
+| `/signout` | Accepts same-origin POST only and removes the session cookie. |
 
-## Demo boundaries
+Redirect destinations after sign-in are restricted to same-origin paths.
 
-Accounts are configured demo identities, not users in a persistent identity database. Orders are stored in the local JSON demo store described in [DATA.md](./DATA.md); deploy a database-backed identity and order system before operating this as a production ordering service.
+## Production requirements
+
+Before using this demo for real customers, replace configured demo accounts with a persistent identity system and properly hashed passwords. Add server-side session revocation/rotation, rate limiting and monitoring for authentication attempts, and a persistent transactional data store. Review CSRF protections if cookie or `SameSite` behavior is changed.

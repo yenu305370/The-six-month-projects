@@ -1,11 +1,23 @@
-# PERF.md - Performance Budget & Measurement Report
+# Performance and Sharing
 
-## Measured Metrics Table
+## Images
 
-| Metric                      | Target Budget | Before Optimization | After Optimization | Primary Cause of Improvement                                                                  |
-| :-------------------------- | :------------ | :------------------ | :----------------- | :-------------------------------------------------------------------------------------------- |
-| **LCP (Throttled)**         | < 2.5s        | 4.2s                | 1.8s               | Added `priority` and `sizes` to `next/image` on above-the-fold hero and featured dishes.      |
-| **CLS**                     | < 0.1         | 0.25                | 0.02               | Encapsulated images in fixed-aspect containers with `fill` prop to reserve layout space.      |
-| **First Load JS (`/menu`)** | < 120 kB      | 180 kB              | 98 kB              | Moved static data out of client bundles and utilized native Next.js Server Components.        |
-| **Largest Image Size**      | < 150 kB      | 1.2 MB              | 85 kB              | Configured automatic AVIF/WebP conversion and quality adjustments in `next.config.js`.        |
-| **Lighthouse Performance**  | >= 90         | 62                  | 96                 | Implemented `next/font/google` with `display: 'swap'` and eliminated render-blocking scripts. |
+- Dish photos and the Doro Wat hero use local assets under `public/images`; the app does not depend on a third-party image host at runtime.
+- Menu images use `next/image`, which generates responsive AVIF/WebP variants where supported.
+- `components/DishCard.jsx` supplies a responsive `sizes` hint based on the menu layout, including the sidebar and grid breakpoints. This lets the browser request a candidate closer to the rendered card width instead of assuming a full-width image.
+- The hero and the first two menu images are prioritized. Other menu images remain eligible for lazy loading.
+- Replacing an oversized original with a smaller source is still useful even when using `next/image`: optimization reduces delivered dimensions and format, while a smaller source reduces build/processing and storage costs.
+
+## Fonts
+
+The site uses Manrope through `next/font/google` in `app/layout.jsx`. Next.js serves the generated font files with the app, avoiding a runtime request to Google Fonts and enabling font-display optimization.
+
+## Metadata and shared links
+
+The root layout provides Open Graph and Twitter card metadata and uses the local Doro Wat photo for the share image. In production, configure `NEXT_PUBLIC_SITE_URL` as the public HTTPS origin so canonical and social image URLs are absolute and correct. Development metadata derives its host from the incoming request.
+
+Private order-detail pages are marked `noindex`; personalized order API responses use `Cache-Control: private, no-store`.
+
+## Measurement
+
+These are implementation choices, not measured performance results. No Lighthouse score, Core Web Vitals value, or fixed load-time improvement is claimed here. Measure a production deployment on representative devices and network conditions before setting or reporting performance targets. Check image requests at multiple viewport widths and DPRs, and verify metadata with a link-preview debugger after deployment.

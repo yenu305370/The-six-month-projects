@@ -4,7 +4,11 @@ import { requireAuth } from '@/lib/auth';
 import { dishes } from '@/lib/data';
 import { revalidatePath } from 'next/cache';
 import { randomUUID } from 'node:crypto';
-import { cancelOrderForUser, createOrder } from '@/lib/db/orders';
+import {
+  advanceOrderStatusForStaff,
+  cancelOrderForUser,
+  createOrder,
+} from '@/lib/db/orders';
 
 export async function placeOrder(_previousState, formData) {
   const session = await requireAuth();
@@ -108,4 +112,23 @@ export async function cancelOrder(orderId) {
   revalidatePath('/orders');
   revalidatePath(`/orders/${orderId}`);
   return { success: true };
+}
+
+export async function advanceOrderStatus(orderId) {
+  const session = await requireAuth();
+  if (session.role !== 'staff') {
+    return { success: false, error: 'Staff access is required.' };
+  }
+
+  if (typeof orderId !== 'string' || !orderId) {
+    return { success: false, error: 'Invalid order ID.' };
+  }
+
+  const result = await advanceOrderStatusForStaff(orderId);
+  if (!result.success) return result;
+
+  revalidatePath('/kitchen');
+  revalidatePath('/orders');
+  revalidatePath(`/orders/${orderId}`);
+  return result;
 }

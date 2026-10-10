@@ -117,3 +117,30 @@ export async function cancelOrderForUser(orderId, userId) {
     return { success: true };
   });
 }
+
+const NEXT_ORDER_STATUS = {
+  PENDING: 'PREPARING',
+  PREPARING: 'ON_THE_WAY',
+  ON_THE_WAY: 'DELIVERED',
+};
+
+export async function advanceOrderStatusForStaff(orderId) {
+  return withWriteLock(async () => {
+    const orders = await readOrders();
+    const order = orders.find((item) => String(item.id) === String(orderId));
+
+    if (!order) return { success: false, error: 'Order not found.' };
+
+    const nextStatus = NEXT_ORDER_STATUS[order.status];
+    if (!nextStatus) {
+      return {
+        success: false,
+        error: 'This order cannot advance to another status.',
+      };
+    }
+
+    order.status = nextStatus;
+    await writeOrders(orders);
+    return { success: true, status: nextStatus };
+  });
+}

@@ -14,14 +14,15 @@ export default function HeroBanner() {
           <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-orange-300" />
           <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full border border-orange-300" />
         </div>
-        <div className="absolute inset-3 overflow-hidden rounded-[1.5rem] border border-white/80 shadow-[0_20px_55px_rgba(124,45,18,0.22)] sm:inset-5">
+        <div className="absolute inset-3 overflow-hidden rounded-[1.5rem] border border-white/80 bg-[#32180f] shadow-[0_20px_55px_rgba(124,45,18,0.22)] sm:inset-5">
           <Image
-            src="/images/ethiopian-kitfo.jpg"
-            alt="Traditional Ethiopian kitfo served with injera"
+            src="/images/Special%20Doro%20Wat.jpg"
+            alt="Special Ethiopian Doro Wat served with injera"
             fill
             priority
+            unoptimized
             sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 hover:scale-105"
+            className="object-contain transition-transform duration-700 hover:scale-[1.02]"
           />
           <div
             aria-hidden="true"
@@ -35,7 +36,7 @@ export default function HeroBanner() {
               A taste of tradition
             </p>
             <p className="mt-1 text-base font-extrabold sm:text-lg">
-              Kitfo, prepared with care
+              Doro Wat, simmered with care
             </p>
           </div>
         </div>
@@ -52,18 +53,22 @@ export default function HeroBanner() {
             id="home-heading"
             className="mt-5 text-4xl font-black leading-[1.08] tracking-tight text-slate-950 sm:text-5xl xl:text-6xl"
           >
-            A little taste of home, wherever you are.
+            Addis Eats
           </h1>
+
+          <p className="mt-3 text-lg font-extrabold leading-snug text-orange-800 sm:text-xl">
+            Authentic Ethiopian food, made for sharing.
+          </p>
 
           <div className="mt-5 border-l-2 border-orange-500 pl-4">
             <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-orange-800">
-              About Addis Eats
+              A taste of home, wherever you are
             </h2>
             <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
-              We bring the warmth of Ethiopian hospitality to your table with
-              beloved traditional dishes, carefully prepared and ready to share.
-              From slow-simmered doro wat to colorful fasting platters, every
-              order is made to feel like gathering around the family table.
+              Discover beloved Ethiopian dishes prepared with care and delivered
+              with the warmth of Ethiopian hospitality. From slow-simmered Doro
+              Wat to colorful fasting favorites, every meal brings people
+              together around the table.
             </p>
           </div>
 

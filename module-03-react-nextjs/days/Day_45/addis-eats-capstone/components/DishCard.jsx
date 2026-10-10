@@ -1,12 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import FavoriteButton from '@/components/FavoriteButton';
 import { useToast } from '@/components/ToastProvider';
 
-export default function DishCard({
+const DishCard = memo(function DishCard({
   dish = {
     id: 'doro-wot-01',
     name: 'Special Doro Wot',
@@ -22,6 +22,7 @@ export default function DishCard({
     portion: 'Serves 1–2',
   },
   onAddToCart,
+  priority = false,
 }) {
   const [quantity, setQuantity] = useState(1);
   const notify = useToast();
@@ -42,18 +43,20 @@ export default function DishCard({
   return (
     <article className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl">
       {/* Media Header */}
-      <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-amber-50/50">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-[1.5rem] border-[6px] border-[#fff8ec] bg-amber-50 ring-1 ring-amber-200 shadow-[0_8px_22px_rgba(120,53,15,0.12)]">
         {dish.imageUrl ? (
           <Link
             href={`/menu/${dish.id}`}
             aria-label={`View ${dish.name} details`}
             className="absolute inset-0"
+            prefetch={false}
           >
             <Image
               src={dish.imageUrl}
               alt={dish.name}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              priority={priority}
+              sizes="(max-width: 767px) calc(100vw - 5rem), (max-width: 1023px) calc(50vw - 4.25rem), (max-width: 1279px) calc(50vw - 14rem), 17rem"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </Link>
@@ -95,7 +98,11 @@ export default function DishCard({
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="text-base font-extrabold text-slate-900 transition-colors group-hover:text-orange-700">
-                <Link href={`/menu/${dish.id}`} className="focus-visible:outline-2 focus-visible:outline-orange-600">
+                <Link
+                  href={`/menu/${dish.id}`}
+                  prefetch={false}
+                  className="focus-visible:outline-2 focus-visible:outline-orange-600"
+                >
                   {dish.name}
                 </Link>
               </h3>
@@ -176,4 +183,6 @@ export default function DishCard({
       </div>
     </article>
   );
-}
+});
+
+export default DishCard;

@@ -23,10 +23,24 @@ export default function CategorySidebar({
   categoryCounts = {},
 }) {
   const priceInputId = useId();
+  const fastingInputId = useId();
 
   return (
-    <aside className="w-full shrink-0 lg:w-72">
-      {/* Mobile Horizontal Pill Scroll */}
+    <aside className="w-full shrink-0 lg:sticky lg:top-24 lg:w-72 lg:self-start">
+      <div className="mb-3 flex items-center gap-3 rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 via-white to-amber-50 p-3 shadow-sm lg:hidden">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-lg text-white shadow-md shadow-orange-600/20">
+          🍽️
+        </span>
+        <div>
+          <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-orange-700">
+            Addis Eats · Discover
+          </span>
+          <h3 className="text-sm font-black tracking-tight text-slate-900">
+            Explore by category
+          </h3>
+        </div>
+      </div>
+
       <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-4 lg:hidden">
         {CATEGORIES.map((cat) => {
           const isActive = selectedCategory === cat.id;
@@ -48,8 +62,8 @@ export default function CategorySidebar({
       </div>
 
       {/* Desktop Sticky Sidebar Card */}
-      <div className="sticky top-28 hidden overflow-hidden rounded-[1.75rem] border border-orange-100/90 bg-white shadow-[0_24px_70px_rgba(124,45,18,0.10)] lg:block">
-        <div className="relative overflow-hidden bg-gradient-to-br from-orange-700 via-orange-600 to-amber-500 px-6 py-6 text-white">
+      <div className="hidden max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border border-orange-100/90 bg-white/95 shadow-[0_24px_70px_rgba(124,45,18,0.10)] backdrop-blur-sm lg:block">
+        <div className="relative overflow-hidden rounded-t-[1.7rem] bg-gradient-to-br from-orange-800 via-orange-600 to-amber-500 px-6 py-6 text-white">
           <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/10" />
           <div className="absolute -bottom-16 right-16 h-32 w-32 rounded-full bg-amber-300/20 blur-2xl" />
           <div className="relative">
@@ -66,12 +80,19 @@ export default function CategorySidebar({
         </div>
 
         <div className="space-y-6 p-5">
-          <div className="space-y-1.5">
-            <div className="mb-3 flex items-center justify-between px-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-                Explore by category
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 via-white to-amber-50 p-3.5 shadow-sm">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-lg text-white shadow-md shadow-orange-600/20">
+                🍽️
               </span>
-              <span className="h-px flex-1 bg-orange-100 ml-3" />
+              <div>
+                <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-orange-700">
+                  Addis Eats · Discover
+                </span>
+                <h3 className="text-sm font-black tracking-tight text-slate-900">
+                  Explore by category
+                </h3>
+              </div>
             </div>
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
@@ -79,10 +100,10 @@ export default function CategorySidebar({
               <button
                 key={cat.id}
                 onClick={() => onSelectCategory?.(cat.id)}
-                className={`group flex w-full items-center justify-between rounded-2xl px-3 py-2.5 text-xs font-bold transition-all ${
+                className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition-all duration-200 ${
                   isActive
-                    ? 'bg-orange-600 text-white shadow-md shadow-orange-500/20 translate-x-1'
-                    : 'text-slate-600 hover:bg-orange-50 hover:text-orange-900'
+                    ? 'translate-x-0.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-md shadow-orange-500/20'
+                    : 'text-slate-600 hover:translate-x-0.5 hover:bg-orange-50 hover:text-orange-900'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -106,29 +127,39 @@ export default function CategorySidebar({
         </div>
 
           <div className="space-y-3 border-t border-orange-100 pt-5">
-          <span className="block px-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
-            Made for your table
-          </span>
-          <label className={`flex cursor-pointer items-center justify-between rounded-2xl border p-3.5 transition-all ${
-            onlyFasting ? 'border-emerald-200 bg-emerald-50' : 'border-slate-100 bg-slate-50/70 hover:border-emerald-100 hover:bg-emerald-50/50'
-          }`}>
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-base shadow-sm">🌿</span>
-              <div>
-              <span className="text-xs font-bold text-slate-800">
-                Vegan & fasting
-              </span>
-                <span className="mt-0.5 block text-[10px] text-slate-500">Plant-based favorites</span>
+            <span className="block px-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">
+              Made for your table
+            </span>
+            <label
+              htmlFor={fastingInputId}
+              className={`flex cursor-pointer items-center justify-between rounded-2xl border p-3.5 transition-all ${
+                onlyFasting
+                  ? 'border-orange-200 bg-orange-50'
+                  : 'border-slate-100 bg-slate-50/70 hover:border-orange-100 hover:bg-orange-50/50'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-base shadow-sm">
+                  🌿
+                </span>
+                <div>
+                <span className="text-xs font-bold text-orange-900">
+                    Vegan & fasting
+                  </span>
+                  <span className="mt-0.5 block text-[10px] text-slate-500">
+                    Plant-based favorites
+                  </span>
+                </div>
               </div>
-            </div>
-            <input
-              type="checkbox"
-              checked={onlyFasting}
-              onChange={(e) => onToggleFasting?.(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-emerald-600 focus:ring-emerald-500"
-            />
-          </label>
-        </div>
+              <input
+                id={fastingInputId}
+                type="checkbox"
+                checked={onlyFasting}
+                onChange={(event) => onToggleFasting?.(event.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 accent-orange-600 focus:ring-orange-500"
+              />
+            </label>
+          </div>
 
           <div className="space-y-3 border-t border-orange-100 pt-5">
           <div className="flex items-center justify-between px-2">

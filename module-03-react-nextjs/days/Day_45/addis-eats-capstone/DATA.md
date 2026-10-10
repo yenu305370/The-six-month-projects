@@ -1,22 +1,31 @@
-# DATA.md - Data Fetching and Persistence
+# Data and Order Lifecycle
 
-## Current app behavior
+## Menu and cart
 
-| Feature | Implementation | Important behavior |
-| --- | --- | --- |
-| Menu catalogue | `lib/data.js`, rendered by the menu route | Menu dishes and their local image paths are seeded in code. |
-| Live menu search | `app/(public)/menu/page.jsx`, `components/MenuSearch.jsx`, `lib/hooks/useDebounce.js` | Search is debounced in the browser and filters dish names/descriptions. |
-| Cart | `lib/cartStore.js` | Zustand persists the cart in browser local storage; item quantities are capped at 20. |
-| Order creation | `actions/orders.js` | Server validates the session, address, phone, dish IDs, and quantities. It looks up prices from the server menu rather than trusting browser-submitted prices. |
-| Order history and tracking | `lib/db/orders.js`, protected order pages, `app/api/orders/[id]/route.js` | Orders are scoped to the verified session ID; status starts as `PENDING` and is polled every five seconds. |
-| Favorites | `lib/favoriteStore.js` | Favorites are stored in browser local storage and are not synced between accounts or devices. |
+The menu is defined in `lib/data.js`; dish IDs, prices, categories, descriptions, and local image paths are the catalog source of truth. The browser cart is client-side state and is not a durable order until checkout succeeds.
 
-## Order-store limitation
+At checkout, the server action validates the submitted dish IDs and quantities against the server menu and computes prices itself. It does not trust client-submitted prices.
 
-For this project demo, order records are stored as JSON under `.addis-eats/orders.json`. The directory is ignored by Git and can be relocated with `ADDIS_EATS_DATA_DIR`. Seed orders are written there the first time the store is used.
+## Orders and persistence
 
-This local-file store is suitable only for a single persistent Node.js instance. It is not a multi-instance database and must be replaced with a transactional database before deploying a real ordering service. Payment is not processed by this demo; checkout records an order and displays that payment is collected on delivery.
+`lib/db/orders.js` reads and writes order records as JSON in `.addis-eats/orders.json`. Set `ADDIS_EATS_DATA_DIR` to place that data directory elsewhere. Writes are serialized within a running Node.js process.
 
-## Polling behavior
+This file-backed store is suitable for the local demo or a single persistent Node instance, not a horizontally scaled or ephemeral production deployment. It has no cross-process transaction or distributed lock; use a shared database with transactions for multi-instance production.
 
-The order detail page sends an authenticated request to `/api/orders/[id]` every five seconds. The initial status is supplied by the server, so the status UI renders immediately. The API verifies ownership before returning status. Polling reports temporary request errors and retries on its next interval.
+Each order records its owning account ID, items, totals, delivery details, creation time, and status. Order history is filtered by the authenticated account. Order-detail rendering and the status endpoint also enforce ownership.
+
+## Status lifecycle
+
+The initial status is `PENDING`. Customers may cancel an order only while it is pending; a successful cancellation sets `CANCELLED`. Staff can advance an order in order through:
+
+```text
+PENDING → PREPARING → ON_THE_WAY → DELIVERED
+```
+
+Transitions are enforced in the server-side order logic, not only by the kitchen UI. The kitchen queue refreshes after a successful staff update.
+
+The customer order-detail page polls `GET /api/orders/[id]` every five seconds for status updates. Polling stops for terminal states (`DELIVERED` and `CANCELLED`). This is periodic polling, not push-based real-time delivery. The API marks responses `Cache-Control: private, no-store` so personalized order status is not shared or reused from cache.
+
+## Production data requirements
+
+The JSON file is local application data, not a managed database or backup strategy. Before production, migrate orders to persistent shared storage, apply schema validation/migrations, and configure retention, access controls, and backups. Do not place the data directory in a publicly served path.

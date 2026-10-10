@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import CheckoutForm from './CheckoutForm';
 
 export const metadata = {
-  title: 'Checkout | Addis Eats',
+  title: 'Checkout',
   description: 'Complete your food order.',
 };
 
