@@ -1,0 +1,7 @@
+# Keep local runtime data and secrets out of direct Vercel folder uploads.
+.addis-eats/
+.env
+.env.*
+!.env.example
+.next/
+node_modules/
