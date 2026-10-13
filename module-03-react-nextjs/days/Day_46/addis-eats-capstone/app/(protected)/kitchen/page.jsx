@@ -1,7 +1,8 @@
 import { getSession } from '@/lib/auth';
 import { listAllOrders } from '@/lib/db/orders';
 import { redirect } from 'next/navigation';
-import KitchenQueue from './KitchenQueue';
+import RestaurantDeliveryPortal from '@/components/RestaurantDeliveryPortal';
+import { dishes } from '@/lib/data';
 
 export const metadata = {
   title: 'Kitchen Dashboard',
@@ -19,11 +20,12 @@ export default async function KitchenPage() {
   );
 
   return (
-    <main className="max-w-7xl mx-auto p-6 md:p-10">
-      <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Kitchen Preparation Queue</h1>
-      <p className="text-slate-500 text-xs mb-6">Active orders, newest first.</p>
-
-      <KitchenQueue orders={orders} />
+    <main className="mx-auto max-w-7xl space-y-5 p-5 md:p-10">
+      <div>
+        <h1 className="text-3xl font-extrabold text-slate-900">Kitchen & Delivery Operations</h1>
+        <p className="mt-2 text-sm text-slate-500">Active orders, newest first.</p>
+      </div>
+      <RestaurantDeliveryPortal initialOrders={orders} initialDishes={dishes} />
     </main>
   );
 }
