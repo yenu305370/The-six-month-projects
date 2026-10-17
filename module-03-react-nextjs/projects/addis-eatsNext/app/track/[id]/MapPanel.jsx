@@ -15,9 +15,12 @@ export default function MapPanel({ destination }) {
         <h2 id="delivery-map-heading" className="text-lg font-extrabold text-slate-900">Delivery map</h2>
         <p className="mt-1 text-sm text-slate-600">Approximate route from the restaurant to the {destination.label} delivery area.</p>
       </div>
-      <div className="h-72 overflow-hidden rounded-2xl" role="region" aria-label="Map showing the restaurant and approximate delivery area">
-        <DeliveryMap destination={destination} />
-      </div>
+    <section
+  className="h-72 overflow-hidden rounded-2xl"
+  aria-label="Map showing the restaurant and approximate delivery area"
+>
+  <DeliveryMap destination={destination} />
+</section>
       <p className="mt-3 text-xs text-slate-500">Map markers show neighborhood-level locations, not live courier GPS.</p>
     </section>
   );

@@ -135,6 +135,12 @@ const DishCard = memo(function DishCard({
           className="absolute right-3 top-3 z-10"
         />
 
+        {dish.imageCredit && (
+          <span className="absolute bottom-3 left-3 rounded-md bg-slate-900/75 px-2 py-1 text-[9px] font-semibold text-white">
+            {dish.imageCredit}
+          </span>
+        )}
+
         {/* Prep Time */}
         {dish.prepTime && (
           <span className="absolute bottom-3 right-3 rounded-lg bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
