@@ -1,0 +1,109 @@
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-canvas: var(--paper);
+  --color-surface: var(--card);
+  --color-ink: var(--ink);
+  --color-card: var(--card);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--ink);
+  --color-brand: var(--primary);
+  --color-brand-light: var(--primary-light);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--gold-soft);
+  --color-secondary-foreground: var(--primary);
+  --color-muted: var(--platinum-soft);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--gold-soft);
+  --color-accent-foreground: var(--primary);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--focus);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --radius-sm: var(--r-s);
+  --radius-md: var(--r-m);
+  --radius-lg: var(--r-m);
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 2rem;
+  --shadow-card: var(--shadow);
+  --shadow-elevated: var(--shadow-lg);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+}
+
+:root {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--gold-soft);
+  --secondary-foreground: var(--primary);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--focus);
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --paper: #fafbf9;
+  --card: #ffffff;
+  --ink: #1a1a1a;
+  --primary: #0a1628;
+  --primary-light: #162847;
+  --primary-dark: #050b16;
+  --gold: #d4af37;
+  --gold-light: #e8d078;
+  --gold-soft: #fbf7e8;
+  --gold-dark: #b89830;
+  --platinum: #8b9aa8;
+  --platinum-soft: #e8ecf0;
+  --accent: #8b4513;
+  --accent-soft: #f4e8dc;
+  --success: #2d5016;
+  --success-soft: #e8f4dc;
+  --danger: #8b1e3f;
+  --danger-soft: #f8e0e7;
+  --warning: #c8860d;
+  --warning-soft: #fdf4e0;
+  --line: #e0e4e8;
+  --muted: #6b7280;
+  --focus: #3b82f6;
+  --r-s: 8px;
+  --r-m: 16px;
+  --r-l: 32px;
+  --shadow:
+    0 2px 4px rgba(10, 22, 40, 0.04), 0 12px 32px -16px rgba(10, 22, 40, 0.18);
+  --shadow-lg:
+    0 4px 8px rgba(10, 22, 40, 0.06), 0 20px 48px -20px rgba(10, 22, 40, 0.25);
+  --gradient-luxury: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-light) 100%
+  );
+  --gradient-gold: linear-gradient(
+    135deg,
+    var(--gold-dark) 0%,
+    var(--gold) 50%,
+    var(--gold-light) 100%
+  );
+  --forest: var(--primary);
+  --forest-2: var(--primary-light);
+  --leaf: var(--primary);
+  --leaf-soft: var(--success-soft);
+  --saffron: var(--gold);
+  --saffron-soft: var(--gold-soft);
+  --clay: var(--danger);
+  --clay-soft: var(--danger-soft);
+  --sky-soft: var(--platinum-soft);
+  --font-display: var(--f-body), system-ui, sans-serif;
+  --font-body: var(--f-body), system-ui, sans-serif;
+}
