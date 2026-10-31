@@ -7,9 +7,9 @@ import { PageHeader, Stat, Table, StatusBadge, EmptyState, Loading } from '@/com
 import { formatETB, formatDate, relativeTime, todayISO } from '@/lib/format';
 
 export default function Dashboard() {
-  const { ready: sessionReady, user } = useSession();
+  const { user } = useSession();
   const { ready, data } = useDb(() => ({ bookings: getBookings().filter((b) => b.renterId === user?.id), cars: getCars(), disputes: getDisputes() }), [user?.id]);
-  if (!sessionReady || !user || !ready) return <Loading />;
+  if (!ready) return <Loading />;
   const { bookings, cars } = data; const t = todayISO(); const car = (id) => cars.find((c) => c.id === id);
   const upcoming = bookings.filter((b) => ['requested', 'confirmed'].includes(b.status) && b.endDate >= t).sort((a, b) => a.startDate.localeCompare(b.startDate));
   const completed = bookings.filter((b) => ['completed', 'reviewed', 'resolved'].includes(b.status)); const cancelled = bookings.filter((b) => ['cancelled', 'declined'].includes(b.status));

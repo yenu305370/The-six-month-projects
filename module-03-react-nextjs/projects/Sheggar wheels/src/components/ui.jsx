@@ -14,21 +14,6 @@ export function EmptyState({ title, children, action }) {
 }
 export const Stat = ({ label, value, hint }) => <div className="stat"><div className="v">{value}</div><div className="l">{label}</div>{hint && <div className="hint">{hint}</div>}</div>;
 export const Loading = ({ rows = 3 }) => <div className="stack" aria-busy="true" aria-label="Loading"><div className="skeleton" />{rows > 1 && <div className="skeleton" />}{rows > 2 && <div className="skeleton" />}</div>;
-export const LoadingCards = ({ count = 3 }) => (
-  <div className="grid-cards card-loading-grid" aria-busy="true" aria-label="Loading cars">
-    {Array.from({ length: count }, (_, index) => (
-      <div className="card car-card-loading" key={index}>
-        <div className="skeleton car-card-image-skeleton" />
-        <div className="car-card-loading-body">
-          <div className="skeleton car-card-line car-card-line-title" />
-          <div className="skeleton car-card-line car-card-line-meta" />
-          <div className="skeleton car-card-line car-card-line-tags" />
-          <div className="skeleton car-card-line car-card-line-price" />
-        </div>
-      </div>
-    ))}
-  </div>
-);
 export const Alert = ({ type = 'info', children }) => <div className={`alert alert-${type}`} role={type === 'error' ? 'alert' : 'status'}>{children}</div>;
 
 export function Field({ id, label, error, hint, children }) {

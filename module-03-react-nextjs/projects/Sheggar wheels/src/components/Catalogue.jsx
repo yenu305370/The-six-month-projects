@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import CarCard from './CarCard';
-import { LoadingCards, EmptyState, Pagination, PageHeader, Alert } from './ui';
+import { Loading, EmptyState, Pagination, PageHeader, Alert } from './ui';
 import { useDb } from '@/lib/hooks';
 import { getCars, getUsers, getBookings, getReviews, ratingFor } from '@/lib/db';
 import { readFilters, applyFilters, paginate, SORTS } from '@/lib/catalogue';
@@ -53,7 +53,7 @@ export default function Catalogue({ searchParams = {} }) {
           {hasFilters && <button type="button" className="btn btn-ghost" onClick={() => { setQ(''); router.replace('/cars', { scroll: false }); }}>Clear filters</button>}
         </form>
         <section aria-live="polite">
-          {!ready ? <LoadingCards count={6} /> : (
+          {!ready ? <Loading rows={3} /> : (
             <>
               <p className="muted" style={{ marginBottom: '1rem' }}>{pg.total} {pg.total === 1 ? 'car' : 'cars'} found · page {pg.page} of {pg.pages}</p>
               {pg.total === 0 ? <EmptyState title="No cars match your filters" action={hasFilters ? <button className="btn" onClick={() => { setQ(''); router.replace('/cars'); }}>Clear filters</button> : null}>Try a wider price range, another neighbourhood or different dates.</EmptyState>

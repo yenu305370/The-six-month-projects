@@ -28,7 +28,7 @@ function refreshSeedCars(cars, seedCars) {
     const latest = seedById.get(car.id);
     if (!latest) return car;
 
-    if (latest.category === 'Luxury') {
+    if (car.id === 'car_21') {
       const next = {
         ...car,
         make: latest.make,
@@ -50,13 +50,6 @@ function refreshSeedCars(cars, seedCars) {
     if (car.make === latest.make && car.model === latest.model && car.year >= latest.year) return car;
     changed = true;
     return { ...car, year: Math.max(car.year, latest.year), model: car.model === 'Vitz' ? latest.model : car.model };
-  });
-  const existingIds = new Set(refreshed.map((car) => car.id));
-  seedCars.forEach((car) => {
-    if (!existingIds.has(car.id)) {
-      refreshed.push(car);
-      changed = true;
-    }
   });
   return { cars: refreshed, changed };
 }

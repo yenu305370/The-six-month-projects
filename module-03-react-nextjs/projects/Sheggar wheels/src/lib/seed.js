@@ -61,31 +61,15 @@ export function buildSeed() {
     C('car_22', 'u_hana', 'Volkswagen', 'ID.4', 2024, 'Automatic', 5, 'Bole', 7800, 'approved', 'Imported all-electric SUV with a quiet cabin, modern driver displays and everyday family space.', [], 22, -8),
     C('car_23', 'u_biruk', 'Volkswagen', 'ID.6', 2024, 'Automatic', 6, 'Kazanchis', 8900, 'approved', 'Imported all-electric family SUV with three-row seating and a spacious, comfortable interior.', [], 23, -6),
     C('car_24', 'u_hana', 'Volkswagen', 'ID.7', 2025, 'Automatic', 5, 'Bole Atlas', 9500, 'approved', 'Imported all-electric fastback sedan with long-distance comfort and generous cabin room.', [], 24, -4),
-    C('car_25', 'u_dawit', 'BMW', '7 Series', 2025, 'Automatic', 5, 'Bole', 14500, 'approved', 'Executive luxury sedan with a quiet ride, premium leather seating, advanced driver assistance and first-class rear comfort.', [], 1, -3),
-    C('car_26', 'u_hana', 'Audi', 'A8', 2024, 'Automatic', 5, 'Kazanchis', 13800, 'approved', 'Sophisticated full-size luxury sedan with a spacious cabin, quattro handling and refined business-travel comfort.', [], 2, -2),
-    C('car_27', 'u_biruk', 'Range Rover', 'Sport', 2025, 'Automatic', 5, 'Bole Atlas', 16000, 'approved', 'Prestigious luxury SUV combining commanding all-road capability, a sumptuous cabin and effortless performance.', [], 3, -1),
-    C('car_28', 'u_dawit', 'Porsche', 'Cayenne', 2024, 'Automatic', 5, 'Old Airport', 15500, 'approved', 'Sporty luxury SUV with powerful automatic performance, premium materials and generous luggage space.', [], 4, 0),
-    C('car_29', 'u_hana', 'Lexus', 'LX 600', 2025, 'Automatic', 7, 'Bole', 17200, 'approved', 'Full-size luxury SUV with seven-seat flexibility, all-terrain confidence and an exceptionally quiet premium interior.', [], 5, 0),
-    C('car_30', 'u_biruk', 'Bentley', 'Continental GT', 2024, 'Automatic', 4, 'Kazanchis', 21000, 'approved', 'Handcrafted grand touring coupe offering exceptional performance, bespoke comfort and an unmistakable luxury presence.', [], 6, 0),
   ];
 
-  const luxuryPhotos = {
-    car_21: ['1618843479313-40f8afb4b4d8', '1563720223185-11003d516935'],
-    car_25: ['1555215695-3004980ad54e', '1556189250-72ba954cfc2b'],
-    car_26: ['1606664515524-ed2f786a0bd6', '1542282088-72c9c27ed0cd'],
-    car_27: ['1606664515524-ed2f786a0bd6', '1519641471654-76ce0107ad1b'],
-    car_28: ['1503376780353-7e6692767b70', '1544636331-e26879cd4d9b'],
-    car_29: ['1519641471654-76ce0107ad1b', '1533473359331-0135ef1b58bf'],
-    car_30: ['1563720223185-11003d516935', '1555215695-3004980ad54e'],
-  };
-
-  cars.filter((car) => ['car_3', 'car_19', 'car_21', 'car_25', 'car_26', 'car_27', 'car_28', 'car_29', 'car_30'].includes(car.id)).forEach((car) => {
-    car.category = 'Luxury';
-    if (luxuryPhotos[car.id]) {
-      car.photos = luxuryPhotos[car.id].map((photo) => `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1200&q=85`);
-      car.sidePhotos = [car.photos[1]];
-    }
-  });
+  const luxuryCar = cars.find((car) => car.id === 'car_21');
+  luxuryCar.category = 'Luxury';
+  luxuryCar.photos = [
+    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85',
+    'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85',
+  ];
+  luxuryCar.sidePhotos = [luxuryCar.photos[1]];
 
   const payment = { requested: 'held', confirmed: 'held', in_progress: 'held', completed: 'paid', reviewed: 'paid', declined: 'refunded', cancelled: 'refunded', disputed: 'held', resolved: 'paid' };
   const carById = Object.fromEntries(cars.map((c) => [c.id, c]));

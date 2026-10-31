@@ -4,16 +4,6 @@ import { getUser, getUsers, saveUser } from './db';
 import { uid } from './ids';
 import { nowISO } from './format';
 
-function writeAuthCookie(session, user) {
-  if (typeof document === 'undefined') return;
-  const value = encodeURIComponent(JSON.stringify({ userId: session.userId, roles: user.roles || [], status: user.status || 'active' }));
-  document.cookie = `sheggar_session_v1=${value}; Path=/; SameSite=Lax`;
-}
-
-function clearAuthCookie() {
-  if (typeof document !== 'undefined') document.cookie = 'sheggar_session_v1=; Path=/; Max-Age=0; SameSite=Lax';
-}
-
 export const hasRole = (user, role) => !!user && Array.isArray(user.roles) && user.roles.includes(role);
 
 function isValidEmail(value) {
@@ -36,9 +26,7 @@ export function getCurrentUser() {
 export function signInAsDemo(userId) {
   const user = getUser(userId);
   if (!user) return { ok: false, error: 'That account could not be found.' };
-  const session = { userId: user.id, signedInAt: nowISO(), mode: 'demo' };
-  const result = writeSession(KEYS.session, session);
-  if (result.ok) writeAuthCookie(session, user);
+  const result = writeSession(KEYS.session, { userId: user.id, signedInAt: nowISO(), mode: 'demo' });
   return result.ok ? { ok: true, user } : { ok: false, error: result.error };
 }
 
@@ -54,7 +42,6 @@ export function signInWithEmail(email) {
 export function signOut() {
   removeSession(KEYS.session);
   removeSession(KEYS.draft);
-  clearAuthCookie();
 }
 
 export function signUp({ name, email, phone, wantsOwner }) {

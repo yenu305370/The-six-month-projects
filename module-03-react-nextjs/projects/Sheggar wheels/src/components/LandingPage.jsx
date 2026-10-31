@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import CarCard from './CarCard';
-import { LoadingCards, EmptyState } from './ui';
+import { Loading, EmptyState } from './ui';
 import { useDb } from '@/lib/hooks';
 import { getCars, getUsers, getReviews, isPubliclyVisible, ratingFor } from '@/lib/db';
 import { NEIGHBOURHOODS } from '@/lib/seed';
@@ -70,7 +70,7 @@ export default function LandingPage() {
       </section>
       <section className="container page">
         <div className="row between section-heading"><div><p className="eyebrow">Local favourites</p><h2>Choose your next ride</h2></div><Button asChild variant="outline" className="section-link"><Link href="/cars">Browse all cars <ArrowRight aria-hidden="true" /></Link></Button></div>
-        {!ready ? <LoadingCards count={3} /> : data.cars.length === 0 ? <EmptyState title="No cars are listed yet">Owners can add a listing once they sign in.</EmptyState> :
+        {!ready ? <Loading /> : data.cars.length === 0 ? <EmptyState title="No cars are listed yet">Owners can add a listing once they sign in.</EmptyState> :
           <div className="grid-cards">{data.cars.map((c) => <CarCard key={c.id} car={c} rating={ratingFor(c.id, data.reviews)} />)}</div>}
       </section>
       <section className="container page home-lower">

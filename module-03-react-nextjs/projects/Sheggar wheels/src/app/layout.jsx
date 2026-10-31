@@ -6,15 +6,7 @@ import QueryProvider from '@/components/QueryProvider';
 import { Announcements, StorageHealth, FooterTools } from '@/components/Banners';
 import SeedDataProvider from '@/components/SeedDataProvider';
 import { getCachedSeed } from '@/lib/cached-seed';
-const body = localFont({
-  src: './fonts/PublicSans.woff2',
-  variable: '--f-body',
-  weight: '100 900',
-  display: 'swap',
-  preload: true,
-  fallback: ['Arial', 'sans-serif'],
-  adjustFontFallback: 'Arial',
-});
+const body = localFont({ src: './fonts/PublicSans.woff2', variable: '--f-body', weight: '100 900', display: 'swap' });
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata = {
@@ -35,10 +27,7 @@ export default async function RootLayout({ children }) {
   const initialData = await getCachedSeed();
 
   return (
-    <html lang="en" className={body.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{const t=localStorage.getItem('sheggar-theme');const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}}catch(e){}" }} />
-      </head>
+    <html lang="en" className={body.variable}>
       <body>
         <script
           type="application/ld+json"
