@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ORD-1001",
+    "customerName": "Mimi",
+    "deliveryArea": "Bole",
+    "subtotal": 850,
+    "status": "preparing"
+  },
+  {
+    "id": "ORD-1002",
+    "customerName": "Dawit",
+    "deliveryArea": "Kirkos",
+    "subtotal": 620,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-1003",
+    "customerName": "Selam",
+    "deliveryArea": "Yeka",
+    "subtotal": 1240,
+    "status": "out-for-delivery"
+  },
+  {
+    "id": "ORD-1004",
+    "customerName": "Hana",
+    "deliveryArea": "Arada",
+    "subtotal": 500,
+    "status": "delivered"
+  }
+]
