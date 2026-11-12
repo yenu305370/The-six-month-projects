@@ -1,7 +1,7 @@
 # API endpoint table
 
-API/project: ______________________________  
-Pair: _____________________________________  
+API/project: ______________________________<br>
+Pair: _____________________________________<br>
 Date: _____________________________________
 
 | Method | Path | Purpose | Expected success status |
@@ -15,6 +15,6 @@ Date: _____________________________________
 
 ## Peer challenge
 
-Endpoint row challenged: ______  
-Challenge or disagreement: ____________________________________________  
+Endpoint row challenged: ______<br>
+Challenge or disagreement: ____________________________________________<br>
 Resolution and reason: _________________________________________________
