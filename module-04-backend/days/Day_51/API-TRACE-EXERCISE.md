@@ -41,3 +41,24 @@ The browser sent these request headers on both requests:
 ## Failed request
 
 `GET https://pokeapi.co/api/v2/pokemon/999999999` returned **404 Not Found**. That is appropriate: the request reached a valid resource route, but no Pokémon has that ID. A `500` would imply a server failure, which is not what happened.
+
+## Addis Eats API to build
+
+These are proposed endpoints, not routes already implemented in the frontend.
+
+| Method | Path | Purpose | Expected success status |
+|---|---|---|---:|
+| GET | `/api/v1/restaurants` | List restaurants available for ordering. | 200 |
+| GET | `/api/v1/restaurants/{restaurantId}/menu` | List dishes for one restaurant. | 200 |
+| GET | `/api/v1/menu/{dishId}` | Read details for one dish. | 200 |
+| POST | `/api/v1/orders` | Create an order from the submitted cart and delivery details. | 201 |
+| GET | `/api/v1/orders/{orderId}` | Read order details and current status. | 200 |
+| PATCH | `/api/v1/orders/{orderId}/status` | Change an order's status from an authorized staff workflow. | 200 |
+
+For the create-order endpoint, `201 Created` is preferable to `200 OK` because a new order resource is created. The response can include its identifier (and a `Location` header).
+
+## Classroom follow-up
+
+Exchange the endpoint table with another pair. Ask them to challenge one row's method, path, purpose, or success status.
+
+**Example challenge — `POST /api/v1/orders`:** A reviewer might suggest `200` instead of `201`. Because this request creates a new order resource, `201 Created` is clearer; return the created order and, when practical, its `Location`. `200 OK` is appropriate for successful requests that do not create a resource, such as reading an existing order.
