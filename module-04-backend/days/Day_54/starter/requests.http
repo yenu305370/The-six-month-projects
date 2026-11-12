@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:3000/api
+
+### List seeded orders
+GET {{baseUrl}}/orders
+
+### Find a seeded order
+GET {{baseUrl}}/orders/1001
+
+### Create a valid order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Test Customer",
+  "area": "Bole",
+  "totalSantim": 25000,
+  "teleBirrPhone": "0912345678"
+}
+
+### Invalid totalSantim must return 400
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Invalid Total",
+  "area": "Bole",
+  "totalSantim": -5
+}
+
+### unknownField is stripped by the global whitelist
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Whitelist Test",
+  "area": "Yeka",
+  "totalSantim": 18000,
+  "unknownField": "this should not appear in the response"
+}
