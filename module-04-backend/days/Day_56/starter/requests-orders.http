@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:3000/api
+
+### 1. List orders with default pagination
+GET {{baseUrl}}/orders
+
+### 2. Filter orders by status
+GET {{baseUrl}}/orders?status=pending
+
+### 3. Filter orders by area
+GET {{baseUrl}}/orders?area=Bole
+
+### 4. Combine filters
+GET {{baseUrl}}/orders?status=preparing&area=Kirkos
+
+### 5. Limit the result set
+GET {{baseUrl}}/orders?limit=5
+
+### 6. Offset and sort
+GET {{baseUrl}}/orders?offset=2&sort=totalSantim
+
+### 7. Reject a limit over the maximum
+GET {{baseUrl}}/orders?limit=999
+
+### 8. List only pending orders
+GET {{baseUrl}}/orders/pending
+
+### 9. List a restaurant's orders
+GET {{baseUrl}}/restaurants/1/orders
+
+### 10. Unknown restaurant is not found
+GET {{baseUrl}}/restaurants/99/orders
+
+### 11. Update an order status
+PATCH {{baseUrl}}/orders/1001/status
+Content-Type: application/json
+
+{
+  "status": "delivered"
+}
+
+### 12. Delete an order
+DELETE {{baseUrl}}/orders/1014
