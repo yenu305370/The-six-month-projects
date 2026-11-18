@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+/dishes.seed.js
+/dishes.seed.js.map
+/dishes.seed.d.ts
