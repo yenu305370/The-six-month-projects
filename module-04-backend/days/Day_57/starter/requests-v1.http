@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:3000/api/v1
+
+### List dishes
+GET {{baseUrl}}/dishes
+
+### Read a dish
+GET {{baseUrl}}/dishes/1
+
+### Create a dish (201 with Location)
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "Fresh Injera",
+  "priceSantim": 12000,
+  "restaurantId": 1
+}
+
+### List dishes for multiple restaurants
+GET {{baseUrl}}/dishes?restaurantId=1,2
+
+### List restaurants
+GET {{baseUrl}}/restaurants
+
+### Read a restaurant
+GET {{baseUrl}}/restaurants/1
+
+### List a restaurant's orders
+GET {{baseUrl}}/restaurants/1/orders
+
+### List orders
+GET {{baseUrl}}/orders
+
+### Filter orders by multiple statuses and areas
+GET {{baseUrl}}/orders?status=pending,preparing&area=Bole,Kirkos
+
+### Sort by total in descending order
+GET {{baseUrl}}/orders?sort=-totalSantim
+
+### Select a smaller collection response
+GET {{baseUrl}}/orders?fields=id,name
+
+### Read an order
+GET {{baseUrl}}/orders/1001
+
+### Create an order (201 with Location)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer": "Test Customer",
+  "area": "Bole",
+  "totalSantim": 5500,
+  "teleBirrPhone": "0911000013"
+}
+
+### Update an order's status
+PATCH {{baseUrl}}/orders/1001
+Content-Type: application/json
+
+{
+  "status": "delivered"
+}
+
+### Delete an order (204)
+DELETE {{baseUrl}}/orders/1014
+
+### Repeat deletion (204 again)
+DELETE {{baseUrl}}/orders/1014
