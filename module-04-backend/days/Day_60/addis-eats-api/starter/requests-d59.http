@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:3000/api/v1
+@apiKey = {{$processEnv API_KEY}}
+@staffApiKey = {{$processEnv STAFF_API_KEY}}
+
+### 1. No key -> 401
+GET {{baseUrl}}/restaurants
+
+### 2. Invalid key -> 403
+GET {{baseUrl}}/restaurants
+x-api-key: wrong-key
+
+### 3. Request IDs are echoed; valid key -> 200
+GET {{baseUrl}}/restaurants
+x-api-key: {{apiKey}}
+x-request-id: d59-client-request
+
+### 4. ParseAreaPipe accepts Bole
+GET {{baseUrl}}/orders/by-area?area=Bole
+x-api-key: {{apiKey}}
+
+### 5. ParseAreaPipe accepts BOLE
+GET {{baseUrl}}/orders/by-area?area=BOLE
+x-api-key: {{apiKey}}
+
+### 6. ParseAreaPipe rejects adama -> 400
+GET {{baseUrl}}/orders/by-area?area=adama
+x-api-key: {{apiKey}}
+
+### 7. A customer key cannot update order status -> 403
+PATCH {{baseUrl}}/orders/1001
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{"status":"out-for-delivery"}
+
+### 8. Staff key can update order status -> 200
+PATCH {{baseUrl}}/orders/1001
+Content-Type: application/json
+x-api-key: {{staffApiKey}}
+
+{"status":"out-for-delivery"}
+
+### 9. Six-second service delay exceeds the five-second timeout -> 408
+GET {{baseUrl}}/slow
+x-api-key: {{apiKey}}
+
+### 10. Normal protected route -> 200
+GET {{baseUrl}}/dishes
+x-api-key: {{apiKey}}
+
+### 11. Missing key on another route -> 401
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{"name":"Test","priceSantim":1000,"restaurantId":1}
+
+### 12. Generated request ID is returned
+GET {{baseUrl}}/orders
+x-api-key: {{apiKey}}
