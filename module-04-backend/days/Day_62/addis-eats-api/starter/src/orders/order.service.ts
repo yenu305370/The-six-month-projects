@@ -1,0 +1,229 @@
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import { PinoLogger } from 'nestjs-pino';
+import { DishService } from '../dishes/dish.service.js';
+import { RestaurantService } from '../restaurants/restaurant.service.js';
+import type { AuthenticatedUser } from '../auth/auth.types.js';
+import { toPage, type Page } from '../../page.js';
+import {
+  DishRestaurantMismatchError,
+  InvalidOrderTransitionError,
+  OrderNotFoundError,
+  OrderTotalTooLargeError,
+} from './order.errors.js';
+import { ORDER_REPOSITORY, type OrderRepository } from './order.repository.js';
+import type { CreateOrderDto } from './dto/create-order.dto.js';
+import type {
+  FindOrdersQueryDto,
+  OrderField,
+} from './dto/find-orders-query.dto.js';
+import type { Area, Order, OrderStatus } from './order.types.js';
+import { OrderPolicy } from './order-policy.js';
+
+const ALLOWED_STATUS_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> =
+  {
+    pending: ['preparing', 'cancelled'],
+    preparing: ['out-for-delivery', 'cancelled'],
+    'out-for-delivery': ['delivered', 'cancelled'],
+    delivered: [],
+    cancelled: [],
+  };
+
+@Injectable()
+export class OrderService {
+  constructor(
+    @Inject(ORDER_REPOSITORY)
+    private readonly repository: OrderRepository,
+    private readonly dishService: DishService,
+    @Inject(forwardRef(() => RestaurantService))
+    private readonly restaurantService: RestaurantService,
+    private readonly logger: PinoLogger,
+    private readonly orderPolicy: OrderPolicy,
+  ) {
+    this.logger.setContext(OrderService.name);
+  }
+
+  all(): Order[] {
+    return this.repository.all();
+  }
+
+  list(
+    query: FindOrdersQueryDto,
+    user: AuthenticatedUser,
+  ): Page<Partial<Order>> {
+    const filtered = this.repository
+      .all()
+      .filter((order) => this.orderPolicy.read(user, order))
+      .filter(
+        (order) =>
+          query.status === undefined || query.status.includes(order.status),
+      )
+      .filter(
+        (order) => query.area === undefined || query.area.includes(order.area),
+      );
+    const descending = query.sort.startsWith('-');
+    const sortField =
+      query.sort === 'id' || query.sort === '-id'
+        ? 'id'
+        : query.sort === 'name' || query.sort === '-name'
+          ? 'name'
+          : 'totalSantim';
+    const sorted = filtered.sort((left, right) => {
+      const a = left[sortField];
+      const b = right[sortField];
+      const result =
+        typeof a === 'string'
+          ? a.localeCompare(String(b))
+          : Number(a) - Number(b);
+      return descending ? -result : result;
+    });
+    const page = toPage(sorted, query.limit, query.offset);
+
+    return {
+      ...page,
+      data:
+        query.fields === undefined
+          ? page.data
+          : page.data.map((order) =>
+              Object.fromEntries(
+                query.fields?.map((field: OrderField) => [
+                  field,
+                  order[field],
+                ]) ?? [],
+              ),
+            ),
+    };
+  }
+
+  byRestaurantArea(area: Area): Page<Order> {
+    return toPage(this.repository.all().filter((order) => order.area === area));
+  }
+
+  byArea(area: Area, user: AuthenticatedUser): Page<Order> {
+    return toPage(
+      this.repository
+        .all()
+        .filter((order) => this.orderPolicy.read(user, order))
+        .filter((order) => order.area === area),
+    );
+  }
+
+  find(id: number): Order {
+    const order = this.repository.byId(id);
+    if (order === undefined) {
+      throw new OrderNotFoundError(id);
+    }
+
+    return order;
+  }
+
+  create(dto: CreateOrderDto, user: AuthenticatedUser): Order {
+    const restaurant = this.restaurantService.find(dto.restaurantId);
+    const dishes = dto.lines.map((line) => this.dishService.find(line.dishId));
+
+    this.restaurantService.ensureAcceptingOrders(restaurant);
+
+    for (const [index, dish] of dishes.entries()) {
+      if (dish.restaurantId !== restaurant.id) {
+        throw new DishRestaurantMismatchError(
+          dto.lines[index].dishId,
+          restaurant.id,
+        );
+      }
+    }
+
+    const lines = dto.lines.map((line, index) => {
+      const dish = dishes[index];
+      const lineTotalSantim = dish.priceSantim * line.quantity;
+      if (!Number.isSafeInteger(lineTotalSantim)) {
+        throw new OrderTotalTooLargeError();
+      }
+
+      return {
+        dishId: dish.id,
+        quantity: line.quantity,
+        dish: { name: dish.name, priceSantim: dish.priceSantim },
+        totalSantim: lineTotalSantim,
+      };
+    });
+    const totalSantim = lines.reduce(
+      (total, line) => total + line.totalSantim,
+      0,
+    );
+    if (!Number.isSafeInteger(totalSantim)) {
+      throw new OrderTotalTooLargeError();
+    }
+
+    const firstLine = lines[0];
+    const order = this.repository.create({
+      customerId: user.id,
+      name: dto.customer,
+      ...(dto.teleBirrPhone === undefined ? {} : { phone: dto.teleBirrPhone }),
+      dish: {
+        name: firstLine.dish.name,
+        price: firstLine.dish.priceSantim / 100,
+      },
+      area: dto.area,
+      restaurantId: restaurant.id,
+      lines,
+      paymentMethod: dto.paymentMethod,
+      totalSantim,
+      status: 'pending',
+    });
+    this.logger.info(
+      { orderId: order.id, restaurantId: restaurant.id },
+      'Order created',
+    );
+    return order;
+  }
+
+  updateStatus(currentOrder: Order, status: Order['status']): Order {
+    if (currentOrder.status === status) {
+      return currentOrder;
+    }
+    if (!ALLOWED_STATUS_TRANSITIONS[currentOrder.status].includes(status)) {
+      throw new InvalidOrderTransitionError(currentOrder.status, status);
+    }
+
+    const order = this.repository.updateStatus(currentOrder.id, status);
+    if (order === undefined) {
+      throw new OrderNotFoundError(currentOrder.id);
+    }
+
+    return order;
+  }
+
+  cancel(currentOrder: Order): Order {
+    if (currentOrder.status === 'cancelled') {
+      return currentOrder;
+    }
+    if (
+      !ALLOWED_STATUS_TRANSITIONS[currentOrder.status].includes('cancelled')
+    ) {
+      throw new InvalidOrderTransitionError(currentOrder.status, 'cancelled');
+    }
+
+    const order = this.repository.updateStatus(currentOrder.id, 'cancelled');
+    if (order === undefined) {
+      throw new OrderNotFoundError(currentOrder.id);
+    }
+
+    return order;
+  }
+
+  delete(id: number): void {
+    this.repository.delete(id);
+  }
+
+  feesByArea(): Record<Area, number> {
+    return {
+      Bole: 45,
+      Kirkos: 55,
+      Yeka: 65,
+      Arada: 50,
+    };
+  }
+
+  summarise<K extends keyof Order>(key: K): Order[K][] {
+    return this.repository.all().map((order) => order[key]);
+  }
+}
