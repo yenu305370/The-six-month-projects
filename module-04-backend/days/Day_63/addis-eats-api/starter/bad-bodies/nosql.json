@@ -1,0 +1,4 @@
+{
+  "email": { "$ne": null },
+  "password": "ThisIsOnlyATestPassword123"
+}

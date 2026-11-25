@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Addis Eats CORS check</title>
+  </head>
+  <body>
+    <h1>Addis Eats CORS check</h1>
+    <p id="result">Requesting the API...</p>
+    <script>
+      const apiUrl =
+        new URLSearchParams(location.search).get("api") ??
+        "http://localhost:3000/api/v1/restaurants";
+
+      fetch(apiUrl, { credentials: "include" })
+        .then(async (response) => {
+          document.querySelector("#result").textContent =
+            `HTTP ${response.status}: ${await response.text()}`;
+        })
+        .catch((error) => {
+          document.querySelector("#result").textContent =
+            `Browser blocked the cross-origin response: ${error.message}`;
+        });
+    </script>
+  </body>
+</html>
