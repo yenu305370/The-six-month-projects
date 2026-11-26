@@ -1,0 +1,5 @@
+{
+  "email": "security-check@example.test",
+  "password": "ThisIsOnlyATestPassword123",
+  "roles": ["staff"]
+}
