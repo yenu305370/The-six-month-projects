@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order status live test</title>
+    <link rel="stylesheet" href="/live.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Live order status</h1>
+      <p>Paste each account's access token. Pane A is Almaz; pane B is Dawit.</p>
+      <div class="panes">
+        <section data-pane="almaz">
+          <h2>Pane A · Almaz</h2>
+          <label>Access token <textarea name="token" autocomplete="off"></textarea></label>
+          <label>Order ID <input name="orderId" value="1001" inputmode="numeric" /></label>
+          <button type="button">Connect and watch</button>
+          <label>Status for PATCH
+            <select name="status">
+              <option value="preparing">preparing</option>
+              <option value="out-for-delivery">out-for-delivery</option>
+              <option value="delivered">delivered</option>
+              <option value="cancelled">cancelled</option>
+            </select>
+          </label>
+          <button type="button" class="patch">PATCH status</button>
+          <p class="state" aria-live="polite">Disconnected</p>
+          <pre class="output" aria-live="polite"></pre>
+        </section>
+        <section data-pane="dawit">
+          <h2>Pane B · Dawit</h2>
+          <label>Access token <textarea name="token" autocomplete="off"></textarea></label>
+          <label>Order ID <input name="orderId" value="1002" inputmode="numeric" /></label>
+          <button type="button">Connect and watch</button>
+          <label>Status for PATCH
+            <select name="status">
+              <option value="preparing">preparing</option>
+              <option value="out-for-delivery">out-for-delivery</option>
+              <option value="delivered">delivered</option>
+              <option value="cancelled">cancelled</option>
+            </select>
+          </label>
+          <button type="button" class="patch">PATCH status</button>
+          <p class="state" aria-live="polite">Disconnected</p>
+          <pre class="output" aria-live="polite"></pre>
+        </section>
+      </div>
+      <p>Try Almaz's token with order 1002: access is denied with the same response as a missing order.</p>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/live.js"></script>
+  </body>
+</html>
