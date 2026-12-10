@@ -1,0 +1,19 @@
+Addis Eats
+
+Order confirmed
+
+Hi {{customer}}, your order from {{restaurant}} is confirmed.
+
+Order: #{{orderId}}
+Status: {{status}}
+Delivery area: {{area}}
+Payment: {{paymentMethod}}
+
+Items:
+{{linesText}}
+
+Total: {{total}}
+
+View your order: {{orderUrl}}
+
+Thank you for ordering with Addis Eats.

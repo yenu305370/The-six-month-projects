@@ -1,19 +1,49 @@
-# Day 66 - Live order updates
+# Day 68 - Durable notification queues
 
-Day 66 builds on the Day 65 Addis Eats API starter with authenticated
-Socket.IO updates for order status changes.
+Day 68 moves notification delivery off the request path and into a Redis-backed
+BullMQ worker. It also compares blocking CPU work with a worker thread and
+measures event-loop delay.
 
-## Contents
+## What this day covers
 
-- [API setup and verification](./addis-eats-api/README.md)
-- [WebSocket behaviour matrix](./addis-eats-api/starter/ws-matrix.md)
-- [Live two-pane test client](./addis-eats-api/starter/public/live.html)
-- [Postman test guide](./postman_documentation/README.md)
-- [Importable Postman collection](./postman_documentation/Addis-Eats-API.postman_collection.json)
-- [Postman documentation](./postman_documentation/Postman.docx)
+- Event-loop delay sampling every ten seconds.
+- A blocking CSV-work route compared with the worker-thread route.
+- Order confirmations and triage messages enqueued for background delivery.
+- Five delivery attempts with exponential backoff.
+- Stable job IDs and worker-side idempotency to prevent duplicate delivery.
+- A weekly orphan sweep that enqueues work for the worker instead of processing
+  notifications inside the scheduler.
+- Completion/failure logging and graceful worker shutdown.
 
-Start the API from `addis-eats-api/starter/`. Follow the API README to install
-dependencies and configure local environment variables. The Orders gateway
-authenticates access tokens on connect; `watchOrder` only joins rooms allowed by
-the existing order policy. Status changes are emitted as application facts and
-delivered to authorized order rooms.
+## Run locally
+
+Requirements: Node.js, npm, and a reachable Redis instance.
+
+```powershell
+cd module-04-backend\days\Day_68\addis-eats-api\starter
+npm ci
+Copy-Item .env.example .env
+```
+
+Set distinct `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` values in `.env`, and
+set `REDIS_URL` to the Redis instance. Start Redis, then run:
+
+```powershell
+npm run start:dev
+```
+
+Set `MAILER_MODE=broken` in `.env` to demonstrate notification retries. Remove
+that setting to use the normal console mailer.
+
+## Verify
+
+```powershell
+npm run build
+npm run test:queue
+```
+
+Compare `/api/v1/block/blocking?rows=1000000` and
+`/api/v1/block/worker?rows=1000000`, and inspect `/api/v1/block/lag` before and
+after each request. The API setup guide is in
+[addis-eats-api/README.md](./addis-eats-api/README.md). The Postman collection
+and usage notes are in [postman_documentation/](./postman_documentation/).

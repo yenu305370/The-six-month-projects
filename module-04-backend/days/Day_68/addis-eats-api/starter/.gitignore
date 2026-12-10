@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+tmp/
+/dishes.seed.js
+/dishes.seed.js.map
+/dishes.seed.d.ts
