@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": [
+    "src/**/*.ts",
+    "mail/**/*.ts",
+    "broken-mailer.ts",
+    "format-etb.ts",
+    "*.seed.ts",
+    "page.ts",
+    "logger.config.ts",
+    "swagger.setup.ts",
+    "scripts/**/*.ts",
+    "gateway/**/*.ts",
+    "events.ts"
+  ],
+  "exclude": ["node_modules", "test", "dist", "coverage", "tmp", "**/*spec.ts"]
+}

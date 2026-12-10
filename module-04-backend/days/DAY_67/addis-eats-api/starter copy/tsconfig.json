@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "types": ["vitest/globals", "node"],
+    "noEmitOnError": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "mail/**/*.ts",
+    "broken-mailer.ts",
+    "format-etb.ts",
+    "*.seed.ts",
+    "page.ts",
+    "logger.config.ts",
+    "swagger.setup.ts",
+    "scripts/**/*.ts",
+    "gateway/**/*.ts",
+    "events.ts"
+  ],
+  "exclude": ["node_modules", "dist", "coverage", "tmp"]
+}
