@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "bd2dbf4a-9c4a-4a89-86d5-65a9c2d93a45",
     "name": "Addis Eats API",
-    "description": "Day 65 API requests. Run requests in order to capture tokens and order IDs.",
+    "description": "Day 66 API requests. Run requests in order to capture tokens and order IDs.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

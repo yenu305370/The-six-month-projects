@@ -21,6 +21,36 @@ access token and its refresh token. `GET /api/v1/auth/me` returns the
 authenticated user. Restaurant routes are public; dishes and orders require a
 valid bearer token.
 
+## Orders API
+
+Customers and staff can place an order with `POST /api/v1/orders`. Send a
+valid bearer token and a JSON body such as:
+
+```json
+{
+  "customer": "Mimi",
+  "area": "Bole",
+  "restaurantId": 1,
+  "lines": [
+    { "dishId": 1, "quantity": 2 },
+    { "dishId": 2, "quantity": 1 }
+  ],
+  "paymentMethod": "telebirr",
+  "teleBirrPhone": "0911000013"
+}
+```
+
+`area` must be `Bole`, `Kirkos`, `Yeka`, or `Arada`; every order line needs a
+positive integer dish ID and quantity. `paymentMethod` accepts `cash` or
+`telebirr`; TeleBirr payments require an Ethiopian mobile number. The selected
+restaurant must exist, accept orders, and serve every selected dish.
+
+The API responds with `201 Created` and a `Location` header for the new order.
+The response includes the selected dish price snapshots and `totalSantim`,
+calculated as the sum of each line's price in santim times its quantity. Day 66
+uses the existing in-memory order repository, so created orders are not
+preserved when the API process restarts.
+
 The in-memory seed creates two customers, one restaurant account, and one
 courier account. Their passwords are random unless `SEED_USER_PASSWORD` is set
 when the API starts. Set that variable in the API environment to a local test

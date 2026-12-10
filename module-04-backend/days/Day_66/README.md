@@ -10,7 +10,7 @@ Socket.IO updates for order status changes.
 - [Live two-pane test client](./addis-eats-api/starter/public/live.html)
 - [Postman test guide](./postman_documentation/README.md)
 - [Importable Postman collection](./postman_documentation/Addis-Eats-API.postman_collection.json)
-- [Postman documentation](./postman_documentation/Postman.docx)
+- [Postman documentation](./postman_documentation/postman.doc)
 
 Start the API from `addis-eats-api/starter/`. Follow the API README to install
 dependencies and configure local environment variables. The Orders gateway
