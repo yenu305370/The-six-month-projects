@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+tmp/
+/dishes.seed.js
+/dishes.seed.js.map
+/dishes.seed.d.ts
+postman/local.json
+postman/staging.json
+postman/reports/

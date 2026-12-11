@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Addis Eats CORS check</title>
+  </head>
+  <body>
+    <h1>Addis Eats CORS check</h1>
+    <p id="result">Requesting the API...</p>
+    <script type="module">
+      const apiUrl =
+        new URLSearchParams(location.search).get("api") ??
+        "http://localhost:3000/api/v1/restaurants";
+      const result = document.querySelector("#result");
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: "GET",
+          mode: "cors",
+          credentials: "include",
+        });
+        const body = await response.text();
+        result.textContent = `HTTP ${response.status}: ${body}`;
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "Unknown network error";
+        result.textContent =
+          `Browser blocked the cross-origin response: ${message}`;
+      }
+    </script>
+  </body>
+</html>

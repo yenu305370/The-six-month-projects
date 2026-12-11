@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:3000/api/v1
+@accessToken = {{$processEnv DAY61_ACCESS_TOKEN}}
+@refreshToken = {{$processEnv DAY61_REFRESH_TOKEN}}
+
+### Public restaurant list
+GET {{baseUrl}}/restaurants
+
+### Protected orders list
+GET {{baseUrl}}/orders
+Authorization: Bearer {{accessToken}}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Rotate both tokens
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}

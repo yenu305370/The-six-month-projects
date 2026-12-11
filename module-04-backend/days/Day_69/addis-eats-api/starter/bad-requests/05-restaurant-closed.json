@@ -1,0 +1,7 @@
+{
+  "customer": "Mimi",
+  "area": "Arada",
+  "restaurantId": 4,
+  "lines": [{ "dishId": 7, "quantity": 1 }],
+  "paymentMethod": "cash"
+}
