@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8">
+  <title>Addis Eats API - Newman Test Report</title>
+  <style>
+    @page { margin: 0.65in; }
+    body { font-family: Calibri, Arial, sans-serif; color: #243447; font-size: 11pt; }
+    h1 { color: #ffffff; background: #16a085; margin: 0 0 16pt; padding: 18pt 12pt; font-size: 24pt; }
+    h2 { color: #16a085; border-bottom: 2px solid #16a085; padding-bottom: 4pt; font-size: 16pt; margin-top: 18pt; }
+    .meta { margin: 4pt 0 14pt; color: #607080; }
+    .summary { width: 100%; border-collapse: collapse; margin: 8pt 0 16pt; }
+    .summary td { border: 1px solid #dfe6e9; padding: 8pt; width: 25%; text-align: center; }
+    .summary .value { display: block; font-size: 18pt; font-weight: bold; color: #16a085; }
+    table.results { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    table.results th { background: #243447; color: #ffffff; padding: 7pt 5pt; border: 1px solid #243447; }
+    table.results td { border: 1px solid #dfe6e9; padding: 6pt 5pt; vertical-align: top; }
+    table.results tr:nth-child(even) td { background: #f4f7f8; }
+    .status { color: #087f5b; font-weight: bold; }
+    .footer { margin-top: 18pt; font-size: 9pt; color: #607080; border-top: 1px solid #dfe6e9; padding-top: 8pt; }
+  </style>
+</head>
+<body>
+  <h1>Addis Eats API - Newman Test Report</h1>
+  <p class="meta"><strong>Collection:</strong> Addis Eats API - Day 69<br>
+  <strong>Report date:</strong> Friday, December 11, 2026<br>
+  <strong>Newman version:</strong> 6.2.3</p>
+  <h2>Executive Summary</h2>
+  <table class="summary">
+    <tr>
+      <td><span class="value">36</span>Requests</td>
+      <td><span class="value">71</span>Assertions</td>
+      <td><span class="value">0</span>Failures</td>
+      <td><span class="value">3.8 s</span>Total duration</td>
+    </tr>
+  </table>
+  <p><strong>Result:</strong> <span class="status">PASS</span>. All 36 requests completed successfully with 71 assertions and no failed tests. The average response time was 18 ms and approximately 11.9 KB of data was received.</p>
+  <h2>Request Results</h2>
+  <table class="results">
+    <thead>
+      <tr><th>#</th><th>Request</th><th>Method</th><th>Status</th><th>Passed</th><th>Failed</th><th>Response Time</th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td>1</td>
+      <td>Staff login</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Customer identity</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Staff identity</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>API health</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>List restaurants</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Find restaurant</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>List dishes</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Find dish</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Missing dish refusal</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>List visible orders</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Filter by area</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Read owned order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Create order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Invalid dish refusal</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Closed restaurant refusal</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>No token is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Malformed bearer is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>SQL-like filter is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Oversized body is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Unknown area is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Cross-owner order is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Customer cannot update status</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>Invalid integer is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>Extra field is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Invalid payment method is refused</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>Staff lists orders</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>Staff reads order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>Staff updates order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>Staff creates order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>Staff duplicate status refusal</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>Customer cannot staff route</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>Create queue-backed order</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>Queue order is readable</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>Event loop lag sample</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>35</td>
+      <td>Poll queue order until it is available</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>Request 36</td>
+      <td></td>
+      <td></td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr></tbody>
+  </table>
+  <h2>Run Details</h2>
+  <table class="summary">
+    <tr>
+      <td><span class="value">1</span>Iteration</td>
+      <td><span class="value">40</span>Test scripts</td>
+      <td><span class="value">18 ms</span>Average response</td>
+      <td><span class="value">11.9 KB</span>Data received</td>
+    </tr>
+  </table>
+  <p class="footer">Source: <strong>addis-eats.html</strong>. This document was formatted to improve readability while preserving the Newman run results.</p>
+</body>
+</html>

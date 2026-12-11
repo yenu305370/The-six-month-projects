@@ -1,0 +1,8 @@
+{
+  "sonarlint.analyzer.excludedPaths": [
+    "**/postman/reports/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/tmp/**"
+  ]
+}
