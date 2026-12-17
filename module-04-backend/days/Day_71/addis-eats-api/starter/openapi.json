@@ -1,0 +1,948 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The account was created."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The email is already registered."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Register a customer account.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tokens were issued."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Authenticate and issue access and refresh tokens.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tokens were rotated."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Rotate the access and refresh tokens.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return the authenticated user.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/dishes": {
+      "get": {
+        "operationId": "DishesController_all_v1",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The restaurant filter is invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List dishes, optionally filtered by restaurant.",
+        "tags": [
+          "Dishes"
+        ]
+      },
+      "post": {
+        "operationId": "DishesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The dish was created."
+          },
+          "400": {
+            "description": "The dish fields are invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a dish to a restaurant menu.",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/dishes/{id}": {
+      "get": {
+        "operationId": "DishesController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The dish ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No dish exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a dish by its ID.",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/restaurants": {
+      "get": {
+        "operationId": "RestaurantsController_all_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "List restaurants accepting or preparing orders.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/orders": {
+      "get": {
+        "operationId": "RestaurantsController_orders_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The restaurant ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "List orders for a restaurant.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}": {
+      "get": {
+        "operationId": "RestaurantsController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The restaurant ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Get a restaurant by its ID.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "operationId": "OrdersController_all_v1",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "preparing",
+                  "out-for-delivery",
+                  "delivered",
+                  "cancelled"
+                ]
+              }
+            }
+          },
+          {
+            "name": "area",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Bole",
+                  "Kirkos",
+                  "Yeka",
+                  "Arada"
+                ]
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "type": "object"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "object"
+            }
+          },
+          {
+            "name": "sort",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "default": "id",
+              "type": "string",
+              "enum": [
+                "id",
+                "name",
+                "totalSantim",
+                "-id",
+                "-name",
+                "-totalSantim"
+              ]
+            }
+          },
+          {
+            "name": "fields",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "name",
+                  "phone",
+                  "dish",
+                  "area",
+                  "totalSantim",
+                  "status",
+                  "restaurantId",
+                  "lines",
+                  "paymentMethod"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "One or more order filters are invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List and filter customer orders.",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "post": {
+        "operationId": "OrdersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "customer": "Mimi",
+                  "area": "Bole",
+                  "restaurantId": 1,
+                  "lines": [
+                    {
+                      "dishId": 1,
+                      "quantity": 1
+                    }
+                  ],
+                  "paymentMethod": "cash"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The order was placed."
+          },
+          "400": {
+            "description": "The order is invalid, contains a dish from another restaurant, or has an unsafe total."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "The restaurant or one of the selected dishes does not exist."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The selected restaurant is closed."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Place a restaurant delivery order.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/by-area": {
+      "get": {
+        "operationId": "OrdersController_byArea_v1",
+        "parameters": [
+          {
+            "name": "area",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The delivery area is not supported."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List orders in a delivery area.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "OrdersController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The order ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No order exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get an order by its ID.",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "patch": {
+        "operationId": "OrdersController_updateStatus_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The order ID or requested status is invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No order exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The order cannot transition to this status."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change an order status (staff only).",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "delete": {
+        "operationId": "OrdersController_delete_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The order was deleted if it existed."
+          },
+          "400": {
+            "description": "The order ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an order by its ID.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Addis Eats API",
+    "description": "Browse Addis Eats restaurants and dishes, then create and manage food delivery orders.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Dishes",
+      "description": "Restaurant dishes available to order."
+    },
+    {
+      "name": "Orders",
+      "description": "Create and manage customer delivery orders."
+    },
+    {
+      "name": "Restaurants",
+      "description": "Restaurants and their delivery orders."
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "example": "customer@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "example": "customer@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 4096,
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "CreateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priceSantim": {
+            "type": "number"
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "priceSantim",
+          "restaurantId"
+        ]
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "preparing",
+              "out-for-delivery",
+              "delivered",
+              "cancelled"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    }
+  }
+}

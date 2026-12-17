@@ -23,7 +23,7 @@ import type {
   FindOrdersQueryDto,
   OrderField,
 } from './dto/find-orders-query.dto.js';
-import type { Area, Order, OrderStatus } from './order.types.js';
+import type { Area, Order } from './order.types.js';
 import { OrderPolicy } from './order-policy.js';
 import { NotificationsProducer } from '../../queue/notifications.producer.js';
 import {

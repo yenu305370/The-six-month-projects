@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:3000/api/v1
+
+### List all eight seeded dishes
+GET {{baseUrl}}/dishes
+
+### Find a seeded dish
+GET {{baseUrl}}/dishes/1
+
+### A missing dish returns 404
+GET {{baseUrl}}/dishes/999
+
+### List dishes for restaurant 1
+GET {{baseUrl}}/dishes?restaurantId=1,2
+
+### Create a valid dish for an existing restaurant
+POST {{baseUrl}}/dishes
+Content-Type: application/json
+
+{
+  "name": "Fresh Injera",
+  "priceSantim": 12000,
+  "restaurantId": 1
+}
