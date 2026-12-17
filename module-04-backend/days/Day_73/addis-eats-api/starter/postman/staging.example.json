@@ -1,0 +1,29 @@
+{
+  "id": "addis-eats-staging",
+  "name": "Addis Eats - Staging",
+  "values": [
+    { "key": "baseUrl", "value": "", "enabled": true },
+    { "key": "customerEmail", "value": "", "enabled": true },
+    { "key": "customer2Email", "value": "", "enabled": true },
+    { "key": "restaurantEmail", "value": "", "enabled": true },
+    { "key": "restaurant2Email", "value": "", "enabled": true },
+    { "key": "courierEmail", "value": "", "enabled": true },
+    { "key": "staffEmail", "value": "", "enabled": true },
+    { "key": "seedUserPassword", "value": "", "enabled": true },
+    { "key": "customerToken", "value": "", "enabled": true },
+    { "key": "customer2Token", "value": "", "enabled": true },
+    { "key": "restaurantToken", "value": "", "enabled": true },
+    { "key": "restaurant2Token", "value": "", "enabled": true },
+    { "key": "courierToken", "value": "", "enabled": true },
+    { "key": "staffToken", "value": "", "enabled": true },
+    { "key": "dishId", "value": "", "enabled": true },
+    { "key": "restaurantId", "value": "", "enabled": true },
+    { "key": "orderId", "value": "", "enabled": true },
+    { "key": "otherCustomerOrderId", "value": "", "enabled": true },
+    { "key": "invalidDishId", "value": "", "enabled": true },
+    { "key": "closedRestaurantId", "value": "", "enabled": true },
+    { "key": "invalidId", "value": "not-an-integer", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_using": "Addis Eats Day 73"
+}
