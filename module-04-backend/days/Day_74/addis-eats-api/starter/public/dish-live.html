@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant dish updates</title>
+    <link rel="stylesheet" href="/live.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Restaurant dish-room test</h1>
+      <p>
+        Open this page in two separate browser profiles. Sign in as
+        <code>restaurant@example.test</code> in one and
+        <code>restaurant2@example.test</code> in the other. Only the owning
+        restaurant should receive a dish update.
+      </p>
+      <section>
+        <label>
+          Email
+          <input name="email" type="email" value="restaurant@example.test" autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" />
+        </label>
+        <button id="login" type="button">Log in</button>
+        <button id="connect" type="button" disabled>Connect to restaurant room</button>
+        <p id="identity" aria-live="polite">Not signed in</p>
+      </section>
+      <section>
+        <label>
+          Dish ID owned by this restaurant
+          <input name="dishId" type="number" min="1" value="1" inputmode="numeric" />
+        </label>
+        <label>
+          New dish name
+          <input name="name" value="Updated menu item" />
+        </label>
+        <button id="update" type="button" disabled>Update dish</button>
+      </section>
+      <section>
+        <h2>Live events and API results</h2>
+        <pre id="output" aria-live="polite"></pre>
+      </section>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dish-live.js"></script>
+  </body>
+</html>

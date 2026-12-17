@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order #{{orderId}} confirmed</title>
+  </head>
+  <body style="margin:0;background:#f7f7f7;font-family:Arial,sans-serif;color:#202020">
+    {{header}}
+    <main style="max-width:640px;margin:24px auto;background:#fff;padding:24px">
+      <h1>Order confirmed</h1>
+      <p>Hi {{customer}}, your order from <strong>{{restaurant}}</strong> is confirmed.</p>
+      <p><strong>Order:</strong> #{{orderId}}</p>
+      <p><strong>Status:</strong> {{status}}</p>
+      <p><strong>Delivery area:</strong> {{area}}</p>
+      <p><strong>Payment:</strong> {{paymentMethod}}</p>
+      <h2>Items</h2>
+      <ul>{{linesHtml}}</ul>
+      <p style="font-size:18px"><strong>Total: {{total}}</strong></p>
+      <p><a href="{{orderUrl}}">View your order</a></p>
+    </main>
+    {{footer}}
+  </body>
+</html>

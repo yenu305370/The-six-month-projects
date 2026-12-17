@@ -1,0 +1,1507 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The account was created."
+          },
+          "400": {
+            "description": "The email or password is invalid."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The email is already registered."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The authentication rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Register a customer account.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tokens were issued."
+          },
+          "400": {
+            "description": "The login body is invalid."
+          },
+          "401": {
+            "description": "The email or password is incorrect."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The authentication rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Authenticate and issue access and refresh tokens.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The tokens were rotated."
+          },
+          "400": {
+            "description": "The refresh token body is invalid."
+          },
+          "401": {
+            "description": "The refresh token is invalid or expired."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The authentication rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Rotate the access and refresh tokens.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_me_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The access token is missing or invalid."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The authentication rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Return the authenticated user.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout_v1",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "The session was revoked."
+          },
+          "401": {
+            "description": "The access token is missing or invalid."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The authentication rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Logout and revoke the refresh session.",
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
+    "/api/v1/dishes": {
+      "get": {
+        "operationId": "DishesController_all_v1",
+        "parameters": [
+          {
+            "name": "restaurantId",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated positive restaurant IDs.",
+            "schema": {
+              "minItems": 1,
+              "example": "1,2",
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The restaurant filter is invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List dishes, optionally filtered by restaurant.",
+        "tags": [
+          "Dishes"
+        ]
+      },
+      "post": {
+        "operationId": "DishesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The dish was created."
+          },
+          "400": {
+            "description": "The dish fields are invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The restaurant cannot create a dish for another restaurant."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a dish to a restaurant menu.",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/dishes/{id}": {
+      "get": {
+        "operationId": "DishesController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive dish ID.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The dish ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "404": {
+            "description": "No dish exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a dish by its ID.",
+        "tags": [
+          "Dishes"
+        ]
+      },
+      "patch": {
+        "operationId": "DishesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive dish ID.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDishDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The dish fields are invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The restaurant cannot edit this dish."
+          },
+          "404": {
+            "description": "No dish exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a dish owned by the authenticated restaurant.",
+        "tags": [
+          "Dishes"
+        ]
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "operationId": "OrdersController_all_v1",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated order statuses.",
+            "schema": {
+              "minItems": 1,
+              "example": "pending,preparing",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "preparing",
+                  "out-for-delivery",
+                  "delivered",
+                  "cancelled"
+                ]
+              }
+            }
+          },
+          {
+            "name": "area",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated delivery areas.",
+            "schema": {
+              "minItems": 1,
+              "example": "Bole,Kirkos",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Bole",
+                  "Kirkos",
+                  "Yeka",
+                  "Arada"
+                ]
+              }
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10,
+              "example": 10,
+              "type": "object"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "object"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "id",
+              "example": "-totalSantim",
+              "type": "string",
+              "enum": [
+                "id",
+                "name",
+                "totalSantim",
+                "-id",
+                "-name",
+                "-totalSantim"
+              ]
+            }
+          },
+          {
+            "name": "fields",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated order fields to return.",
+            "schema": {
+              "minItems": 1,
+              "example": "id,name,totalSantim",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "name",
+                  "phone",
+                  "dish",
+                  "area",
+                  "totalSantim",
+                  "status",
+                  "restaurantId",
+                  "lines",
+                  "paymentMethod"
+                ]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "One or more order filters are invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List and filter customer orders.",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "post": {
+        "operationId": "OrdersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The order was placed."
+          },
+          "400": {
+            "description": "The order is invalid, contains a dish from another restaurant, or has an unsafe total."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "The restaurant or one of the selected dishes does not exist."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The selected restaurant is closed."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Place a restaurant delivery order.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/by-area": {
+      "get": {
+        "operationId": "OrdersController_byArea_v1",
+        "parameters": [
+          {
+            "name": "area",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "Bole",
+                "Kirkos",
+                "Yeka",
+                "Arada"
+              ],
+              "type": "string",
+              "example": "Bole"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The delivery area is not supported."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List orders in a delivery area.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "OrdersController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive order ID.",
+            "schema": {
+              "example": 1001
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The order ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No order exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get an order by its ID.",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "patch": {
+        "operationId": "OrdersController_updateStatus_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive order ID.",
+            "schema": {
+              "example": 1001
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The order ID or requested status is invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "404": {
+            "description": "No order exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "409": {
+            "description": "The order cannot transition to this status."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change an order status.",
+        "tags": [
+          "Orders"
+        ]
+      },
+      "delete": {
+        "operationId": "OrdersController_delete_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive order ID.",
+            "schema": {
+              "example": 1001
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The order was cancelled."
+          },
+          "400": {
+            "description": "The order ID is not a valid integer."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The authenticated user does not have the required role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel an order by its ID.",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/v1/restaurants": {
+      "get": {
+        "operationId": "RestaurantsController_all_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "List restaurants accepting or preparing orders.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/orders": {
+      "get": {
+        "operationId": "RestaurantsController_orders_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive restaurant ID.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The restaurant ID is not a valid integer."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "List orders for a restaurant.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}": {
+      "get": {
+        "operationId": "RestaurantsController_find_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive restaurant ID.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The restaurant ID is not a valid integer."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Get a restaurant by its ID.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/restaurants/{id}/dishes": {
+      "get": {
+        "operationId": "RestaurantsController_dishes_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Positive restaurant ID.",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "400": {
+            "description": "The restaurant ID is invalid."
+          },
+          "404": {
+            "description": "No restaurant exists with this ID."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "List dishes belonging to a restaurant.",
+        "tags": [
+          "Restaurants"
+        ]
+      }
+    },
+    "/api/v1/ai/chat": {
+      "post": {
+        "operationId": "AiController_chat_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Gemini response."
+          },
+          "400": {
+            "description": "The chat message is invalid."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "403": {
+            "description": "The user does not have a chat role."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "413": {
+            "description": "The request body exceeds the 16 KiB limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          },
+          "503": {
+            "description": "Gemini AI is not configured."
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Send a message to Gemini AI.",
+        "tags": [
+          "AI"
+        ]
+      }
+    },
+    "/": {
+      "get": {
+        "operationId": "AppController_getInfo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API discovery information."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Describe the API and its primary routes.",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "AppController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The API is healthy."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Check API health.",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/api/v1/slow": {
+      "get": {
+        "operationId": "AppController_slow_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The delayed operation completed."
+          },
+          "401": {
+            "description": "A valid bearer access token is required."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Exercise the request timeout boundary.",
+        "tags": [
+          "System"
+        ]
+      }
+    },
+    "/api/v1/block/lag": {
+      "get": {
+        "operationId": "BlockController_lag_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Recent event-loop lag statistics."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Read recent event-loop lag samples.",
+        "tags": [
+          "Diagnostics"
+        ]
+      }
+    },
+    "/api/v1/block/blocking": {
+      "get": {
+        "operationId": "BlockController_blocking_v1",
+        "parameters": [
+          {
+            "name": "rows",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5000000,
+              "example": 1000,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV work result."
+          },
+          "400": {
+            "description": "rows must be an integer between 1 and 5000000."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Run CSV work on the event loop.",
+        "tags": [
+          "Diagnostics"
+        ]
+      }
+    },
+    "/api/v1/block/worker": {
+      "get": {
+        "operationId": "BlockController_worker_v1",
+        "parameters": [
+          {
+            "name": "rows",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5000000,
+              "example": 1000,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV work result."
+          },
+          "400": {
+            "description": "rows must be an integer between 1 and 5000000."
+          },
+          "408": {
+            "description": "The request exceeded the five-second processing limit."
+          },
+          "429": {
+            "description": "The request rate limit was exceeded."
+          },
+          "500": {
+            "description": "An unexpected server error occurred."
+          }
+        },
+        "summary": "Run CSV work in a worker thread.",
+        "tags": [
+          "Diagnostics"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Addis Eats API",
+    "description": "Browse Addis Eats restaurants and dishes, then create and manage food delivery orders.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Dishes",
+      "description": "Restaurant dishes available to order."
+    },
+    {
+      "name": "Orders",
+      "description": "Create and manage customer delivery orders."
+    },
+    {
+      "name": "Restaurants",
+      "description": "Restaurants and their delivery orders."
+    },
+    {
+      "name": "AI",
+      "description": "Authenticated AI assistance."
+    },
+    {
+      "name": "System",
+      "description": "API discovery, health, and diagnostics."
+    },
+    {
+      "name": "Diagnostics",
+      "description": "Event-loop and worker-thread diagnostics."
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "example": "customer@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "writeOnly": true,
+            "example": "TrainingPass-123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "example": "customer@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "writeOnly": true,
+            "example": "TrainingPass-123!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 4096,
+            "writeOnly": true,
+            "example": "replace-this-with-the-refresh-token-returned-by-login"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "UpdateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Spiced Shiro",
+            "minLength": 1
+          },
+          "priceSantim": {
+            "type": "number",
+            "example": 27500,
+            "description": "Dish price in Santim (27500 = ETB 275.00)."
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1
+          }
+        }
+      },
+      "CreateDishDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Shiro",
+            "minLength": 1
+          },
+          "priceSantim": {
+            "type": "number",
+            "example": 25000,
+            "description": "Dish price in Santim (25000 = ETB 250.00)."
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1
+          }
+        },
+        "required": [
+          "name",
+          "priceSantim",
+          "restaurantId"
+        ]
+      },
+      "UpdateStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "preparing",
+              "out-for-delivery",
+              "delivered",
+              "cancelled"
+            ],
+            "type": "string",
+            "example": "preparing"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "OrderLineDto": {
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "example": 2
+          }
+        },
+        "required": [
+          "dishId",
+          "quantity"
+        ]
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "type": "string",
+            "example": "Mimi"
+          },
+          "area": {
+            "enum": [
+              "Bole",
+              "Kirkos",
+              "Yeka",
+              "Arada"
+            ],
+            "type": "string",
+            "example": "Bole"
+          },
+          "restaurantId": {
+            "type": "number",
+            "minimum": 1,
+            "example": 1
+          },
+          "lines": {
+            "minItems": 1,
+            "example": [
+              {
+                "dishId": 1,
+                "quantity": 2
+              }
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineDto"
+            }
+          },
+          "paymentMethod": {
+            "enum": [
+              "cash",
+              "telebirr"
+            ],
+            "type": "string",
+            "example": "cash"
+          },
+          "teleBirrPhone": {
+            "type": "string",
+            "example": "+251911234567"
+          }
+        },
+        "required": [
+          "customer",
+          "area",
+          "restaurantId",
+          "lines",
+          "paymentMethod"
+        ]
+      },
+      "ChatDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "example": "Recommend a vegetarian Ethiopian dish."
+          }
+        },
+        "required": [
+          "message"
+        ]
+      }
+    }
+  }
+}
