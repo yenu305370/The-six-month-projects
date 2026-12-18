@@ -1,0 +1,43 @@
+body {
+  color: #17212b;
+  font: 16px/1.5 system-ui, sans-serif;
+  margin: 2rem auto;
+  max-width: 70rem;
+  padding: 0 1rem;
+}
+
+.panes {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+section {
+  border: 1px solid #aeb8c2;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+textarea,
+input {
+  box-sizing: border-box;
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+textarea {
+  min-height: 5rem;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  min-height: 6rem;
+  white-space: pre-wrap;
+}

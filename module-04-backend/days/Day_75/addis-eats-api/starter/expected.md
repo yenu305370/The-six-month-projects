@@ -1,0 +1,12 @@
+01-missing-customer: 400
+02-empty-customer: 400
+03-invalid-area: 400
+04-missing-restaurant: 404
+05-restaurant-closed: 409
+06-empty-lines: 400
+07-missing-dish: 404
+08-zero-quantity: 400
+09-dish-from-other-restaurant: 400
+10-telebirr-phone-required: 400
+11-invalid-telebirr-phone: 400
+12-client-total: 400
