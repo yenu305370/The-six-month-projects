@@ -1,0 +1,8 @@
+{
+  "customer": "Mimi",
+  "area": "Bole",
+  "restaurantId": 1,
+  "lines": [{ "dishId": 1, "quantity": 1 }],
+  "paymentMethod": "telebirr",
+  "teleBirrPhone": "555"
+}

@@ -1,0 +1,17 @@
+{
+  "0": {
+    "bull:notifications:meta": {
+      "type": "hash",
+      "value": {
+        "opts.maxLenEvents": "10000",
+        "version": "bullmq:6.7.13"
+      },
+      "ttl": null
+    },
+    "bull:notifications:stalled-check": {
+      "type": "string",
+      "value": "1797584063800",
+      "ttl": 3708
+    }
+  }
+}

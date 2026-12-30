@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+  <rect width="1500" height="900" fill="#ffffff"/>
+  <style>
+    .title { font: bold 30px sans-serif; fill:#111827; }
+    .entity { fill:#eff6ff; stroke:#1d4ed8; stroke-width:3; }
+    .header { fill:#1d4ed8; }
+    .headerText { font:bold 22px sans-serif; fill:#ffffff; }
+    .text { font:18px sans-serif; fill:#111827; }
+    .verb { font:italic 16px sans-serif; fill:#374151; }
+    .line { stroke:#111827; stroke-width:3; fill:none; }
+  </style>
+  <text x="750" y="48" text-anchor="middle" class="title">Courier Payout ER Diagram</text>
+
+  <g transform="translate(70,140)">
+    <rect class="entity" width="330" height="300"/>
+    <rect class="header" width="330" height="48"/>
+    <text x="165" y="32" text-anchor="middle" class="headerText">COURIER</text>
+    <text x="20" y="82" class="text">courier_id (PK)</text>
+    <text x="20" y="118" class="text">courier_name</text>
+    <text x="20" y="154" class="text">courier_phone</text>
+    <text x="20" y="190" class="text">vehicle_type</text>
+    <text x="20" y="226" class="text">zone</text>
+  </g>
+
+  <g transform="translate(585,140)">
+    <rect class="entity" width="330" height="300"/>
+    <rect class="header" width="330" height="48"/>
+    <text x="165" y="32" text-anchor="middle" class="headerText">PAYOUT</text>
+    <text x="20" y="82" class="text">payout_id (PK)</text>
+    <text x="20" y="118" class="text">payout_date</text>
+    <text x="20" y="154" class="text">courier_id (FK)</text>
+    <text x="20" y="190" class="text">restaurant_id (FK)</text>
+    <text x="20" y="226" class="text">fee / bonus / total</text>
+    <text x="20" y="262" class="text">payment_method / status</text>
+  </g>
+
+  <g transform="translate(1100,140)">
+    <rect class="entity" width="330" height="300"/>
+    <rect class="header" width="330" height="48"/>
+    <text x="165" y="32" text-anchor="middle" class="headerText">RESTAURANT</text>
+    <text x="20" y="82" class="text">restaurant_id (PK)</text>
+    <text x="20" y="118" class="text">restaurant_name</text>
+    <text x="20" y="154" class="text">restaurant_phone</text>
+  </g>
+
+  <g transform="translate(585,590)">
+    <rect class="entity" width="330" height="230"/>
+    <rect class="header" width="330" height="48"/>
+    <text x="165" y="32" text-anchor="middle" class="headerText">PAYOUT_ORDER</text>
+    <text x="20" y="82" class="text">payout_id (PK, FK)</text>
+    <text x="20" y="118" class="text">order_id (PK, FK)</text>
+  </g>
+
+  <g transform="translate(1100,590)">
+    <rect class="entity" width="330" height="230"/>
+    <rect class="header" width="330" height="48"/>
+    <text x="165" y="32" text-anchor="middle" class="headerText">ORDER</text>
+    <text x="20" y="82" class="text">order_id (PK)</text>
+  </g>
+
+  <!-- Courier to payout: exactly one courier / zero or many payouts -->
+  <path class="line" d="M400 290 L585 290"/>
+  <text x="492" y="270" text-anchor="middle" class="verb">has</text>
+  <circle cx="408" cy="290" r="7" fill="#fff" stroke="#111827" stroke-width="3"/>
+  <path class="line" d="M585 276 L566 290 L585 304"/>
+  <path class="line" d="M585 290 L565 290"/>
+  <text x="410" y="320" class="text">1</text>
+  <text x="548" y="320" class="text">0..*</text>
+
+  <!-- Restaurant to payout -->
+  <path class="line" d="M1100 290 L915 290"/>
+  <text x="1008" y="270" text-anchor="middle" class="verb">receives</text>
+  <circle cx="1092" cy="290" r="7" fill="#fff" stroke="#111827" stroke-width="3"/>
+  <path class="line" d="M915 276 L934 290 L915 304"/>
+  <text x="1080" y="320" class="text">1</text>
+  <text x="935" y="320" class="text">0..*</text>
+
+  <!-- Payout to payout_order -->
+  <path class="line" d="M750 440 L750 590"/>
+  <text x="770" y="520" class="verb">contains</text>
+  <circle cx="750" cy="448" r="7" fill="#fff" stroke="#111827" stroke-width="3"/>
+  <path class="line" d="M736 590 L750 572 L764 590"/>
+  <text x="715" y="480" class="text">1</text>
+  <text x="715" y="570" class="text">0..*</text>
+
+  <!-- Order to payout_order -->
+  <path class="line" d="M1100 705 L915 705"/>
+  <text x="1008" y="685" text-anchor="middle" class="verb">is included in</text>
+  <circle cx="1092" cy="705" r="7" fill="#fff" stroke="#111827" stroke-width="3"/>
+  <path class="line" d="M915 691 L934 705 L915 719"/>
+  <text x="1080" y="735" class="text">1</text>
+  <text x="935" y="735" class="text">0..*</text>
+
+  <text x="750" y="870" text-anchor="middle" class="text">Crow's-foot endpoints show minimum 1 and maximum many; circles show optional zero.</text>
+</svg>

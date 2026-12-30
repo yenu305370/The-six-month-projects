@@ -1,0 +1,20 @@
+erDiagram
+    ENTITY_A ||--o{ ENTITY_B : "relationship_verb"
+    ENTITY_B }o--|| ENTITY_C : "relationship_verb"
+
+    ENTITY_A {
+        string id PK
+        string column_name "UNIQUE / NOT NULL"
+    }
+
+    ENTITY_B {
+        string id PK
+        string entity_a_id FK "ON DELETE RESTRICT"
+        string entity_c_id FK "ON DELETE RESTRICT"
+        int amount_santim "CHECK (>= 0)"
+    }
+
+    ENTITY_C {
+        string id PK
+        string column_name "NOT NULL"
+    }
