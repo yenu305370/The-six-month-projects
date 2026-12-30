@@ -1,0 +1,23 @@
+{
+  "id": "order-1001",
+  "customerId": "user-almaz",
+  "courierId": "user-courier",
+  "name": "Almaz Kebede",
+  "phone": "+251911234567",
+  "dish": { "name": "Doro Wat", "priceSantim": 85000 },
+  "area": "Bole",
+  "totalSantim": 170000.5,
+  "status": "pending",
+  "restaurantId": 1,
+  "lines": [
+    {
+      "dishId": 1,
+      "quantity": 2,
+      "dish": { "name": "Doro Wat", "priceSantim": 85000 },
+      "totalSantim": 170000
+    }
+  ],
+  "paymentMethod": "telebirr",
+  "createdAt": "2026-12-29T14:30:00Z",
+  "updatedAt": "2026-12-29T14:30:00Z"
+}

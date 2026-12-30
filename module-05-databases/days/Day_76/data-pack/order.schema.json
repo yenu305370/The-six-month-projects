@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.test/addis-eats/order.schema.json",
+  "title": "Addis Eats order",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "customerId",
+    "name",
+    "dish",
+    "area",
+    "totalSantim",
+    "status",
+    "restaurantId",
+    "lines",
+    "paymentMethod",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "customerId": { "type": "string", "minLength": 1 },
+    "courierId": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "phone": { "type": "string", "pattern": "^\\+251[79][0-9]{8}$" },
+    "dish": { "$ref": "#/$defs/dish" },
+    "area": { "enum": ["Bole", "Kirkos", "Yeka", "Arada"] },
+    "totalSantim": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "status": { "enum": ["pending", "preparing", "out-for-delivery", "delivered", "cancelled"] },
+    "restaurantId": { "type": "integer", "minimum": 1 },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/orderLine" }
+    },
+    "paymentMethod": { "enum": ["cash", "telebirr"] },
+    "createdAt": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "updatedAt": { "type": "string", "format": "date-time", "pattern": "Z$" }
+  },
+  "$defs": {
+    "dish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "priceSantim"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "priceSantim": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "orderLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dishId", "quantity", "dish", "totalSantim"],
+      "properties": {
+        "dishId": { "type": "integer", "minimum": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "dish": { "$ref": "#/$defs/dish" },
+        "totalSantim": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    }
+  }
+}
