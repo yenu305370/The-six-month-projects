@@ -1,0 +1,15 @@
+{
+  "emptyFieldPolicy": {
+    "csvField": "description",
+    "convertedTo": null,
+    "reason": "The empty CSV field has no text value, so it is represented as JSON null rather than an empty string."
+  },
+  "menu": [
+    { "id": 1, "name": "Doro Wat", "priceSantim": 85000, "description": "Spicy chicken stew" },
+    { "id": 2, "name": "Shiro, Wat", "priceSantim": 62000, "description": "Ground chickpea stew" },
+    { "id": 3, "name": "Beef \"Tibs\"", "priceSantim": 124000, "description": "Sauteed beef" },
+    { "id": 4, "name": "Misir Wat", "priceSantim": 50000, "description": null },
+    { "id": 5, "name": "Chechebsa", "priceSantim": 43000, "description": "Flatbread with berbere" },
+    { "id": 6, "name": "Gomen Besiga", "priceSantim": 54000, "description": "Collard greens with beef" }
+  ]
+}

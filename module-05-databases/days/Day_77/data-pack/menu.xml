@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+  <dish id="1">
+    <name>Doro Wat</name>
+    <priceSantim>85000</priceSantim>
+    <description>Spicy chicken stew</description>
+  </dish>
+  <dish id="2">
+    <name>Shiro, Wat</name>
+    <priceSantim>62000</priceSantim>
+    <description>Ground chickpea stew</description>
+  </dish>
+  <dish id="3">
+    <name>Beef "Tibs"</name>
+    <priceSantim>124000</priceSantim>
+    <description>Sauteed beef</description>
+  </dish>
+  <dish id="4">
+    <name>Misir Wat</name>
+    <priceSantim>50000</priceSantim>
+  </dish>
+  <dish id="5">
+    <name>Chechebsa</name>
+    <priceSantim>43000</priceSantim>
+    <description>Flatbread with berbere</description>
+  </dish>
+  <dish id="6">
+    <name>Gomen Besiga</name>
+    <priceSantim>54000</priceSantim>
+    <description>Collard greens with beef</description>
+  </dish>
+</menu>
